@@ -7,16 +7,16 @@ unverified with an `[UNVERIFIED]` marker.
 
 | File | What it is | Verification state |
 |---|---|---|
-| `policy_seed.csv` | 23 policy measures across 3 states, each traced to a clause in a primary document | **Verified** against S013, S002, S003, S004 |
+| `policy_seed.csv` | 23 policy measures across 3 states. Delhi's rows carry clause numbers; the Maharashtra and Karnataka rows cite the source document. | Delhi verified against S013. Karnataka figures are reported from S004 because the S003 PDF was not retrieved. |
 | `tco_inputs.csv` | 5-year TCO inputs for e-3W vs CNG 3W | Mixed: each row carries `basis` = `primary` or `assumption`. 14 are assumptions. |
-| `charging_seed.csv` | 11 charging observations across 4 counting units | 1 of 11 verified |
-| `registrations_seed.csv` | 4 Delhi months, Apr–Jul 2026 | 1 of 4 verified |
+| `charging_seed.csv` | 11 charging observations across 4 counting units | 1 of 11 verified. State-level and swapping rows are flagged in QA-015. |
+| `registrations_seed.csv` | 4 Delhi months, Apr to Jul 2026 | 1 of 4 verified |
 | `uptake_seed.csv` | 6 incentive-application counts by segment, as of 26 Nov 2026 | 0 of 6 verified |
 
 ## Replacing seed data
 
 1. `policy_seed.csv` is replaced only by a `data/clean/policy.csv` built from the same primary
-   documents, once the Delhi notification and the Maharashtra GR are in hand.
+   documents. The Delhi notification is in hand; the Maharashtra GR is still outstanding.
 2. `tco_inputs.csv` is replaced input by input as each figure is sourced. An input moves from
    `assumption` to `primary` only when a `source_id` is attached.
 3. `charging_seed.csv` and `registrations_seed.csv` are superseded the moment `data/raw/` has a

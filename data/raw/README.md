@@ -32,7 +32,7 @@ A raw file without a manifest row is treated as unattributed and is not used.
 ## Rules
 
 1. **Never edit a file in this folder.** Clean it in `scripts/`, not in Excel.
-2. **Never overwrite.** A re-pull gets a new access date, even if the content is identical — the
+2. **Never overwrite.** A re-pull gets a new access date, even if the content is identical. The
    fact that it was still the same on a later date is information.
 3. **Keep the coverage screenshot.** VAHAN reports its own RTO coverage; that number changes and
    is needed to interpret every registration figure pulled that day.
@@ -41,4 +41,4 @@ A raw file without a manifest row is treated as unattributed and is not used.
 
 ## What is here now
 
-Nothing. The pipeline runs on `data/seed/` until the first pull. See `CHANGELOG.md` v0.5.
+Nothing. The pipeline runs on `data/seed/` until the first pull. See `CHANGELOG.md` v0.6.1.

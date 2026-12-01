@@ -13,7 +13,7 @@ corresponding QA-log row if the change affects a published figure.
 - Plug-in hybrid electric vehicles (PHEV)
 - Strong hybrid electric vehicles (SHEV)
 - Mild hybrid
-- Fuel cell electric vehicles (FCEV) — counted separately in `fuel_other`
+- Fuel cell electric vehicles (FCEV), counted separately in `fuel_other`
 
 **Rationale:** the policy question is about vehicles that draw all their tractive energy from the
 grid. A PHEV's emissions depend on its driver's charging behaviour, which VAHAN does not record.
@@ -106,8 +106,8 @@ misleading in the other direction. `04_build_note.py` enforces this.
 | Public chargers per 100 EVs | Cumulative public charging **stations** | Cumulative BEV registrations (stock basis) |
 | Monthly growth | BEV registrations, month *m* | BEV registrations, month *m−1* |
 
-**Population source:** National Commission on Population projections. Projected, not census —
-stated wherever used.
+**Population source:** National Commission on Population projections. Projected, not census. This is
+stated wherever the figure is used.
 
 ---
 
@@ -116,7 +116,7 @@ stated wherever used.
 | Field | Rule |
 |---|---|
 | `notification_date` | Date printed on the gazette notification or GR. Not the cabinet approval date, not the press date. |
-| `effective_date` | Date the instrument takes effect, as printed. If it is "from the date of notification", say so — do not infer a date. |
+| `effective_date` | Date the instrument takes effect, as printed. If it is "from the date of notification", say so and do not infer a date. |
 | `status` | `active` (notified and in force), `draft` (published for comment, not notified), `lapsed` (expired), `superseded` |
 | `amount` | The headline number, with its unit and its cap. "₹10,000 per kWh up to ₹30,000" is one row, not two. |
 | `page_ref` | Page number in the source PDF. If the source has no page numbers, cite the clause number. |
@@ -161,6 +161,6 @@ opportunity cost of the charging stop.
 **Every input in `data/seed/tco_inputs.csv` carries a `source_id` and a `basis` flag of
 `primary` or `assumption`.** An assumption without a stated basis is a bug, not an input.
 
-**Outputs:** TCO per km, payback period against CNG, and **break-even daily kilometres** — the
+**Outputs:** TCO per km, payback period against CNG, and **break-even daily kilometres**: the
 distance below which the CNG vehicle remains cheaper over the horizon. The break-even figure is
 the one a transport official can act on, so it is the headline, not the payback.

@@ -1,5 +1,5 @@
 """
-03_tco.py — five-year total cost of ownership, e-3W passenger vs CNG 3W.
+03_tco.py: five-year total cost of ownership, e-3W passenger vs CNG 3W.
 
 Headline output is BREAK-EVEN DAILY KILOMETRES: the distance at which the electric
 three-wheeler stops being more expensive than the CNG one over the horizon. Payback

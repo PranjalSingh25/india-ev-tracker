@@ -1,5 +1,5 @@
 """
-02_metrics.py — clean registrations -> metrics.json + charts.
+02_metrics.py: clean registrations -> metrics.json + charts.
 
 Every metric is written to data/metrics.json with the inputs it came from and a
 `verified` flag. A metric whose inputs are not verified is still computed, but it
@@ -34,7 +34,7 @@ MUTED = "#8a8a8a"
 ACCENT = "#0b6e4f"
 WARN = "#b3261e"
 
-# NCP projections, millions. Projected, not enumerated — stated wherever used.
+# NCP projections, millions. Projected, not enumerated; stated wherever used.
 POPULATION_MN = {"Delhi": 22.0, "Maharashtra": 126.0, "Karnataka": 68.0}
 
 POLICY_EVENTS = [

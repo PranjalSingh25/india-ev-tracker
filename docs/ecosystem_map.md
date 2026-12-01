@@ -18,7 +18,7 @@ claim that reads as authoritative and is often wrong by one reorganisation.
 
 | | Delhi | Maharashtra | Karnataka |
 |---|---|---|---|
-| Policy hook | N1 purchase incentive of Rs 1,00,000 in year 1, plus Rs 50,000 on scrapping (S013, cl 4.4, 4.6.4) | 20–25% of new goods carriers electric by 2030 (S002) | No purchase incentive; capital subsidy available to goods vehicle manufacturers (S003) |
+| Policy hook | N1 purchase incentive of Rs 1,00,000 in year 1, plus Rs 50,000 on scrapping (S013, cl 4.4, 4.6.4) | 20 to 25% of new goods carriers electric by 2030 (S002) | No purchase incentive; capital subsidy available to goods vehicle manufacturers (S003) |
 | Data available | VAHAN N1 registrations by fuel | Same | Same |
 | Why it is not in the tracker | N1 monthly volumes are small enough that month-to-month movement is noise, and the N1 / L5N / "goods carrier" boundary is not consistent across views | | |
 | What it would take | A quarterly series, plus an e-LCV price list, which is not published in one place | | |
@@ -34,8 +34,7 @@ registrations a month plotted as a trend would suggest a precision the data does
 | Data available | None public at state level | None public at state level | None public at state level |
 | What it would take | Battery chemistry mix by vehicle class, average pack life, and a collection-rate denominator. None of the three is published. | | |
 
-This is a blind spot for every state and for every tracker, not only this one. A proxy metric here
-would be a guess with a decimal point.
+This is a blind spot for every state and for every tracker, not only this one.
 
 ### Public transport electrification
 

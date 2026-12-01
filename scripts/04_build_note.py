@@ -1,5 +1,5 @@
 """
-04_build_note.py — fill note/note_template.md from data, then refuse to ship it if the
+04_build_note.py: fill note/note_template.md from data, then refuse to ship it if the
 result is not defensible.
 
 Three gates, each of which fails the build rather than printing something wrong:
@@ -20,6 +20,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -36,7 +37,7 @@ CHARGING = ROOT / "data" / "seed" / "charging_seed.csv"
 UPTAKE = ROOT / "data" / "seed" / "uptake_seed.csv"
 
 ACCESS_DATE = "30 November 2026"
-REPO = "github.com/<user>/india-ev-tracker"
+REPO = "github.com/PranjalSingh25/india-ev-tracker"
 PLACEHOLDER = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
 
 
@@ -69,6 +70,94 @@ def fmt_inr(v: float) -> str:
     return ",".join(parts) + "," + tail
 
 
+NUM_WORDS = {
+    1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six",
+    7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve",
+}
+
+MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July",
+               "August", "September", "October", "November", "December"]
+MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep",
+                "Oct", "Nov", "Dec"]
+
+
+def num_words(n: int) -> str:
+    return NUM_WORDS.get(int(n), str(int(n)))
+
+
+def parse_date(value) -> date:
+    s = str(value).strip()
+    if len(s) == 7:
+        s = s + "-01"
+    y, m, d = (int(x) for x in s[:10].split("-"))
+    return date(y, m, d)
+
+
+def fmt_long(value) -> str:
+    d = parse_date(value)
+    return f"{d.day} {MONTHS_LONG[d.month - 1]} {d.year}"
+
+
+def fmt_short(value) -> str:
+    d = parse_date(value)
+    return f"{d.day} {MONTHS_SHORT[d.month - 1]} {d.year}"
+
+
+def month_label(value) -> str:
+    d = parse_date(value)
+    return f"{MONTHS_LONG[d.month - 1]} {d.year}"
+
+
+def months_between(start, end) -> int:
+    return max(0, round((parse_date(end) - parse_date(start)).days / 30.44))
+
+
+def weeks_until(target, start) -> int:
+    return max(0, (parse_date(target) - parse_date(start)).days // 7)
+
+
+def first_int(value) -> int:
+    m = re.search(r"\d[\d,]*", str(value))
+    if not m:
+        raise BuildError(f"no integer found in '{value}'")
+    return int(m.group(0).replace(",", ""))
+
+
+def first_date(value) -> str:
+    m = re.search(r"\d{4}-\d{2}-\d{2}", str(value))
+    if not m:
+        raise BuildError(f"no date found in '{value}'")
+    return m.group(0)
+
+
+def policy_row(pol: pd.DataFrame, state: str, category: str, kind: str):
+    hit = pol[(pol["state"] == state)
+              & (pol["vehicle_category"] == category)
+              & (pol["incentive_type"] == kind)]
+    if not len(hit):
+        raise BuildError(f"no policy row for {state}/{category}/{kind}")
+    return hit.iloc[0]
+
+
+def policy_cap(pol: pd.DataFrame, state: str, category: str, kind: str) -> tuple[int, str]:
+    row = policy_row(pol, state, category, kind)
+    cap = row.get("cap")
+    if pd.isna(cap):
+        raise BuildError(f"policy row {state}/{category}/{kind} has no numeric cap")
+    return int(cap), str(row["source_id"])
+
+
+def charging_value(chg: pd.DataFrame, count_type: str, as_of: str) -> tuple[int, str]:
+    """Read one national charging figure and its source id. Fails rather than guessing."""
+    hit = chg[(chg["state"] == "India")
+              & (chg["count_type"] == count_type)
+              & (chg["as_of"].astype(str) == as_of)]
+    if not len(hit):
+        raise BuildError(f"no charging row for {count_type} at {as_of}")
+    row = hit.iloc[0]
+    return int(row["count"]), str(row["source_id"])
+
+
 def build_policy_values(pol: pd.DataFrame) -> dict:
     by_state = pol.groupby("state").size().to_dict()
     mandates = pol[pol["incentive_type"] == "mandate"].groupby("state").size().to_dict()
@@ -83,11 +172,12 @@ def build_policy_values(pol: pd.DataFrame) -> dict:
     ka_p = int(purchase.get("Karnataka", 0))
     ka_s = int(supply.get("Karnataka", 0))
 
+    n_states = pol["state"].nunique()
     f1_body = (
-        f"The three states have written {len(pol)} measures between them and the instruments "
-        f"barely overlap. Delhi has {delhi_m} registration mandates and {delhi_p} purchase "
-        f"incentives. Maharashtra has {mh_p} purchase incentives and {mh_m} mandates. Karnataka "
-        f"has {ka_p} purchase incentives and {ka_s} manufacturing incentives.\n\n"
+        f"The {num_words(n_states)} states have written {len(pol)} measures between them and the "
+        f"instruments barely overlap. Delhi has {delhi_m} registration mandates and {delhi_p} "
+        f"purchase incentives. Maharashtra has {mh_p} purchase incentives and {mh_m} mandates. "
+        f"Karnataka has {ka_p} purchase incentives and {ka_s} manufacturing incentives.\n\n"
         "A purchase incentive lowers the price of a vehicle this year. A registration mandate "
         "removes the alternative. A manufacturing subsidy reduces the cost of building the "
         "vehicle. Each instrument needs different data to evaluate, and each fails for a "
@@ -100,8 +190,9 @@ def build_policy_values(pol: pd.DataFrame) -> dict:
         f"| Delhi | {by_state.get('Delhi', 0)} | {delhi_m} | {delhi_p} | 0 |\n"
         f"| Maharashtra | {by_state.get('Maharashtra', 0)} | {mh_m} | {mh_p} | 0 |\n"
         f"| Karnataka | {by_state.get('Karnataka', 0)} | {ka_m} | {ka_p} | {ka_s} |\n\n"
-        "*Source: `data/seed/policy_seed.csv`. Every row traces to a clause in a primary document "
-        "(S013, S002, S003, S004).*"
+        "*Source: `data/seed/policy_seed.csv`. Delhi's rows carry clause numbers to S013. The "
+        "Maharashtra and Karnataka rows cite S002, S003 and S004; the S003 PDF was not retrieved "
+        "and Karnataka's figures are reported from S004.*"
     )
 
     return {
@@ -124,33 +215,52 @@ def build_uptake_values(up: pd.DataFrame, pol: pd.DataFrame) -> dict:
     goods_scr = get("4W_goods", "scrapping")
     as_of = str(up.iloc[0]["as_of"]) if len(up) else "unknown"
 
+    # Dates and incentive amounts come from the policy matrix, not from the prose.
+    delhi = pol[pol["state"] == "Delhi"].iloc[0]
+    notified = delhi["notification_date"]
+    effective = delhi["effective_date"]
+    mandate_3w = first_date(policy_row(pol, "Delhi", "3W_passenger", "mandate")["amount"])
+    mandate_n1 = first_date(policy_row(pol, "Delhi", "4W_goods", "mandate")["amount"])
+    mandate_2w = first_date(policy_row(pol, "Delhi", "2W", "mandate")["amount"])
+
+    cap_3w, cap_3w_src = policy_cap(pol, "Delhi", "3W_passenger", "purchase")
+    cap_n1, _ = policy_cap(pol, "Delhi", "4W_goods", "purchase")
+    cap_2w, _ = policy_cap(pol, "Delhi", "2W", "purchase")
+    rate_2w = first_int(policy_row(pol, "Delhi", "2W", "purchase")["amount"])
+
+    weeks = weeks_until(mandate_3w, as_of)
+    months = months_between(effective, as_of)
+
     def count(n: int) -> str:
         return "none" if n == 0 else fmt_inr(n)
 
     f2_body = (
-        "Delhi notified its policy on 30 June 2026 and it took effect the next day. Clause 8.1.1 "
-        "ends new petrol and CNG three-wheeler registrations on 1 January 2027. Clause 8.1.2 "
-        "applies the same date to N1 goods vehicles. With the three-wheeler deadline came a "
-        "Rs 50,000 purchase incentive.\n\n"
-        f"By {as_of}, {fmt_inr(two_w)} two-wheeler buyers had claimed a purchase incentive. "
+        f"Delhi notified its policy on {fmt_long(notified)} and it took effect the next day. "
+        f"Clause 8.1.1 ends new petrol and CNG three-wheeler registrations on "
+        f"{fmt_long(mandate_3w)}. Clause 8.1.2 applies the same date to N1 goods vehicles. With "
+        f"the three-wheeler deadline came a Rs {fmt_inr(cap_3w)} purchase incentive.\n\n"
+        f"By {fmt_long(as_of)}, {fmt_inr(two_w)} two-wheeler buyers had claimed a purchase incentive. "
         f"Three-wheeler buyers had claimed {count(three_w)}. Goods vehicle operators had claimed "
         f"{count(goods)}. Scrappage claims against a conventional three-wheeler: "
         f"{count(three_w_scr)}.\n\n"
-        "The deadline is thirteen months away and the incentive has had no takers in five. "
-        "Something between the offer and the operator is not working, and the published data "
-        "does not say what."
+        f"The deadline is {num_words(weeks)} weeks away and the incentive has had no takers in "
+        f"{num_words(months)} months. Something between the offer and the operator is not working, "
+        "and the published data does not say what."
     )
 
     f2_evidence = (
         "| Segment | Year-1 incentive | Purchase claims | Scrappage claims | Electric-only from |\n"
         "|---|---|---|---|---|\n"
-        f"| Two-wheelers | Rs 10,000/kWh, cap Rs 30,000 | {fmt_inr(two_w)} | {fmt_inr(two_w_scr)} "
-        "| 1 Apr 2028 |\n"
-        f"| Three-wheelers (L5M) | Rs 50,000 | **{three_w}** | **{three_w_scr}** | 1 Jan 2027 |\n"
-        f"| Goods carriers (N1) | Up to Rs 1,00,000 | {goods} | {goods_scr} | 1 Jan 2027 |\n\n"
-        f"*Source: S015, as of {as_of}. [UNVERIFIED] These are reported figures. The Transport "
-        "Department dashboard behind them has not been located, so no count here has been traced "
-        "to a primary record. See QA-014.*"
+        f"| Two-wheelers | Rs {fmt_inr(rate_2w)}/kWh, cap Rs {fmt_inr(cap_2w)} | "
+        f"{fmt_inr(two_w)} | {fmt_inr(two_w_scr)} | {fmt_short(mandate_2w)} |\n"
+        f"| Three-wheelers (L5M) | Rs {fmt_inr(cap_3w)} | **{three_w}** | **{three_w_scr}** | "
+        f"{fmt_short(mandate_3w)} |\n"
+        f"| Goods carriers (N1) | Up to Rs {fmt_inr(cap_n1)} | {goods} | {goods_scr} | "
+        f"{fmt_short(mandate_n1)} |\n\n"
+        f"*Source: S015 for the application counts, as of {fmt_long(as_of)}; S013 for the incentive amounts "
+        "and mandate dates. [UNVERIFIED] These are reported figures. The Transport Department "
+        "dashboard behind them has not been located, so no count here has been traced to a "
+        "primary record. See QA-014.*"
     )
 
     return {
@@ -164,21 +274,28 @@ def build_charging_values(chg: pd.DataFrame) -> dict:
     units = sorted(chg["count_type"].unique().tolist())
     n_rows = len(chg)
     n_verified = int(chg["verified"].astype(str).str.upper().eq("TRUE").sum())
-    india = chg[chg["state"] == "India"]
-    stations = india[india["count_type"] == "public_charging_stations"].sort_values("as_of")
-    delta = ""
-    if len(stations) >= 2:
-        a, b = int(stations.iloc[0]["count"]), int(stations.iloc[-1]["count"])
-        delta = fmt_inr(b - a)
+
+    # As-of dates are lookup keys into charging_seed.csv; the printed figures come from the file.
+    dec_date = "2025-12-31"
+    jul_date = "2026-07-21"
+    aug_date = "2026-08-31"
+    dec, dec_src = charging_value(chg, "public_charging_stations", dec_date)
+    jul, jul_src = charging_value(chg, "public_charging_stations", jul_date)
+    fast, fast_src = charging_value(chg, "public_charging_stations_with_car_fast_charger", jul_date)
+    pts, pts_src = charging_value(chg, "charging_points", aug_date)
+    delta = fmt_inr(jul - dec)
+    gap = months_between(dec_date, jul_date)
 
     f3_body = (
         f"This tracker holds {n_rows} charging observations across {len(units)} counting units. "
-        f"One of them is verified. The gap sits in what gets published rather than in what was "
-        "collected.\n\n"
-        "India's public charging network is reported as 29,151 stations in December 2025 and "
-        f"52,718 stations in July 2026. Same unit, seven months apart, an increase of {delta}. A "
-        "third figure of 67,657 in August 2026 counts charging points, which is a different unit "
-        "and cannot be compared with either.\n\n"
+        f"{num_words(n_verified).capitalize()} of them "
+        f"{'is' if n_verified == 1 else 'are'} verified. The gap sits in what "
+        "gets published rather than in what was collected.\n\n"
+        f"India's public charging network is reported as {fmt_inr(dec)} stations in "
+        f"{month_label(dec_date)} and {fmt_inr(jul)} stations in {month_label(jul_date)}. Same "
+        f"unit, {num_words(gap)} months apart, an increase of {delta}. A third figure of "
+        f"{fmt_inr(pts)} in {month_label(aug_date)} counts charging points, which is a different "
+        "unit and cannot be compared with either.\n\n"
         "The station and point distinction explains the third figure. It does not explain the "
         "first two. That increase would be the fastest build-out the network has seen, in a "
         "period when the flagship central scheme installed no chargers at all. A wider definition "
@@ -187,10 +304,10 @@ def build_charging_values(chg: pd.DataFrame) -> dict:
     )
     f3_evidence = (
         "| Figure | Unit | As of | Source |\n|---|---|---|---|\n"
-        "| 29,151 | public charging stations | 2025-12-31 | S012 |\n"
-        "| 52,718 | public charging stations | 2026-07-21 | S005 |\n"
-        "| 16,561 | stations with a car fast charger | 2026-07-21 | S005 |\n"
-        "| 67,657 | charging points | 2026-08-31 | S012 |\n\n"
+        f"| {fmt_inr(dec)} | public charging stations | {dec_date} | {dec_src} |\n"
+        f"| {fmt_inr(jul)} | public charging stations | {jul_date} | {jul_src} |\n"
+        f"| {fmt_inr(fast)} | stations with a car fast charger | {jul_date} | {fast_src} |\n"
+        f"| {fmt_inr(pts)} | charging points | {aug_date} | {pts_src} |\n\n"
         "*Station counts and charging point counts are never summed or plotted on one axis.*"
     )
     return {
@@ -212,9 +329,11 @@ def build_reg_status(reg: dict) -> str:
     span = f"{months[0]} to {months[-1]}" if months else "no months"
     if len(states) == 1 or len(months) < 12:
         only = (
-            "One state and four months is too short to compare adoption across states, so this "
-            "version makes no cross-state adoption claim. The series is built and tested. It is "
-            "not yet populated."
+            f"{num_words(len(states)).capitalize()} "
+            f"state{'' if len(states) == 1 else 's'} and {num_words(len(months))} "
+            f"month{'' if len(months) == 1 else 's'} is too short to compare adoption across "
+            "states, so this version makes no cross-state adoption claim. The series is built and "
+            "tested. It is not yet populated."
         )
     else:
         only = (
@@ -222,9 +341,9 @@ def build_reg_status(reg: dict) -> str:
             "before-and-after comparison but not a controlled one."
         )
     return (
-        f"**Registrations:** {total} rows loaded, {span}, {len(states)} "
-        f"state{'' if len(states) == 1 else 's'}. {n_ver} verified against a primary pull and "
-        f"{n_un} not. {only}"
+        f"**Registrations:** {num_words(total)} rows loaded, {span}, {num_words(len(states))} "
+        f"state{'' if len(states) == 1 else 's'}. {num_words(n_ver).capitalize()} verified against "
+        f"a primary pull and {num_words(n_un)} not. {only}"
     )
 
 def build_tco_values(tco: dict) -> dict:
@@ -308,18 +427,48 @@ def build_unverified_list(qa: pd.DataFrame, reg: dict, chg: pd.DataFrame, up: pd
     return "\n".join(items)
 
 
-def build_recommendation() -> str:
+def build_recommendation(pol: pd.DataFrame) -> str:
+    cap_3w, _ = policy_cap(pol, "Delhi", "3W_passenger", "purchase")
+    mandate_3w = first_date(policy_row(pol, "Delhi", "3W_passenger", "mandate")["amount"])
     return (
         "**Publish the disbursal count next to the incentive, every month.** Delhi has shown that "
         "an incentive nobody claims looks the same as no incentive, and it took a news report to "
         "establish that. A monthly table of applications received, approved and paid by segment "
-        "would have exposed the three-wheeler problem in August, with the deadline still fourteen "
-        "months out.\n\n"
+        "would have exposed the three-wheeler problem while the deadline was still months away.\n\n"
         "For Delhi, the constraint on three-wheelers is finance and charging time rather than the "
-        "price of the vehicle. Operators lose a shift to charging, and a Rs 50,000 rebate does not "
-        "help them fund the rest of the vehicle. With the mandate fixed at 1 January 2027, the "
-        "interventions that matter are depot charging at the stands where autos wait, and a "
-        "lending product that treats the Rs 50,000 as a down payment."
+        f"price of the vehicle. Operators lose a shift to charging, and a Rs {fmt_inr(cap_3w)} "
+        "rebate does not help them fund the rest of the vehicle. With the mandate fixed at "
+        f"{fmt_long(mandate_3w)}, the interventions that matter are depot charging at the stands "
+        "where autos wait, and a lending product that treats the "
+        f"Rs {fmt_inr(cap_3w)} as a down payment."
+    )
+
+
+def build_limits(reg: dict, pol: pd.DataFrame) -> str:
+    effective = parse_date(pol[pol["state"] == "Delhi"].iloc[0]["effective_date"])
+    post = [m for m in reg["months_covered"] if parse_date(m) >= effective]
+    n_post = len(post)
+    if n_post == 0:
+        lead = (
+            "No post-policy registration month is loaded at this version, so nothing here can "
+            "separate a policy effect from ordinary demand."
+        )
+    else:
+        lead = (
+            f"Only {num_words(n_post)} month{'' if n_post == 1 else 's'} of post-policy "
+            f"registration data exist{'s' if n_post == 1 else ''} at this version. That is not "
+            "enough to separate a policy effect from festive-season demand that begins around "
+            "October. Nothing here claims that a policy caused a change in registrations. The "
+            "strongest claim made is that an instrument exists and a date passed."
+        )
+    return (
+        f"{lead}\n\n"
+        "Registration is not sale and is not vehicle on road. VAHAN records the registering "
+        "RTO rather than the operating jurisdiction, so a vehicle registered in Delhi may "
+        "operate in Haryana. The VAHAN RTO coverage line is recorded with every pull and "
+        "reported with every figure.\n\n"
+        "Population figures are National Commission on Population projections, not "
+        "enumerations."
     )
 
 
@@ -346,12 +495,13 @@ def main() -> int:
         "TITLE_CLAIM": "Delhi is closing the three-wheeler market and nobody has claimed the subsidy",
         "SUBTITLE": (
             "A primary-document tracker of EV policy, registrations and charging in Delhi, "
-            "Maharashtra and Karnataka. Version 0.5."
+            "Maharashtra and Karnataka. Version 0.6.1."
         ),
         "SCOPE_LINE": (
-            f"Three states. {len(pol)} policy measures read from the gazette notification, "
-            "Government Resolution or policy document, each with a clause reference. "
-            f"{n_months} months of registration data from {n_states} "
+            f"{num_words(pol['state'].nunique()).capitalize()} states. {len(pol)} policy measures "
+            "read from the gazette notification, Government Resolution or policy document. "
+            "Delhi's rows carry clause numbers; the other two states cite the source document. "
+            f"{num_words(n_months).capitalize()} months of registration data from {num_words(n_states)} "
             f"state{'s' if n_states != 1 else ''}. {len(chg)} charging observations. "
             f"{len(up)} incentive-uptake rows. Battery electric vehicles only."
         ),
@@ -365,20 +515,9 @@ def main() -> int:
         "CHART_3": "![Charging counts by unit](../charts/chart3_charging_count.png)",
         "CHART_4": "![Incentive applications by segment](../charts/chart4_incentive_uptake.png)",
         "REG_STATUS": build_reg_status(reg),
-        "RECOMMENDATION": build_recommendation(),
+        "RECOMMENDATION": build_recommendation(pol),
         "UNVERIFIED_LIST": build_unverified_list(qa, reg, chg, up),
-        "LIMITS": (
-            "Four months of post-policy registration data exist at this version, which is not "
-            "enough to separate a policy effect from festive-season demand that begins around "
-            "October. Nothing here claims that a policy caused a change in registrations. The "
-            "strongest claim made is that an instrument exists and a date passed.\n\n"
-            "Registration is not sale and is not vehicle on road. VAHAN records the registering "
-            "RTO rather than the operating jurisdiction, so a vehicle registered in Delhi may "
-            "operate in Haryana. The VAHAN RTO coverage line is recorded with every pull and "
-            "reported with every figure.\n\n"
-            "Population figures are National Commission on Population projections, not "
-            "enumerations."
-        ),
+        "LIMITS": build_limits(reg, pol),
         "ACCESS_DATE": ACCESS_DATE,
         "REPO": REPO,
     }

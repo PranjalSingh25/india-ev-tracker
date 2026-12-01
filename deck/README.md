@@ -23,8 +23,8 @@ Or install the **Marp for VS Code** extension and use the preview pane.
 
 | # | Slide | Backed by |
 |---|---|---|
-| 1 | Title and claim | — |
-| 2 | The question | — |
+| 1 | Title and claim | title only |
+| 2 | The question | title only |
 | 3 | Method | `README.md`, `definitions.md` |
 | 4 | Three instruments | `charts/chart2_policy_instruments.png` |
 | 5 | Mandate and zero uptake | `charts/chart4_incentive_uptake.png`, `data/seed/uptake_seed.csv` |

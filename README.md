@@ -1,11 +1,17 @@
 # india-ev-tracker
 
-**Status: v0.6 — policy matrix complete for three states, incentive uptake added, registrations still seeded.**
+**Status (v0.6.1): policy matrix complete for three states, incentive uptake added, registrations still seeded.**
 
-A tracker of electric-vehicle policy, registrations and charging infrastructure in **Delhi,
-Maharashtra and Karnataka**, built from primary government documents. Every figure in the published
-note is generated from the data in this repository by `scripts/04_build_note.py`. Nothing in the
-note is typed by hand.
+**Start here:** [the note](note/EV_Note_v1.md) · [the 8-slide deck](deck/deck_v1.md) · [the QA log](qa_log.csv) · [sources](sources.csv)
+
+Delhi notified an EV policy in June 2026 that ends new petrol and CNG three-wheeler registrations
+on 1 January 2027, attached a Rs 50,000 incentive to it, and reported zero three-wheeler applicants
+five months later. This repository is the evidence behind that sentence and the record of what
+cannot be confirmed.
+
+It tracks electric-vehicle policy, registrations and charging infrastructure in **Delhi, Maharashtra
+and Karnataka**, built from primary government documents. Every figure in the published note is
+generated from the data in this repository by `scripts/04_build_note.py`.
 
 ---
 
@@ -124,8 +130,8 @@ CNG 3W. Incentive applications by segment for Delhi.
 
 **Known limits:**
 
-- Four months of post-notification registration data exist at this version, which cannot separate a
-  policy effect from festive-season demand that starts around October.
+- One month of post-policy registration data exists at this version, which cannot separate a policy
+  effect from festive-season demand that starts around October.
 - VAHAN coverage is not universal. The dashboard reports its own RTO coverage line; it is recorded
   per pull and reported with every registration figure.
 - Registration is not sale and not vehicle on road. A vehicle registered in Delhi may operate in
@@ -139,9 +145,10 @@ CNG 3W. Incentive applications by segment for Delhi.
 
 | Version | Date | Change |
 |---|---|---|
+| v0.6.1 | 2026-12-01 | Source register corrected (S005 and S012 merged), note figures read from data rather than the script, arithmetic and clause-reference claims corrected, requirements and licence added |
 | v0.6 | 2026-11-30 | Delhi notification obtained and QA-001/QA-006 closed; incentive-uptake table and chart added; fuel-label enumeration added to the cleaning step; fourth chart |
 | v0.5 | 2026-11-30 | Repository scaffold, definitions fixed, policy matrix seeded, QA log seeded, pipeline written |
-| v1.0 | — | Registrations for 3 states × 24 months, charging and bus tabs, field check |
+| v1.0 | planned | Registrations for 3 states × 24 months, charging and bus tabs, field check |
 
 Full history in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -150,7 +157,7 @@ Full history in [`CHANGELOG.md`](CHANGELOG.md).
 ## 7. Reproducing
 
 ```bash
-pip install pandas matplotlib openpyxl
+pip install -r requirements.txt
 python run_all.py
 ```
 

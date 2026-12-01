@@ -4,7 +4,33 @@ All notable changes to the tracker. Format follows Keep a Changelog.
 Every data refresh gets an entry here even when nothing else changes, because the commit history is
 the evidence that the tracker is maintained.
 
-## [0.6.0] — 2026-11-30
+## [0.6.1]: 2026-12-01
+
+### Fixed
+- The note reads every figure from `data/` at build time. The four national charger counts, the
+  Delhi incentive amounts, the mandate dates and the registration months were typed into
+  `04_build_note.py`; they now come from `charging_seed.csv`, `policy_seed.csv` and `metrics.json`.
+- Corrected three arithmetic errors: the three-wheeler deadline is five weeks from the uptake date,
+  not thirteen months; the August reference is five months from the deadline, not fourteen; and
+  only one registration month (July 2026) falls after the policy took effect, not four.
+- The note and the repository no longer say every policy row carries a clause reference. Five of
+  23 rows have none.
+
+### Changed
+- **Source register.** S005 and S012 pointed at the same ThatsmyEV article. They are merged into
+  S005, labelled as secondary and dated to the article (13 September 2026). Rows in
+  `charging_seed.csv` that cited S012 now cite S005.
+- Subtitle version corrected from 0.5 to 0.6, then to 0.6.1.
+- `data/seed/README.md` no longer says the Karnataka rows are verified against a PDF that was never
+  retrieved.
+
+### Added
+- `LICENSE` (MIT) and `requirements.txt`.
+- QA-015: state-level and battery-swapping counts cite S005, but that page reports national totals
+  only.
+- README entry point linking the note, deck, QA log and source register.
+
+## [0.6.0]: 2026-11-30
 
 ### Added
 - **Delhi gazette notification (S013)**, F.No. JC/EV/TPT/2026/02/281, Cabinet Decision 3349 of
@@ -34,26 +60,26 @@ the evidence that the tracker is maintained.
 - S013 is bilingual with English clauses interleaved. Two extractions of the same clause can differ
   in wording without differing in meaning; quote the clause number, not the sentence.
 
-## [0.5.0] — 2026-11-30
+## [0.5.0]: 2026-11-30
 
 ### Added
 - Repository scaffold, definitions fixed **before** data collection (`definitions.md`).
-- `sources.csv` — 12 sources, primary-first, each with publisher, document date and access date.
-- `qa_log.csv` — 12 seeded conflicts, 6 open. Includes the charger counting-definition problem
+- `sources.csv`: 12 sources, primary-first, each with publisher, document date and access date.
+- `qa_log.csv`: 12 seeded conflicts, 6 open. Includes the charger counting-definition problem
   (QA-004), the Delhi draft-versus-notified problem (QA-001), and the three-wheeler mandate that
   secondary coverage omits (QA-006).
 - Policy matrix for three states, 21 measures, every row traced to a clause in a primary document.
-- `scripts/01_clean_vahan.py` — flags unknown fuel and category rather than dropping; checks month
+- `scripts/01_clean_vahan.py`: flags unknown fuel and category rather than dropping; checks month
   continuity; writes a cleaning log.
-- `scripts/02_metrics.py` — EV share, monthly growth, EVs per 1,000, charging ratios; three charts.
-- `scripts/03_tco.py` — five-year TCO for e-3W vs CNG 3W, three policy scenarios, break-even daily
+- `scripts/02_metrics.py`: EV share, monthly growth, EVs per 1,000, charging ratios; three charts.
+- `scripts/03_tco.py`: five-year TCO for e-3W vs CNG 3W, three policy scenarios, break-even daily
   kilometres by bisection, three sensitivity tests.
-- `scripts/04_build_note.py` — generates the note from data and **fails the build** if a
+- `scripts/04_build_note.py`: generates the note from data and **fails the build** if a
   placeholder is unfilled, a cited source is missing, or an unverified figure is printed without a
   marker.
-- `note/EV_Note_v1.md` — generated one-pager.
-- `deck/deck_v1.md` — eight slides, Marp markdown.
-- `docs/ecosystem_map.md` — ZET, battery circularity, bus electrification and state TA, mapped to
+- `note/EV_Note_v1.md`: generated one-pager.
+- `deck/deck_v1.md`: eight slides, Marp markdown.
+- `docs/ecosystem_map.md`: ZET, battery circularity, bus electrification and state TA, mapped to
   the three states with the data gap named for each.
 
 ### Changed
@@ -68,10 +94,10 @@ the evidence that the tracker is maintained.
 - Karnataka policy PDF could not be fetched through the proxy on 2026-11-30; figures taken from the
   Invest Karnataka press note (S004) pending a successful pull of S003.
 
-## [Unreleased] — v1.0
+## [Unreleased]: v1.0
 
-- VAHAN pull, 3 states × 24 months (Nov 2024 – Oct 2026), with RTO coverage per pull.
-- Reconcile against the Delhi April–July 2026 benchmarks; log every gap.
+- VAHAN pull, 3 states × 24 months (Nov 2024 to Oct 2026), with RTO coverage per pull.
+- Reconcile against the Delhi April to July 2026 benchmarks; log every gap.
 - Charging and bus tabs filled from Parliament replies.
 - Charger field check, 20 sites across 4 Delhi zones.
-- 3–5 stakeholder interviews.
+- 3 to 5 stakeholder interviews.

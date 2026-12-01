@@ -1,5 +1,5 @@
 """
-01_clean_vahan.py — raw VAHAN exports -> clean registrations table.
+01_clean_vahan.py: raw VAHAN exports -> clean registrations table.
 
 Design rules (see definitions.md):
   * Unknown fuel or category is FLAGGED, never dropped.

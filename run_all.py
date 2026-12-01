@@ -1,5 +1,5 @@
 """
-run_all.py — run the whole pipeline in order.
+run_all.py: run the whole pipeline in order.
 
     python run_all.py
 
