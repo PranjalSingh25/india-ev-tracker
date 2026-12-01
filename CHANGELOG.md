@@ -1,0 +1,77 @@
+# Changelog
+
+All notable changes to the tracker. Format follows Keep a Changelog.
+Every data refresh gets an entry here even when nothing else changes, because the commit history is
+the evidence that the tracker is maintained.
+
+## [0.6.0] — 2026-11-30
+
+### Added
+- **Delhi gazette notification (S013)**, F.No. JC/EV/TPT/2026/02/281, Cabinet Decision 3349 of
+  29 June 2026, notified 30 June, effective 1 July 2026. Closes QA-001 and QA-006.
+- `data/seed/uptake_seed.csv`: six incentive-application rows by segment and instrument, as of
+  26 November 2026 (S015).
+- `charts/chart4_incentive_uptake.png`: purchase applications by segment.
+- **Fuel-label enumeration.** `data/raw/fuel_filter_labels.csv` is filled from the live VAHAN
+  dropdown before any export. `01_clean_vahan.py` writes the labels that actually appeared to
+  `data/clean/fuel_labels_observed.csv`, prints unmapped labels, and logs any cell where
+  `ELECTRIC(BOV)` and `PURE EV` both report a count.
+- `run_all.py`, which runs the four steps in order and stops at the first failure.
+
+### Changed
+- **Finding 2 rewritten.** It previously rested on the draft text. It now rests on the notified
+  clauses and on uptake: 12,584 e-2W purchase claims against zero e-3W claims five months after
+  a Rs 50,000 incentive opened.
+- Delhi's school bus row reclassified from `mandate` to `target`. A fleet target is not a
+  registration mandate, and counting it as one overstated Delhi's mandates by one.
+- All 23 policy rows now carry `status = active`. The draft (S001) is retained for clause-level
+  comparison and is no longer cited for any live figure.
+- Note and deck prose edited to remove rhetorical framing; no figure changed in the edit.
+
+### Known
+- The uptake counts come from a news report, not the Transport Department dashboard. They are
+  marked `verified = FALSE` and printed with an `[UNVERIFIED]` marker.
+- S013 is bilingual with English clauses interleaved. Two extractions of the same clause can differ
+  in wording without differing in meaning; quote the clause number, not the sentence.
+
+## [0.5.0] — 2026-11-30
+
+### Added
+- Repository scaffold, definitions fixed **before** data collection (`definitions.md`).
+- `sources.csv` — 12 sources, primary-first, each with publisher, document date and access date.
+- `qa_log.csv` — 12 seeded conflicts, 6 open. Includes the charger counting-definition problem
+  (QA-004), the Delhi draft-versus-notified problem (QA-001), and the three-wheeler mandate that
+  secondary coverage omits (QA-006).
+- Policy matrix for three states, 21 measures, every row traced to a clause in a primary document.
+- `scripts/01_clean_vahan.py` — flags unknown fuel and category rather than dropping; checks month
+  continuity; writes a cleaning log.
+- `scripts/02_metrics.py` — EV share, monthly growth, EVs per 1,000, charging ratios; three charts.
+- `scripts/03_tco.py` — five-year TCO for e-3W vs CNG 3W, three policy scenarios, break-even daily
+  kilometres by bisection, three sensitivity tests.
+- `scripts/04_build_note.py` — generates the note from data and **fails the build** if a
+  placeholder is unfilled, a cited source is missing, or an unverified figure is printed without a
+  marker.
+- `note/EV_Note_v1.md` — generated one-pager.
+- `deck/deck_v1.md` — eight slides, Marp markdown.
+- `docs/ecosystem_map.md` — ZET, battery circularity, bus electrification and state TA, mapped to
+  the three states with the data gap named for each.
+
+### Changed
+- Government artifact (RTI request / public comment) **removed from scope**. Response times are not
+  controllable and a filed-but-unanswered request is a weak artefact. Replaced by the deck, which
+  is inside the author's control and directly matches the "present quantitative information in a
+  clear, visual format" requirement.
+
+### Known
+- Registration series is seeded with four Delhi months, three of them unverified. The note says so.
+- Charging tab carries 11 observations across 4 counting units. Only 1 is verified.
+- Karnataka policy PDF could not be fetched through the proxy on 2026-11-30; figures taken from the
+  Invest Karnataka press note (S004) pending a successful pull of S003.
+
+## [Unreleased] — v1.0
+
+- VAHAN pull, 3 states × 24 months (Nov 2024 – Oct 2026), with RTO coverage per pull.
+- Reconcile against the Delhi April–July 2026 benchmarks; log every gap.
+- Charging and bus tabs filled from Parliament replies.
+- Charger field check, 20 sites across 4 Delhi zones.
+- 3–5 stakeholder interviews.

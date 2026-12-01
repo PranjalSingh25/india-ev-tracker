@@ -1,0 +1,302 @@
+{
+  "registrations": {
+    "source_of_registrations": "data/seed/registrations_seed.csv (SEED - not verified)",
+    "months_covered": [
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07"
+    ],
+    "states_covered": [
+      "Delhi"
+    ],
+    "verified_rows": 1,
+    "unverified_rows": 3,
+    "ev_share": [],
+    "evs_per_1000_population": [
+      {
+        "state": "Delhi",
+        "evs_per_1000": 1655.05,
+        "basis": "sum of available months only - NOT a stock figure unless the series is complete",
+        "verified": false
+      }
+    ],
+    "monthly_series": [
+      {
+        "state": "Delhi",
+        "month": "2026-04",
+        "count": 7658,
+        "mom_growth": NaN
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-05",
+        "count": 8738,
+        "mom_growth": 0.141
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-06",
+        "count": 9296,
+        "mom_growth": 0.0639
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-07",
+        "count": 10719,
+        "mom_growth": 0.1531
+      }
+    ]
+  },
+  "charging": {
+    "rows": [
+      {
+        "state": "Delhi",
+        "count_type": "public_charging_stations",
+        "count": 1967,
+        "as_of": NaN,
+        "source_id": "S005",
+        "verified": false,
+        "note": "As-of date not stated in the source used. Cannot be plotted against other states until dated."
+      },
+      {
+        "state": "Maharashtra",
+        "count_type": "public_charging_stations",
+        "count": 4155,
+        "as_of": NaN,
+        "source_id": "S005",
+        "verified": false,
+        "note": "As-of date not stated. Same pull as Delhi."
+      },
+      {
+        "state": "Karnataka",
+        "count_type": "public_charging_stations",
+        "count": 5403,
+        "as_of": "2025-02-28",
+        "source_id": "S004",
+        "verified": true,
+        "note": "Stated in the Karnataka policy press note as a Feb 2025 baseline."
+      },
+      {
+        "state": "Karnataka",
+        "count_type": "public_charging_stations",
+        "count": 6805,
+        "as_of": "2026-03-31",
+        "source_id": "S005",
+        "verified": false,
+        "note": "Parliament reply figure. Definition not confirmed against the 5,403 baseline. See QA-005."
+      },
+      {
+        "state": "Delhi",
+        "count_type": "battery_swapping_stations",
+        "count": 878,
+        "as_of": "2025-07-31",
+        "source_id": "S005",
+        "verified": false,
+        "note": "Ministry of Power reply. Swapping is not charging; never summed with charger counts."
+      },
+      {
+        "state": "Karnataka",
+        "count_type": "battery_swapping_stations",
+        "count": 347,
+        "as_of": "2025-07-31",
+        "source_id": "S005",
+        "verified": false,
+        "note": "Same reply series as Delhi."
+      },
+      {
+        "state": "Maharashtra",
+        "count_type": "battery_swapping_stations",
+        "count": 24,
+        "as_of": "2025-07-31",
+        "source_id": "S005",
+        "verified": false,
+        "note": "Same reply series. Value looks implausible against Delhi; verify before use."
+      },
+      {
+        "state": "India",
+        "count_type": "public_charging_stations",
+        "count": 29151,
+        "as_of": "2025-12-31",
+        "source_id": "S012",
+        "verified": false,
+        "note": "Ministry data cited in an industry note. See QA-004."
+      },
+      {
+        "state": "India",
+        "count_type": "public_charging_stations",
+        "count": 52718,
+        "as_of": "2026-07-21",
+        "source_id": "S005",
+        "verified": false,
+        "note": "Lok Sabha written reply. See QA-004."
+      },
+      {
+        "state": "India",
+        "count_type": "public_charging_stations_with_car_fast_charger",
+        "count": 16561,
+        "as_of": "2026-07-21",
+        "source_id": "S005",
+        "verified": false,
+        "note": "Narrower count than total stations. Not comparable with the 52,718 row."
+      },
+      {
+        "state": "India",
+        "count_type": "charging_points",
+        "count": 67657,
+        "as_of": "2026-08-31",
+        "source_id": "S012",
+        "verified": false,
+        "note": "Different unit. Never plot on the same axis as station counts."
+      }
+    ],
+    "conflict": {
+      "units_present": [
+        "battery_swapping_stations",
+        "charging_points",
+        "public_charging_stations",
+        "public_charging_stations_with_car_fast_charger"
+      ],
+      "note": "Station counts and charging-point counts are different units and are never summed or plotted on one axis. See QA-004.",
+      "unreconciled_pairs": [
+        {
+          "from": {
+            "count": 29151,
+            "as_of": "2025-12-31"
+          },
+          "to": {
+            "count": 52718,
+            "as_of": "2026-07-21"
+          },
+          "delta": 23567,
+          "days": null,
+          "why_unresolved": "Same unit, seven months apart. No published note explains the definition change."
+        }
+      ]
+    }
+  },
+  "policy": {
+    "states": [
+      "Delhi",
+      "Karnataka",
+      "Maharashtra"
+    ],
+    "status_counts": {
+      "active": 23
+    },
+    "instrument_matrix": {
+      "Delhi": {
+        "charging": 0,
+        "eligibility": 1,
+        "mandate": 3,
+        "manufacturing": 0,
+        "purchase": 3,
+        "road_tax": 1,
+        "scrapping": 4,
+        "target": 1
+      },
+      "Karnataka": {
+        "charging": 1,
+        "eligibility": 0,
+        "mandate": 0,
+        "manufacturing": 2,
+        "purchase": 0,
+        "road_tax": 0,
+        "scrapping": 0,
+        "target": 0
+      },
+      "Maharashtra": {
+        "charging": 1,
+        "eligibility": 0,
+        "mandate": 0,
+        "manufacturing": 0,
+        "purchase": 4,
+        "road_tax": 1,
+        "scrapping": 0,
+        "target": 1
+      }
+    },
+    "n_rows": 23,
+    "draft_rows": 0
+  },
+  "uptake": {
+    "as_of": "2026-11-26",
+    "rows": [
+      {
+        "state": "Delhi",
+        "segment": "2W",
+        "incentive_type": "purchase",
+        "incentive_value_inr": 30000,
+        "applications": 12584,
+        "as_of": "2026-11-26",
+        "source_id": "S015",
+        "verified": false,
+        "note": "Reported figure. Claim the underlying Transport Department dashboard before citing as a count."
+      },
+      {
+        "state": "Delhi",
+        "segment": "3W_passenger",
+        "incentive_type": "purchase",
+        "incentive_value_inr": 50000,
+        "applications": 0,
+        "as_of": "2026-11-26",
+        "source_id": "S015",
+        "verified": false,
+        "note": "Zero applications against a Rs 50000 incentive, five months after the policy took effect."
+      },
+      {
+        "state": "Delhi",
+        "segment": "4W_goods",
+        "incentive_type": "purchase",
+        "incentive_value_inr": 100000,
+        "applications": 37,
+        "as_of": "2026-11-26",
+        "source_id": "S015",
+        "verified": false,
+        "note": "N1 goods carriers, up to Rs 100000 in year 1."
+      },
+      {
+        "state": "Delhi",
+        "segment": "2W",
+        "incentive_type": "scrapping",
+        "incentive_value_inr": 10000,
+        "applications": 237,
+        "as_of": "2026-11-26",
+        "source_id": "S015",
+        "verified": false,
+        "note": "Against scrapping a BS-IV or older 2W."
+      },
+      {
+        "state": "Delhi",
+        "segment": "3W_passenger",
+        "incentive_type": "scrapping",
+        "incentive_value_inr": 25000,
+        "applications": 0,
+        "as_of": "2026-11-26",
+        "source_id": "S015",
+        "verified": false,
+        "note": "Zero scrappage claims for retiring a conventional 3W."
+      },
+      {
+        "state": "Delhi",
+        "segment": "4W_goods",
+        "incentive_type": "scrapping",
+        "incentive_value_inr": 50000,
+        "applications": 1,
+        "as_of": "2026-11-26",
+        "source_id": "S015",
+        "verified": false,
+        "note": "One N1 scrappage application."
+      }
+    ],
+    "verified_rows": 0,
+    "unverified_rows": 6,
+    "source_id": "S015"
+  },
+  "charts": [
+    "charts/chart1_policy_timeline.png",
+    "charts/chart2_policy_instruments.png",
+    "charts/chart3_charging_count.png",
+    "charts/chart4_incentive_uptake.png"
+  ]
+}

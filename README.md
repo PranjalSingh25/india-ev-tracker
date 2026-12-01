@@ -1,0 +1,175 @@
+# india-ev-tracker
+
+**Status: v0.6 — policy matrix complete for three states, incentive uptake added, registrations still seeded.**
+
+A tracker of electric-vehicle policy, registrations and charging infrastructure in **Delhi,
+Maharashtra and Karnataka**, built from primary government documents. Every figure in the published
+note is generated from the data in this repository by `scripts/04_build_note.py`. Nothing in the
+note is typed by hand.
+
+---
+
+## 1. What it is for
+
+The three states use three different instruments:
+
+| State | Instrument | Primary lever |
+|---|---|---|
+| Delhi | Demand-side plus regulation | Purchase and scrapping incentives, registration mandates |
+| Maharashtra | Demand-side plus targets | Purchase incentives, toll waiver, motor vehicle tax exemption |
+| Karnataka | Supply-side | Manufacturing capex subsidy, cluster development |
+
+They publish in different formats, on different dates, under different definitions. This tracker
+asks whether policy intensity, measured consistently, tracks registrations, and records where the
+published data cannot answer the question. At v0.6 it can describe the policy instruments and expose
+the charging conflict. It cannot yet measure a registration response.
+
+---
+
+## 2. Definitions
+
+Written before any data was pulled, and changed only with a dated `CHANGELOG.md` entry.
+
+### 2.1 What counts as an EV
+**Battery electric only.** Plug-in hybrids, strong hybrids and fuel-cell vehicles are excluded from
+every EV count and share. Fuel-cell vehicles are counted separately in `fuel_other` so the
+exclusion is visible.
+
+VAHAN's fuel filter carries more electric-adjacent labels than the three everyone assumes. The live
+list is enumerated before every pull into `data/raw/fuel_filter_labels.csv`, and the labels that
+actually appear are written to `data/clean/fuel_labels_observed.csv`. A label that is not in the
+declared map is flagged and retained as `UNCLASSIFIED`. See `definitions.md` §2.
+
+### 2.2 Vehicle categories
+Six buckets: `2W`, `3W_passenger`, `3W_goods`, `4W_car`, `4W_goods`, `bus`. The mapping from raw
+VAHAN strings is in `definitions.md` and is applied by `scripts/01_clean_vahan.py`.
+
+### 2.3 Low-speed two-wheelers
+Low-speed e-2Ws (≤25 km/h, ≤250 W) are excluded from the headline EV share, because VAHAN's public
+charts exclude them and a share that is not comparable with the government's own is not useful.
+They stay in a separate row and are reported as a memo line next to every e-2W share.
+
+### 2.4 Denominator
+EV share is BEV registrations divided by all-fuel registrations in the same state, month and
+category bucket. The denominator is pulled in the same session as the numerator so the two cannot
+drift apart by vintage. A month without a denominator gets a blank share, never an interpolated one.
+
+### 2.5 Flow and stock
+Registrations are a flow. Chargers per EV is a stock ratio (cumulative chargers over cumulative EV
+registrations). The two are not mixed in one sentence without naming the basis.
+
+### 2.6 Charging units
+A station and a charging point are different units, and one station can hold several points. Every
+charging figure carries its unit and as-of date, and station counts from different dates are not
+compared without checking whether the definition moved. See QA-004.
+
+---
+
+## 3. Sources
+
+`sources.csv` holds every source with publisher, document date and access date. `data/raw/` holds
+the untouched download, with the access date in the filename. Nothing in `data/clean/` exists
+without a raw file and a `source_id`.
+
+Hierarchy used throughout:
+
+1. Gazette notification, Government Resolution or policy document
+2. Parliament reply, PIB release or ministry dashboard, with the as-of date recorded
+3. Reputable secondary reporting, used to locate the primary or to record a conflict
+4. Nothing else
+
+**VAHAN access:** the legacy `vahan4dashboard` report viewer was discontinued after 15 August 2026.
+Pulls come from `analytics.parivahan.gov.in`. Guides that still name the old viewer are out of date.
+
+---
+
+## 4. Pipeline
+
+```
+data/raw/ --01_clean_vahan.py--> data/clean/ --02_metrics.py--> data/metrics.json + charts/
+                                                    |
+                                      03_tco.py --> data/tco_results.csv
+                                                    |
+                                    04_build_note.py --> note/EV_Note_v1.md
+```
+
+`01_clean_vahan.py` standardises names, checks month continuity, removes exact duplicates, and flags
+unknown-fuel and unknown-category rows instead of deleting them. Every flag is written to
+`data/clean/cleaning_log.csv`. It also writes the fuel-label register and flags cells where
+`ELECTRIC(BOV)` and `PURE EV` both report a count, since those may overlap.
+
+`04_build_note.py` refuses to emit the note if:
+
+- any `{{placeholder}}` is unfilled,
+- any cited `S###` is missing from `sources.csv`,
+- a figure comes from a row with `verified = FALSE` and the note carries no `[UNVERIFIED]` marker.
+
+The note therefore cannot contain a number this repository cannot defend.
+
+---
+
+## 5. Scope and limits
+
+**In scope:** Delhi, Maharashtra, Karnataka. BEV passenger and goods vehicles. State policy
+instruments. Public charging infrastructure. A five-year TCO comparison for e-3W passenger against
+CNG 3W. Incentive applications by segment for Delhi.
+
+**Out of scope:**
+
+- Zero-emission trucks beyond N1. Monthly volumes are too small and the category boundary is
+  inconsistent across views.
+- Battery circularity. No state publishes the data. Mapped qualitatively in `docs/ecosystem_map.md`.
+- All-India aggregates. A national average hides the variation this tracker exists to show.
+- Causality. Nothing here claims a policy caused a change in registrations.
+
+**Known limits:**
+
+- Four months of post-notification registration data exist at this version, which cannot separate a
+  policy effect from festive-season demand that starts around October.
+- VAHAN coverage is not universal. The dashboard reports its own RTO coverage line; it is recorded
+  per pull and reported with every registration figure.
+- Registration is not sale and not vehicle on road. A vehicle registered in Delhi may operate in
+  Haryana.
+- The Delhi incentive-uptake counts in `data/seed/uptake_seed.csv` come from a news report, not from
+  the Transport Department dashboard. They are marked unverified and reported as reported figures.
+
+---
+
+## 6. Update log
+
+| Version | Date | Change |
+|---|---|---|
+| v0.6 | 2026-11-30 | Delhi notification obtained and QA-001/QA-006 closed; incentive-uptake table and chart added; fuel-label enumeration added to the cleaning step; fourth chart |
+| v0.5 | 2026-11-30 | Repository scaffold, definitions fixed, policy matrix seeded, QA log seeded, pipeline written |
+| v1.0 | — | Registrations for 3 states × 24 months, charging and bus tabs, field check |
+
+Full history in [`CHANGELOG.md`](CHANGELOG.md).
+
+---
+
+## 7. Reproducing
+
+```bash
+pip install pandas matplotlib openpyxl
+python run_all.py
+```
+
+or the four steps separately:
+
+```bash
+python scripts/01_clean_vahan.py     # data/raw -> data/clean
+python scripts/02_metrics.py         # data/clean -> metrics.json + charts/
+python scripts/03_tco.py             # TCO model -> data/tco_results.csv
+python scripts/04_build_note.py      # metrics + tco -> note/EV_Note_v1.md
+```
+
+`data/seed/` lets the pipeline run end to end before the VAHAN pull exists. Seed rows carry
+`verified = FALSE` and the note prints them with an `[UNVERIFIED]` marker. The seed data is a
+scaffold, not a finding.
+
+---
+
+## 8. Author
+
+Pranjal Singh, B.Tech Chemical Engineering, Delhi Technological University (2027). Independent
+research project. Not affiliated with RMI, any state government, or any charge point operator.

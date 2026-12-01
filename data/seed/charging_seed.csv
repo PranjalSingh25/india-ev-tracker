@@ -1,0 +1,12 @@
+state,count_type,count,as_of,source_id,verified,note
+Delhi,public_charging_stations,1967,,"S005",FALSE,"As-of date not stated in the source used. Cannot be plotted against other states until dated."
+Maharashtra,public_charging_stations,4155,,"S005",FALSE,"As-of date not stated. Same pull as Delhi."
+Karnataka,public_charging_stations,5403,2025-02-28,S004,TRUE,"Stated in the Karnataka policy press note as a Feb 2025 baseline."
+Karnataka,public_charging_stations,6805,2026-03-31,S005,FALSE,"Parliament reply figure. Definition not confirmed against the 5,403 baseline. See QA-005."
+Delhi,battery_swapping_stations,878,2025-07-31,S005,FALSE,"Ministry of Power reply. Swapping is not charging; never summed with charger counts."
+Karnataka,battery_swapping_stations,347,2025-07-31,S005,FALSE,"Same reply series as Delhi."
+Maharashtra,battery_swapping_stations,24,2025-07-31,S005,FALSE,"Same reply series. Value looks implausible against Delhi; verify before use."
+India,public_charging_stations,29151,2025-12-31,S012,FALSE,"Ministry data cited in an industry note. See QA-004."
+India,public_charging_stations,52718,2026-07-21,S005,FALSE,"Lok Sabha written reply. See QA-004."
+India,public_charging_stations_with_car_fast_charger,16561,2026-07-21,S005,FALSE,"Narrower count than total stations. Not comparable with the 52,718 row."
+India,charging_points,67657,2026-08-31,S012,FALSE,"Different unit. Never plot on the same axis as station counts."

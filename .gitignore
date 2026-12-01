@@ -1,0 +1,31 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+
+# Environment
+.venv/
+venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large raw pulls — keep the manifest, not the bytes.
+# If a raw file must be committed for reproducibility, remove the pattern for that file.
+data/raw/*.csv
+data/raw/*.xlsx
+data/raw/*.xls
+!data/raw/README.md
+!data/raw/MANIFEST.csv
+!data/raw/fuel_filter_labels.csv
+
+# Rendered artefacts — regenerate from source rather than committing binaries
+deck/*.pdf
+deck/*.pptx
+note/*.pdf
+
+# Editor
+.vscode/
+.idea/

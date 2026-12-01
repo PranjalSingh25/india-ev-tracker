@@ -1,0 +1,7 @@
+state,segment,incentive_type,incentive_value_inr,applications,as_of,source_id,verified,note
+Delhi,2W,purchase,30000,12584,2026-11-26,S015,FALSE,"Reported figure. Claim the underlying Transport Department dashboard before citing as a count."
+Delhi,3W_passenger,purchase,50000,0,2026-11-26,S015,FALSE,"Zero applications against a Rs 50000 incentive, five months after the policy took effect."
+Delhi,4W_goods,purchase,100000,37,2026-11-26,S015,FALSE,"N1 goods carriers, up to Rs 100000 in year 1."
+Delhi,2W,scrapping,10000,237,2026-11-26,S015,FALSE,"Against scrapping a BS-IV or older 2W."
+Delhi,3W_passenger,scrapping,25000,0,2026-11-26,S015,FALSE,"Zero scrappage claims for retiring a conventional 3W."
+Delhi,4W_goods,scrapping,50000,1,2026-11-26,S015,FALSE,"One N1 scrappage application."
