@@ -4,6 +4,39 @@ All notable changes to the tracker. Format follows Keep a Changelog.
 Every data refresh gets an entry here even when nothing else changes, because the commit history is
 the evidence that the tracker is maintained.
 
+## [0.6.2]: 2026-12-02
+
+### Fixed
+- **The fuel map was built from memory and was wrong.** Enumerating the live VAHAN filter returned
+  34 labels. Eight in the map did not exist (`ELECTRIC`, `HYBRID`, `PLUG-IN HYBRID`,
+  `STRONG HYBRID`, `MILD HYBRID`, `FUEL CELL`, `CNG`, `LPG`) and 22 real labels were missing. The
+  phantom labels were harmless. The missing ones were not: two hybrid labels and `NOT APPLICABLE`
+  would have been reported as unclassified residue, which inflates the residue figure with trailers
+  and hides real hybrids. See QA-016.
+- The map now lives in `scripts/fuel_map.py` and is imported by both `01_clean_vahan.py` and
+  `02_metrics.py`, which had already drifted apart. `02_metrics.py` was still counting a fuel called
+  `ELECTRIC` that the filter has never offered.
+- `NOT APPLICABLE` has its own class, reported as a count rather than as residue.
+- `definitions.md` section 3 said `E-RICKSHAW WITH CART (G)` maps to passenger three-wheelers while
+  the prose below it and the script both map it to goods. The table now says goods.
+
+### Added
+- `data/raw/fuel_filter_labels.csv` populated: 34 labels, enumerated from the live filter on
+  2 December 2026, each with its class and a note.
+- A build gate. `01_clean_vahan.py` stops if the register names a label the map does not cover, and
+  prints the label. Tested against a synthetic two-row register.
+- `data/raw/README.md` now documents the pull: which source, why it is manual, and the per-state
+  filter settings. The portal requires a solved CAPTCHA before the report renders, so the export is
+  a browser step, not a scripted one.
+
+### Changed
+- The note reports "data and mapping issues" rather than "data conflicts", which is what the log
+  now contains. 16 logged, 7 open.
+- `definitions.md` section 2 rewritten against the verified 34 labels, replacing the assumed list.
+- **The deck is now `deck/EV_Deck_Consulting_v1.pptx`**, nine slides with three native charts and
+  speaker notes. The Marp markdown deck was retired; it remains in git history. Version references,
+  the issue count and the log label inside the PowerPoint were corrected to match this release.
+
 ## [0.6.1]: 2026-12-01
 
 ### Fixed

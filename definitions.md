@@ -26,33 +26,30 @@ definition than under a "electrified vehicles" definition. This is stated in the
 
 ## 2. VAHAN fuel labels
 
-VAHAN's fuel filter has changed over time and is not documented in one place. The three labels
-people assume exist are `ELECTRIC(BOV)`, `PURE EV` and `PLUG-IN HYBRID`. The live list carries more
-than that, and the extra labels change the EV numerator.
+VAHAN's fuel filter is not documented in one place and is not stable between pulls. It was
+enumerated on 2 December 2026 and returned **34 labels**. Two of them are battery electric.
 
-**Enumeration is a step, not an assumption.** Before any export:
+The labels people assume exist are not the whole list, and one assumption is simply wrong.
+`PLUG-IN HYBRID` is not a VAHAN label. The printed string is `PLUG-IN HYBRID EV`.
 
-1. Open the fuel dropdown in the live VAHAN dashboard and copy every label, one per row, into
-   `data/raw/fuel_filter_labels.csv`.
-2. Run the export.
-3. `scripts/01_clean_vahan.py` writes every label that actually appeared in the pull to
-   `data/clean/fuel_labels_observed.csv`, with its treatment and a flag for labels missing from the
-   declared map. An unmapped label is printed as `UNMAPPED` and retained as `UNCLASSIFIED`.
+**The map is `scripts/fuel_map.py`.** `data/raw/fuel_filter_labels.csv` is the register of what the
+live filter offered. The map must cover every label in that register, and `01_clean_vahan.py` stops
+the build if one is missing. Editing the map requires a dated `CHANGELOG.md` entry and a QA row,
+because a wrong entry silently moves the EV count. QA-016 records the first time this control fired
+and what it caught.
 
-The table below is the declared treatment for the labels seen so far. It is edited only with a
-dated `CHANGELOG.md` entry and a QA row, because a wrong entry here silently moves the EV count.
-
-| VAHAN fuel label (as printed) | Treatment | Note |
+| VAHAN fuel label (as printed) | Class | Note |
 |---|---|---|
 | `ELECTRIC(BOV)` | EV | Battery-operated vehicle. The main series. |
 | `PURE EV` | EV | Treated as BEV. Check for double counting against `ELECTRIC(BOV)` in the same month. |
-| `PLUG-IN HYBRID` | Not EV | Excluded; counted in `fuel_other`. |
-| `HYBRID` | Not EV | Excluded; counted in `fuel_other`. |
+| `PLUG-IN HYBRID EV` | Not EV | PHEV. Excluded; counted in `fuel_other`. |
 | `STRONG HYBRID EV` | Not EV | The label contains "EV". It is not one. Excluded. |
-| `FUEL CELL` | Not EV | Excluded; counted in `fuel_other`. |
+| `FUEL CELL HYDROGEN` | Not EV | Excluded; counted in `fuel_other`. |
 | `SOLAR` | Not EV | Excluded; counted in `fuel_other`. |
-| `PETROL`, `DIESEL`, `CNG ONLY`, `LPG ONLY` | Comparator | Denominator only. |
-| `PETROL/HYBRID`, `DIESEL/HYBRID` | Not EV | Excluded; counted in `fuel_other`. |
+| `PETROL/HYBRID`, `DIESEL/HYBRID`, `PETROL(E20)/HYBRID`, `PETROL/HYBRID/CNG`, `PETROL(E20)/HYBRID/CNG` | Not EV | Hybrids. Excluded; counted in `fuel_other`. |
+| `PETROL`, `PETROL(E20)`, `DIESEL`, `CNG ONLY`, `LPG ONLY`, `PETROL/CNG`, `PETROL(E20)/CNG`, `PETROL/LPG`, `PETROL(E20)/LPG`, `DUAL DIESEL/CNG`, `DUAL DIESEL/LNG`, `DUAL DIESEL/BIO CNG` | Comparator | Denominator only. |
+| `BIO-CNG/BIO-GAS`, `DI-METHYL ETHER`, `ETHANOL(E100)`, `FLEX-FUEL(BIO-DIESEL)`, `FLEX-FUEL(ETHANOL)`, `HCNG`, `HYDROGEN(ICE)`, `LNG`, `METHANOL`, `PETROL/METHANOL` | Not EV | Alternative fuel. Excluded from both series. |
+| `NOT APPLICABLE` | Not a fuel | No fuel record, usually trailers. Reported separately, never as residue. |
 | *(anything else)* | `UNCLASSIFIED` | Retained and flagged. Never dropped. |
 
 **Rule:** if `ELECTRIC(BOV)` and `PURE EV` both return non-zero for the same state-month-category,
@@ -67,8 +64,8 @@ cleaning-log row for every such cell and records the sum as potentially double-c
 |---|---|
 | `2W` | `MOTOR CYCLE`, `SCOOTER`, `MOPED`, `TWO WHEELER` |
 | `2W_lowspeed` | Low-speed e-2W, where reported separately |
-| `3W_passenger` | `AUTO RICKSHAW`, `E-RICKSHAW(P)`, `E-RICKSHAW WITH CART (G)`, `THREE WHEELER (PASSENGER)` |
-| `3W_goods` | `GOODS CARRIER` (3W), `THREE WHEELER (GOODS)` |
+| `3W_passenger` | `AUTO RICKSHAW`, `E-RICKSHAW(P)`, `E-RICKSHAW`, `THREE WHEELER (PASSENGER)` |
+| `3W_goods` | `E-RICKSHAW WITH CART (G)`, `GOODS CARRIER` (3W), `THREE WHEELER (GOODS)` |
 | `4W_car` | `MOTOR CAR`, `JEEP`, `TAXI`, `FOUR WHEELER (PASSENGER)` |
 | `4W_goods` | `LIGHT GOODS VEHICLE`, `GOODS CARRIER` (4W), N1 |
 | `bus` | `BUS`, `STAGE CARRIAGE`, `CONTRACT CARRIAGE` |

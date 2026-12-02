@@ -1,10 +1,10 @@
 # Delhi is closing the three-wheeler market and nobody has claimed the subsidy
 
-**A primary-document tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.6.1.**
+**A primary-document tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.6.2.**
 
 Three states. 23 policy measures read from the gazette notification, Government Resolution or policy document. Delhi's rows carry clause numbers; the other two states cite the source document. Four months of registration data from one state. 11 charging observations. 6 incentive-uptake rows. Battery electric vehicles only.
 
-Definitions were fixed before any data was pulled. 15 data conflicts are logged in `qa_log.csv`, and 7 of them are still open and named at the end of this note. Every figure below is generated from the repository by script.
+Definitions were fixed before any data was pulled. 16 data and mapping issues are logged in `qa_log.csv`, and 7 of them are still open and named at the end of this note. Every figure below is generated from the repository by script.
 
 **Registrations:** four rows loaded, 2026-04 to 2026-07, one state. One verified against a primary pull and three not. One state and four months is too short to compare adoption across states, so this version makes no cross-state adoption claim. The series is built and tested. It is not yet populated.
 

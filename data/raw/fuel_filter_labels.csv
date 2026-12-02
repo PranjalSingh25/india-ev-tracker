@@ -1,1 +1,35 @@
 fuel_label,treatment,origin,note
+BIO-CNG/BIO-GAS,OTHER,live VAHAN fuel filter 2026-12-02,Not battery electric and not a petrol or diesel comparator
+CNG ONLY,COMPARATOR,live VAHAN fuel filter 2026-12-02,Fossil reference series
+DI-METHYL ETHER,OTHER,live VAHAN fuel filter 2026-12-02,Compression-ignition alternative
+DIESEL,COMPARATOR,live VAHAN fuel filter 2026-12-02,Fossil reference series
+DIESEL/HYBRID,OTHER,live VAHAN fuel filter 2026-12-02,Hybrid; excluded from EV count by definitions.md
+DUAL DIESEL/BIO CNG,COMPARATOR,live VAHAN fuel filter 2026-12-02,Fossil reference series
+DUAL DIESEL/CNG,COMPARATOR,live VAHAN fuel filter 2026-12-02,Fossil reference series
+DUAL DIESEL/LNG,COMPARATOR,live VAHAN fuel filter 2026-12-02,Fossil reference series
+ELECTRIC(BOV),EV,live VAHAN fuel filter 2026-12-02,Main BEV series; overlaps with PURE EV in some pulls
+ETHANOL(E100),OTHER,live VAHAN fuel filter 2026-12-02,Ethanol; excluded from both series
+FLEX-FUEL(BIO-DIESEL),OTHER,live VAHAN fuel filter 2026-12-02,Flex fuel; excluded from both series
+FLEX-FUEL(ETHANOL),OTHER,live VAHAN fuel filter 2026-12-02,Flex fuel; excluded from both series
+FUEL CELL HYDROGEN,OTHER,live VAHAN fuel filter 2026-12-02,FCEV; excluded from BEV by definitions.md
+HCNG,OTHER,live VAHAN fuel filter 2026-12-02,Blended gas; excluded from both series
+HYDROGEN(ICE),OTHER,live VAHAN fuel filter 2026-12-02,Combustion hydrogen; excluded from both series
+LNG,OTHER,live VAHAN fuel filter 2026-12-02,Excluded from both series
+LPG ONLY,COMPARATOR,live VAHAN fuel filter 2026-12-02,Fossil reference series
+METHANOL,OTHER,live VAHAN fuel filter 2026-12-02,Excluded from both series
+NOT APPLICABLE,NOT_A_FUEL,live VAHAN fuel filter 2026-12-02,Reported for vehicles with no fuel record such as trailers; not residue
+PETROL,COMPARATOR,live VAHAN fuel filter 2026-12-02,Fossil reference series
+PETROL(E20),COMPARATOR,live VAHAN fuel filter 2026-12-02,Fossil reference series; new label not in the assumed map
+PETROL(E20)/CNG,COMPARATOR,live VAHAN fuel filter 2026-12-02,Fossil reference series; new label
+PETROL(E20)/HYBRID,OTHER,live VAHAN fuel filter 2026-12-02,Hybrid; new label
+PETROL(E20)/HYBRID/CNG,OTHER,live VAHAN fuel filter 2026-12-02,Hybrid; new label
+PETROL(E20)/LPG,COMPARATOR,live VAHAN fuel filter 2026-12-02,Fossil reference series; new label
+PETROL/CNG,COMPARATOR,live VAHAN fuel filter 2026-12-02,Fossil reference series
+PETROL/HYBRID,OTHER,live VAHAN fuel filter 2026-12-02,Hybrid; excluded from EV count by definitions.md
+PETROL/HYBRID/CNG,OTHER,live VAHAN fuel filter 2026-12-02,Hybrid; new label
+PETROL/LPG,COMPARATOR,live VAHAN fuel filter 2026-12-02,Fossil reference series
+PETROL/METHANOL,OTHER,live VAHAN fuel filter 2026-12-02,Excluded from both series
+PLUG-IN HYBRID EV,OTHER,live VAHAN fuel filter 2026-12-02,PHEV; excluded from BEV by definitions.md
+PURE EV,EV,live VAHAN fuel filter 2026-12-02,BEV; overlaps with ELECTRIC(BOV) in some pulls
+SOLAR,OTHER,live VAHAN fuel filter 2026-12-02,Excluded from BEV by definitions.md
+STRONG HYBRID EV,OTHER,live VAHAN fuel filter 2026-12-02,SHEV; excluded from BEV by definitions.md

@@ -20,6 +20,8 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker
 import pandas as pd
 
+from fuel_map import EV_LABELS
+
 ROOT = Path(__file__).resolve().parent.parent
 CLEAN = ROOT / "data" / "clean" / "registrations.csv"
 SEED_REG = ROOT / "data" / "seed" / "registrations_seed.csv"
@@ -51,7 +53,7 @@ def load_registrations() -> tuple[pd.DataFrame, str]:
 
 
 def compute_metrics(df: pd.DataFrame, origin: str) -> dict:
-    ev = df[df["fuel"].astype(str).str.upper().isin(["ELECTRIC(BOV)", "PURE EV", "ELECTRIC"])]
+    ev = df[df["fuel"].astype(str).str.upper().isin(sorted(EV_LABELS))]
 
     by_state_month = (
         ev.groupby(["state", "month"], as_index=False)["count"].sum().sort_values(["state", "month"])
@@ -62,7 +64,7 @@ def compute_metrics(df: pd.DataFrame, origin: str) -> dict:
     if "denominator_all_fuel" in df.columns:
         for (state, month), g in df.groupby(["state", "month"]):
             den = pd.to_numeric(g["denominator_all_fuel"], errors="coerce").dropna()
-            num = pd.to_numeric(g.loc[g["fuel"].astype(str).str.upper().isin(["ELECTRIC(BOV)", "PURE EV", "ELECTRIC"]), "count"], errors="coerce").sum()
+            num = pd.to_numeric(g.loc[g["fuel"].astype(str).str.upper().isin(sorted(EV_LABELS)), "count"], errors="coerce").sum()
             if len(den) and den.iloc[0] > 0:
                 shares.append({
                     "state": state, "month": month,
@@ -167,7 +169,7 @@ def style(ax, title: str, subtitle: str | None = None) -> None:
 
 
 def chart_timeline(df: pd.DataFrame) -> Path:
-    ev = df[df["fuel"].astype(str).str.upper().isin(["ELECTRIC(BOV)", "PURE EV", "ELECTRIC"])].copy()
+    ev = df[df["fuel"].astype(str).str.upper().isin(sorted(EV_LABELS))].copy()
     ev["verified"] = ev["verified"].astype(str).str.upper().eq("TRUE")
     s = (ev.groupby(["state", "month"], as_index=False)
            .agg(count=("count", "sum"), verified=("verified", "all"))

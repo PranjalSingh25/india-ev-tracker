@@ -39,6 +39,37 @@ A raw file without a manifest row is treated as unattributed and is not used.
 4. Raw pulls are gitignored by default. If a file is small and essential for reproducibility,
    remove the pattern in `.gitignore` for that specific file and say why in the commit message.
 
+## How to pull, and why it is a manual step
+
+The source is `analytics.parivahan.gov.in/analytics/vahanpublicreport`. It replaced the legacy
+`vahan4dashboard`, which was discontinued after 15 August 2026 (QA-007).
+
+The fuel filter is readable without any interaction: the 34 labels are in the page markup, and that
+is where `fuel_filter_labels.csv` came from. The report is not. The form bears a CAPTCHA
+(`/analytics/captcha-gen`), and the results table only renders after a POST that carries a solved
+CAPTCHA. There is no documented bulk download and no captcha-free endpoint, so the export is done
+by hand in a browser, one state at a time.
+
+Per state, in the public report form:
+
+| Field | Value |
+|---|---|
+| State | Delhi, then Maharashtra, then Karnataka, one export each |
+| Time period | Calendar year, or a custom range from 2024-12-01 to 2026-11-30 |
+| Category group | leave at all |
+| Fuel | leave at all |
+| EV type | leave at all |
+| Status | Registered |
+
+Export each one, name it `vahan_<state>_<YYYYMMDD>.csv`, and add a row to `MANIFEST.csv` with the
+access date. `01_clean_vahan.py` takes it from there: it maps the fuel labels, flags anything the
+map does not cover, checks month continuity, and writes `data/clean/registrations.csv`. The
+registration chart with policy markers is already wired in `02_metrics.py` and will redraw itself
+against the new data on the next `python run_all.py`. No code change is needed to switch from seed
+to real data.
+
 ## What is here now
 
-Nothing. The pipeline runs on `data/seed/` until the first pull. See `CHANGELOG.md` v0.6.1.
+`fuel_filter_labels.csv` is populated: 34 labels, enumerated from the live filter on 2 December
+2026. No registration export has been pulled, so `MANIFEST.csv` is empty and the pipeline runs on
+`data/seed/`. See `CHANGELOG.md` v0.6.2.

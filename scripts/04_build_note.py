@@ -495,7 +495,7 @@ def main() -> int:
         "TITLE_CLAIM": "Delhi is closing the three-wheeler market and nobody has claimed the subsidy",
         "SUBTITLE": (
             "A primary-document tracker of EV policy, registrations and charging in Delhi, "
-            "Maharashtra and Karnataka. Version 0.6.1."
+            "Maharashtra and Karnataka. Version 0.6.2."
         ),
         "SCOPE_LINE": (
             f"{num_words(pol['state'].nunique()).capitalize()} states. {len(pol)} policy measures "
@@ -506,8 +506,8 @@ def main() -> int:
             f"{len(up)} incentive-uptake rows. Battery electric vehicles only."
         ),
         "METHOD_LINE": (
-            f"Definitions were fixed before any data was pulled. {n_qa} data conflicts are logged "
-            f"in `qa_log.csv`, and {n_open} of them are still open and named at the end of this "
+            f"Definitions were fixed before any data was pulled. {n_qa} data and mapping issues are "
+            f"logged in `qa_log.csv`, and {n_open} of them are still open and named at the end of this "
             "note. Every figure below is generated from the repository by script."
         ),
         "CHART_1": "![Registrations with policy dates](../charts/chart1_policy_timeline.png)",

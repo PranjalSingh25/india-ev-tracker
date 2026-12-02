@@ -26,34 +26,18 @@ RAW = ROOT / "data" / "raw"
 CLEAN = ROOT / "data" / "clean"
 
 # --- Fuel mapping -----------------------------------------------------------
-# The labels below were transcribed from the live VAHAN fuel filter on 2026-11-30.
-# The filter list is not stable and is not documented in one place, so it is re-enumerated at
-# every pull and written to data/raw/fuel_filter_labels.csv. Do not extend this set from memory:
-# a label that is not in the live list is a guess, and a guess here changes the EV numerator.
-#
-# NOTE: ELECTRIC(BOV), PURE EV and PLUG-IN HYBRID are the three labels people assume exist.
-# They are not the full list. Enumerate first, then map.
-EV_FUELS = {
-    "ELECTRIC(BOV)",        # battery-operated vehicle, the main series
-    "PURE EV",              # treated as BEV, but check for overlap with ELECTRIC(BOV)
-    "ELECTRIC",             # appears in some state-level exports
-}
-OTHER_FUELS = {
-    "PLUG-IN HYBRID", "PLUG-IN HYBRID EV", "HYBRID", "STRONG HYBRID",
-    "STRONG HYBRID EV", "MILD HYBRID", "FUEL CELL", "SOLAR",
-    "PETROL/HYBRID", "DIESEL/HYBRID",
-}
-COMPARATOR_FUELS = {"PETROL", "DIESEL", "CNG ONLY", "LPG ONLY", "CNG", "LPG", "PETROL/CNG"}
+# The map lives in fuel_map.py so that this step and 02_metrics.py cannot drift apart.
+# It was enumerated from the live VAHAN filter on 2026-12-02: 34 labels, of which 2 are BEV.
+# See data/raw/fuel_filter_labels.csv for the register and QA-016 for what the earlier
+# assumed map got wrong. Do not extend the map from memory: a guessed label changes the
+# EV numerator, and the filter is not stable between pulls.
+from fuel_map import (  # noqa: E402  (import after sys.path is set by the interpreter)
+    DECLARED_LABELS,
+    OVERLAP_PRONE_EV_LABELS as OVERLAP_PRONE_LABELS,
+    classify as classify_fuel,
+)
 
-DECLARED_LABELS = {
-    **{k: "EV" for k in EV_FUELS},
-    **{k: "OTHER" for k in OTHER_FUELS},
-    **{k: "COMPARATOR" for k in COMPARATOR_FUELS},
-}
-# Labels that must never be summed with each other even though both map to EV. If two of these
-# return non-zero for the same state-month-category, the EV count may be double-counted and the
-# combination is flagged rather than added.
-OVERLAP_PRONE_LABELS = {"ELECTRIC(BOV)", "PURE EV"}
+LABEL_REGISTER = RAW / "fuel_filter_labels.csv"
 
 # --- Category mapping -------------------------------------------------------
 # Longest patterns first so that "E-RICKSHAW WITH CART (G)" is not caught by "E-RICKSHAW".
@@ -84,15 +68,8 @@ MONTH_RE = re.compile(r"^(?P<y>\d{4})-(?P<m>\d{2})$")
 
 
 def map_fuel(raw: str) -> tuple[str, str]:
-    """Return (fuel_class, is_ev_flag). fuel_class in {EV, OTHER, COMPARATOR, UNCLASSIFIED}."""
-    f = (raw or "").strip().upper()
-    if f in EV_FUELS:
-        return "EV", "TRUE"
-    if f in OTHER_FUELS:
-        return "OTHER", "FALSE"
-    if f in COMPARATOR_FUELS:
-        return "COMPARATOR", "FALSE"
-    return "UNCLASSIFIED", "UNKNOWN"
+    """Return (fuel_class, is_ev_flag). fuel_class in {EV, COMPARATOR, OTHER, NOT_A_FUEL, UNCLASSIFIED}."""
+    return classify_fuel(raw)
 
 
 def map_category(raw: str) -> str:
@@ -157,6 +134,23 @@ def write_label_register(df: pd.DataFrame, path: Path) -> pd.DataFrame:
     seen = seen.sort_values(["in_declared_map", "total_count"], ascending=[True, False])
     seen.to_csv(path, index=False)
     return seen
+
+
+def check_label_register(path: Path) -> tuple[int, list[str]]:
+    """Compare the enumerated filter list against the declared map.
+
+    The register is filled from the live VAHAN dropdown before an export. If it names a label
+    the map does not know, the EV numerator is being decided by a guess, so the run stops.
+    An empty register is not an error for the seed pipeline, which pulls no raw data.
+    """
+    if not path.exists():
+        return 0, []
+    reg = pd.read_csv(path)
+    if "fuel_label" not in reg.columns or reg.empty:
+        return 0, []
+    seen = reg["fuel_label"].astype(str).str.strip().str.upper()
+    missing = sorted(set(seen) - set(DECLARED_LABELS))
+    return len(seen), missing
 
 
 def normalise(path: Path) -> tuple[pd.DataFrame, list[dict]]:
@@ -236,13 +230,24 @@ def continuity_check(df: pd.DataFrame) -> list[dict]:
 
 def main() -> int:
     CLEAN.mkdir(parents=True, exist_ok=True)
+
+    n_registered, missing_labels = check_label_register(LABEL_REGISTER)
+    if n_registered:
+        print(f"[01_clean_vahan] fuel register: {n_registered} labels enumerated from the live filter")
+    if missing_labels:
+        print(f"[01_clean_vahan] FAIL: the live filter names labels the map does not cover:")
+        for label in missing_labels:
+            print(f"    {label}")
+        print("  Add each one to scripts/fuel_map.py with a QA row before mapping it.")
+        return 1
+
     raw_files = sorted(RAW.glob("vahan_*.csv"))
     if not raw_files:
         print(f"[01_clean_vahan] no raw files in {RAW}")
         print("  Expected: vahan_<state>_<YYYYMMDD>.csv")
         print("  Pipeline will fall back to data/seed/registrations_seed.csv in 02_metrics.py.")
-        print("  Step 1 for a real pull is data/raw/fuel_filter_labels.csv: copy every label in")
-        print("  the live VAHAN fuel dropdown, one per row, before running the export.")
+        print("  The next step is the export itself: three states, 24 months, from")
+        print("  analytics.parivahan.gov.in. The fuel register is already enumerated.")
         return 0
 
     frames, logs = [], []
@@ -271,7 +276,9 @@ def main() -> int:
     labels = write_label_register(clean, CLEAN / "fuel_labels_observed.csv")
     unmapped = labels[~labels["in_declared_map"]]
     n_unclass = int((clean["category_bucket"] == "UNCLASSIFIED").sum() + (clean["fuel_class"] == "UNCLASSIFIED").sum())
+    n_not_a_fuel = int((clean["fuel_class"] == "NOT_A_FUEL").sum())
     print(f"[01_clean_vahan] wrote {out} ({len(clean)} rows)")
+    print(f"[01_clean_vahan] not-a-fuel rows (trailers and similar): {n_not_a_fuel}")
     print(f"[01_clean_vahan] fuel labels observed ({len(labels)}): "
           + ", ".join(labels["fuel_label"].tolist()))
     if len(unmapped):

@@ -1,8 +1,8 @@
 # india-ev-tracker
 
-**Status (v0.6.1): policy matrix complete for three states, incentive uptake added, registrations still seeded.**
+**Status (v0.6.2): policy matrix complete for three states, incentive uptake added, registrations still seeded.**
 
-**Start here:** [the note](note/EV_Note_v1.md) · [the 8-slide deck](deck/deck_v1.md) · [the QA log](qa_log.csv) · [sources](sources.csv)
+**Start here:** [the note](note/EV_Note_v1.md) · [the 9-slide deck](deck/EV_Deck_Consulting_v1.pptx) · [the QA log](qa_log.csv) · [sources](sources.csv)
 
 Delhi notified an EV policy in June 2026 that ends new petrol and CNG three-wheeler registrations
 on 1 January 2027, attached a Rs 50,000 incentive to it, and reported zero three-wheeler applicants
@@ -42,9 +42,10 @@ every EV count and share. Fuel-cell vehicles are counted separately in `fuel_oth
 exclusion is visible.
 
 VAHAN's fuel filter carries more electric-adjacent labels than the three everyone assumes. The live
-list is enumerated before every pull into `data/raw/fuel_filter_labels.csv`, and the labels that
-actually appear are written to `data/clean/fuel_labels_observed.csv`. A label that is not in the
-declared map is flagged and retained as `UNCLASSIFIED`. See `definitions.md` §2.
+list was enumerated on 2 December 2026 and holds 34 labels, of which 2 are battery electric. The
+register is `data/raw/fuel_filter_labels.csv`, the map is `scripts/fuel_map.py`, and the labels that
+actually appear in a pull are written to `data/clean/fuel_labels_observed.csv`. A label the map does
+not cover stops the build instead of being dropped. See `definitions.md` §2 and QA-016.
 
 ### 2.2 Vehicle categories
 Six buckets: `2W`, `3W_passenger`, `3W_goods`, `4W_car`, `4W_goods`, `bus`. The mapping from raw
@@ -145,6 +146,7 @@ CNG 3W. Incentive applications by segment for Delhi.
 
 | Version | Date | Change |
 |---|---|---|
+| v0.6.2 | 2026-12-02 | Fuel map rebuilt from the live VAHAN filter (34 labels); 8 phantom labels removed, 22 real ones added; map shared between cleaning and metrics; register-coverage build gate; pull procedure documented |
 | v0.6.1 | 2026-12-01 | Source register corrected (S005 and S012 merged), note figures read from data rather than the script, arithmetic and clause-reference claims corrected, requirements and licence added |
 | v0.6 | 2026-11-30 | Delhi notification obtained and QA-001/QA-006 closed; incentive-uptake table and chart added; fuel-label enumeration added to the cleaning step; fourth chart |
 | v0.5 | 2026-11-30 | Repository scaffold, definitions fixed, policy matrix seeded, QA log seeded, pipeline written |
