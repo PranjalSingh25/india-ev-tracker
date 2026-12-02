@@ -17,15 +17,28 @@ PowerPoint, with three native charts and speaker notes.
 
 | # | Slide | Backed by |
 |---|---|---|
-| 1 | Title and claim | title only |
+| 1 | Title and claim | `uptake_seed.csv`, S013 cl 8.1.1 |
 | 2 | Three states, three bets | `data/seed/policy_seed.csv`, `sources.csv` |
 | 3 | Approach and QA posture | `README.md`, `qa_log.csv` |
-| 4 | Delhi policy detail | `data/seed/policy_seed.csv` (S013, clauses) |
-| 5 | Incentive uptake | `data/seed/uptake_seed.csv` (S015) |
+| 4 | Delhi policy detail | S013 cl 4.2.2, 4.3.1 (year-2 and year-3 taper), 4.6.1 to 4.6.4, 8.1.1, 8.1.2, 8.2.1 |
+| 5 | Incentive uptake | `data/seed/uptake_seed.csv` (S015); 4 kWh battery floor S013 cl 4.3.1; PM E-DRIVE approved-list condition S014 cl 10.3.2 |
 | 6 | Charging does not reconcile | `data/seed/charging_seed.csv` (S005), QA-004 |
 | 7 | Unit economics | `data/tco_results.csv` |
 | 8 | Implications | slides 4 to 6 |
 | 9 | Next release | `CHANGELOG.md` |
+
+Clause references above were read in the notified gazette and the operational guidelines, both of
+which are registered as S013 and S014.
+
+## Outstanding on the deck
+
+Slides 5 and 6 name publications that `sources.csv` does not hold: Business Today (25 Nov 2026),
+Autocar Pro, The Pioneer (2 Jul 2026), WRI India, and Business Standard (4 Aug 2026). The figures
+those slides use are carried by registered sources (S015 for the application counts, S005 for the
+charging series), but the names do not resolve. Either add a register row with publisher, date and
+URL for each, or cut the names back to what the register holds. The PM E-DRIVE figure on slide 6
+(6,562 chargers sanctioned, none installed by 22 July 2026) is not in any data file and rests on
+that Business Standard citation alone.
 
 ## History
 

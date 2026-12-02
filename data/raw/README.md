@@ -62,11 +62,28 @@ Per state, in the public report form:
 | Status | Registered |
 
 Export each one, name it `vahan_<state>_<YYYYMMDD>.csv`, and add a row to `MANIFEST.csv` with the
-access date. `01_clean_vahan.py` takes it from there: it maps the fuel labels, flags anything the
-map does not cover, checks month continuity, and writes `data/clean/registrations.csv`. The
-registration chart with policy markers is already wired in `02_metrics.py` and will redraw itself
-against the new data on the next `python run_all.py`. No code change is needed to switch from seed
-to real data.
+access date.
+
+### What the file must contain
+
+`01_clean_vahan.py` reads five columns and rejects the file if any are missing:
+
+| Column | Format | Note |
+|---|---|---|
+| `state` | `Delhi`, `Maharashtra`, `Karnataka` | Matches the name in the report |
+| `month` | `YYYY-MM` | A registration month, not the pull date |
+| `vehicle_category` | the report's vehicle-class text | Mapped in `definitions.md` section 3 |
+| `fuel` | the report's fuel label | Must appear in `fuel_filter_labels.csv` |
+| `count` | integer | Registrations for that month, category and fuel |
+
+The portal export does not use these names. Rename the headers, do not reshape the rows: one row per
+state, month, category and fuel, with no merged cells. A totals row is dropped and logged by the
+month check rather than silently counted, but it is cleaner not to export one.
+
+`01_clean_vahan.py` then maps the fuel labels, flags anything the map does not cover, checks month
+continuity, and writes `data/clean/registrations.csv`. The registration chart with policy markers is
+already wired in `02_metrics.py` and will redraw itself against the new data on the next
+`python run_all.py`. No code change is needed to switch from seed to real data.
 
 ## What is here now
 

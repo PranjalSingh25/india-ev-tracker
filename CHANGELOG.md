@@ -19,6 +19,12 @@ the evidence that the tracker is maintained.
 - `NOT APPLICABLE` has its own class, reported as a count rather than as residue.
 - `definitions.md` section 3 said `E-RICKSHAW WITH CART (G)` maps to passenger three-wheelers while
   the prose below it and the script both map it to goods. The table now says goods.
+- **Column shift in `policy_seed.csv`.** Five Maharashtra and Karnataka rows carried the source id in
+  `page_or_clause` and a prose note in `source_id`, so those five had no usable citation at all. All
+  23 rows now carry a source id that resolves in `sources.csv`, and the five notes sit in `note`. The
+  honest count of clause-cited rows is 13, all Delhi, not the 18 the file implied.
+- QA-010 extended: the matrix records a Maharashtra effective date of 1 April 2025 against a GR
+  dated 23 May 2025, which would make the policy retrospective. The GR has not been read.
 
 ### Added
 - `data/raw/fuel_filter_labels.csv` populated: 34 labels, enumerated from the live filter on
@@ -36,6 +42,10 @@ the evidence that the tracker is maintained.
 - **The deck is now `deck/EV_Deck_Consulting_v1.pptx`**, nine slides with three native charts and
   speaker notes. The Marp markdown deck was retired; it remains in git history. Version references,
   the issue count and the log label inside the PowerPoint were corrected to match this release.
+- `deck/README.md` now maps each slide to the clause or file behind it, and names the one remaining
+  citation gap: five publications on slides 5 and 6 are not in `sources.csv`.
+- `data/raw/README.md` states the five columns a VAHAN export must carry and how the portal's own
+  headers map onto them, so the manual pull step has a defined output rather than a hoped-for one.
 
 ## [0.6.1]: 2026-12-01
 
