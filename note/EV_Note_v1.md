@@ -60,7 +60,7 @@ The deadline is five weeks away and the incentive has had no takers in five mont
 
 This tracker holds 11 charging observations across 4 counting units. One of them is verified. The gap sits in what gets published rather than in what was collected.
 
-India's public charging network is reported as 29,151 stations in December 2025 and 52,718 stations in July 2026. Same unit, seven months apart, an increase of 23,567. A third figure of 67,657 in August 2026 counts charging points, which is a different unit and cannot be compared with either.
+India's public charging network is reported as 29,151 stations in December 2025 and 52,718 stations in July 2026. Both carry the station label, seven months apart, an increase of 23,567. A third figure of 67,657 in August 2026 counts charging points, which is a different unit and cannot be compared with either.
 
 The station and point distinction explains the third figure. It does not explain the first two. That increase would be the fastest build-out the network has seen, in a period when the flagship central scheme installed no chargers at all. A wider definition is the likelier explanation. No published document says which, so this tracker does not compute a growth rate across the gap (QA-004).
 

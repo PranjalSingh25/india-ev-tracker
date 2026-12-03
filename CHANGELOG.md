@@ -31,6 +31,11 @@ what the documents actually say.
   labels or the vehicle-type filter, so QA-008's attribution question is closed and what remains is
   definitional. QA-017 now says the benchmark is a Delhi-only city total rather than leaving that
   open. No figure in the note changes.
+- **S005 read in full.** The page says plainly that no published note reconciles the December 2025
+  and July 2026 station counts, and lists the unit behind 52,718 as still open. It also shows that
+  the 29,151 figure is second-hand, from an industry note citing ministry data rather than a
+  parliamentary reply. QA-004 keeps its open status with that provenance written down. The note now
+  says both figures carry the station label instead of asserting they share a unit.
 - **Re-pulls no longer double-count.** The cleaner keeps one row per state, month, category and
   fuel, preferring the newest access date, and logs how many rows a later pull superseded. Two
   files dated the same day that disagree stop the build, because that is what an EV-filtered export
