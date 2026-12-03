@@ -105,6 +105,19 @@ def state_from_filename(path: Path) -> tuple[str, date | None]:
     return state, access
 
 
+def log_date(path: Path | None) -> str:
+    """Date a cleaning-log row to the pull, not to the day the script ran.
+
+    A finding belongs to the file it was found in. Dating rows to the run made every rerun look
+    like a fresh discovery and changed the committed log for no reason.
+    """
+    if path is not None:
+        _, access = state_from_filename(path)
+        if access is not None:
+            return access.isoformat()
+    return date.today().isoformat()
+
+
 TITLE_RE = re.compile(
     r"Type \((?P<type>[^)]*)\) Wise Fuel and Month Wise Data for (?P<scope>[^(]+)\((?P<years>[^)]*)\)"
 )
@@ -211,12 +224,12 @@ def fingerprint(df: pd.DataFrame) -> pd.Series:
     )
 
 
-def overlap_check(df: pd.DataFrame) -> list[dict]:
+def overlap_check(df: pd.DataFrame, found: str) -> list[dict]:
     """Flag state-month-category cells where two EV labels both report a count.
 
     ELECTRIC(BOV) and PURE EV may be additive, overlapping, or the same vehicles under two
     labels. Nothing published says which. Adding them silently could double the EV numerator,
-    so the cell is flagged and the sum is recorded as potentially overstated.
+    so the cell is flagged and the sum is recorded as potentially overstated. See QA-018.
     """
     out = []
     ev = df[df["fuel"].astype(str).str.upper().isin(OVERLAP_PRONE_LABELS)]
@@ -230,7 +243,7 @@ def overlap_check(df: pd.DataFrame) -> list[dict]:
     both = pivot[(pivot[present] > 0).all(axis=1)]
     if not both.empty:
         out.append({
-            "date_found": date.today().isoformat(), "file": "clean",
+            "date_found": found, "file": "clean",
             "issue": "both ELECTRIC(BOV) and PURE EV non-zero in the same cell",
             "rows": int(len(both)),
             "action": "summed and flagged as potentially double-counted",
@@ -282,18 +295,19 @@ def normalise(path: Path) -> tuple[pd.DataFrame, list[dict]]:
     melted first. The wide form is the one the live report actually produces.
     """
     log: list[dict] = []
+    found = log_date(path)
     wide = read_portal_matrix(path)
     if wide is not None:
         df = wide
         log.append({
-            "date_found": date.today().isoformat(), "file": path.name,
+            "date_found": found, "file": path.name,
             "issue": "portal grid (Fuel x Month) melted to long; portal Total row and column dropped",
             "rows": int(len(df)), "action": "portal Total excluded because it counts strong hybrids",
         })
         title = portal_title(path)
         if title:
             log.append({
-                "date_found": date.today().isoformat(), "file": path.name,
+                "date_found": found, "file": path.name,
                 "issue": (f"report title: Type ({title['type']}), scope {title['scope']}, "
                           f"{title['years']}"),
                 "rows": 0,
@@ -317,7 +331,7 @@ def normalise(path: Path) -> tuple[pd.DataFrame, list[dict]]:
         partial = df["month"].astype(str) == pull_month
         if partial.any():
             log.append({
-                "date_found": date.today().isoformat(), "file": path.name,
+                "date_found": found, "file": path.name,
                 "issue": f"partial month {pull_month} dropped (pull taken {access.isoformat()})",
                 "rows": int(partial.sum()), "action": "dropped, not extrapolated",
             })
@@ -329,7 +343,7 @@ def normalise(path: Path) -> tuple[pd.DataFrame, list[dict]]:
     bad_months = ~df["month"].str.match(MONTH_RE)
     if bad_months.any():
         log.append({
-            "date_found": date.today().isoformat(), "file": path.name, "issue": "non YYYY-MM month",
+            "date_found": found, "file": path.name, "issue": "non YYYY-MM month",
             "rows": int(bad_months.sum()), "action": "dropped, listed here",
         })
         df = df[~bad_months]
@@ -342,7 +356,7 @@ def normalise(path: Path) -> tuple[pd.DataFrame, list[dict]]:
     unclassified = df["category_bucket"].eq("UNCLASSIFIED") | df["fuel_class"].eq("UNCLASSIFIED")
     if unclassified.any():
         log.append({
-            "date_found": date.today().isoformat(), "file": path.name,
+            "date_found": found, "file": path.name,
             "issue": "unclassified category or fuel - RETAINED with flag",
             "rows": int(unclassified.sum()),
             "action": "kept; contributes to reported unclassified residue",
@@ -353,7 +367,7 @@ def normalise(path: Path) -> tuple[pd.DataFrame, list[dict]]:
     df = df.drop_duplicates(subset=["state", "month", "category_bucket", "fuel"])
     if before != len(df):
         log.append({
-            "date_found": date.today().isoformat(), "file": path.name, "issue": "exact duplicates",
+            "date_found": found, "file": path.name, "issue": "exact duplicates",
             "rows": before - len(df), "action": "removed",
         })
 
@@ -366,7 +380,7 @@ def normalise(path: Path) -> tuple[pd.DataFrame, list[dict]]:
     return df, log
 
 
-def continuity_check(df: pd.DataFrame) -> list[dict]:
+def continuity_check(df: pd.DataFrame, found: str) -> list[dict]:
     """Flag gaps in the monthly series rather than filling them."""
     out = []
     for (state, bucket), g in df.groupby(["state", "category_bucket"]):
@@ -380,7 +394,7 @@ def continuity_check(df: pd.DataFrame) -> list[dict]:
         ]
         if gaps:
             out.append({
-                "date_found": date.today().isoformat(), "file": "clean",
+                "date_found": found, "file": "clean",
                 "issue": f"month gap in {state}/{bucket}", "rows": len(gaps),
                 "action": "reported, NOT interpolated", "examples": "; ".join(gaps[:5]),
             })
@@ -425,8 +439,9 @@ def main() -> int:
         return 1
 
     clean = pd.concat(frames, ignore_index=True)
-    logs.extend(continuity_check(clean))
-    logs.extend(overlap_check(clean))
+    found = max(log_date(RAW / f) for f in clean["raw_file"].unique())
+    logs.extend(continuity_check(clean, found))
+    logs.extend(overlap_check(clean, found))
 
     out = CLEAN / "registrations.csv"
     clean.to_csv(out, index=False)

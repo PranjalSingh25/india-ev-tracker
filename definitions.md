@@ -54,7 +54,8 @@ and what it caught.
 
 **Rule:** if `ELECTRIC(BOV)` and `PURE EV` both return non-zero for the same state-month-category,
 check whether they are additive or overlapping before summing. `01_clean_vahan.py` writes a
-cleaning-log row for every such cell and records the sum as potentially double-counted.
+cleaning-log row for every such cell and records the sum as potentially double-counted. The
+question is unresolved in the published record and is carried as QA-018.
 
 ---
 

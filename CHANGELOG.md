@@ -4,6 +4,33 @@ All notable changes to the tracker. Format follows Keep a Changelog.
 Every data refresh gets an entry here even when nothing else changes, because the commit history is
 the evidence that the tracker is maintained.
 
+## [0.7.1]: 2026-12-04
+
+No new data. Four record-keeping fixes, so the log and the note say what the gazette actually says.
+
+### Fixed
+- **QA-013 closed.** Clause 3.1 of S013 defines an electric vehicle as a battery operated vehicle
+  powered exclusively by an electric motor whose traction energy is supplied exclusively by a
+  traction battery, and clause 4.7.1 grants the road tax and registration fee exemption to electric
+  vehicles, with clauses 4.7.2 and 4.7.3 narrowing it by car price only. The word hybrid appears
+  zero times in the 18-page gazette and zero times in the 44-page operational guidelines, so the
+  draft's 50 percent hybrid concession did not survive notification.
+- **QA-018 opened.** `ELECTRIC(BOV)` and `PURE EV` both carry a count in 33 of the 35 months in the
+  live pull. The summed series rests on an assumption that has never been tested, so the log now
+  records it. The note, README and `definitions.md` pointed this question at QA-003, which is the
+  Delhi outlay row; all three now point at QA-018.
+- **QA-003 re-read.** A full-text pass over S013 finds no total outlay and no crore figure. Clause 11
+  creates an EV Fund and lists its sources without a corpus. The row stays closed as "not stated",
+  now with that evidence written down.
+- **Cleaning log is deterministic.** Rows are dated to the pull they came from, not to the day the
+  script ran. A rerun on another day used to rewrite all four committed rows and imply that the
+  same findings had just been discovered.
+
+### Changed
+- Version strings to 0.7.1. The log stands at 18 issues, 10 closed and 8 open.
+- `deck/README.md` and README section 6 record the deck decision: it stays at v0.6.2, final, and the
+  lag is named on disk instead of carried as an open question. README section 6 is now five items.
+
 ## [0.7.0]: 2026-12-03
 
 First live registration data. The pipeline still runs end to end with no arguments; what changed is

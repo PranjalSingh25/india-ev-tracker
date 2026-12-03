@@ -1,6 +1,6 @@
 # india-ev-tracker
 
-**Status (v0.7.0): policy matrix complete for three states, first live VAHAN pull loaded, registrations real but combined across the three states.**
+**Status (v0.7.1): policy matrix complete for three states, first live VAHAN pull loaded, registrations real but combined across the three states.**
 
 **Start here:** [the note](note/EV_Note_v1.md) · [the 9-slide deck](deck/EV_Deck_Consulting_v1.pptx) (built at v0.6.2; `deck/README.md` lists what has moved since) · [the QA log](qa_log.csv) · [sources](sources.csv)
 
@@ -107,8 +107,10 @@ data/raw/ --01_clean_vahan.py--> data/clean/ --02_metrics.py--> data/metrics.jso
 
 `01_clean_vahan.py` standardises names, checks month continuity, removes exact duplicates, and flags
 unknown-fuel and unknown-category rows instead of deleting them. Every flag is written to
-`data/clean/cleaning_log.csv`. It also writes the fuel-label register and flags cells where
-`ELECTRIC(BOV)` and `PURE EV` both report a count, since those may overlap.
+`data/clean/cleaning_log.csv`, dated to the pull it came from rather than to the day the script ran,
+so a rerun reproduces the log byte for byte. It also writes the fuel-label register and flags cells
+where `ELECTRIC(BOV)` and `PURE EV` both report a count, since those may overlap. QA-018 records
+what that flag means for the summed series.
 
 `04_build_note.py` refuses to emit the note if:
 
@@ -140,7 +142,8 @@ CNG 3W. Incentive applications by segment for Delhi.
   dimension, and is titled `Type (Transport)`, so it excludes private vehicles and cannot be split
   by state. No per-state figure and no EV share is derived from it. See QA-017.
 - The two battery-electric fuel labels swap places across the series, so the summed total is the
-  only defensible series and the split is reported rather than explained. See QA-003.
+  only defensible series and the split is reported rather than explained. Whether the labels
+  overlap is unresolved. See QA-018.
 - The pull was taken on 2 December 2026, which leaves the most recent month short of its final
   count. VAHAN revises backwards and the size of that revision is not published.
 - VAHAN coverage is not universal. Where the portal reports an RTO coverage line it is recorded
@@ -154,7 +157,7 @@ CNG 3W. Incentive applications by segment for Delhi.
 
 ## 6. What remains
 
-The repository is complete at v0.7.0 for what it claims. These are the upgrades that would let it
+The repository is complete at v0.7.1 for what it claims. These are the upgrades that would let it
 claim more, in the order they unlock the most.
 
 | # | Work | Blocked on | Unlocks |
@@ -163,11 +166,15 @@ claim more, in the order they unlock the most.
 | 2 | A second export with the fuel filter at All | The same manual step | The denominator, and therefore EV share |
 | 3 | Establish what S008 counts | A primary figure for Delhi EV registrations | Closing or confirming QA-017 |
 | 4 | Field check of 20 public chargers in Delhi | Travel | The charging section moves from reported counts to observation |
-| 5 | Regenerate the deck at v0.7.0 | A decision, not data | Removing the version lag documented in `deck/README.md` |
-| 6 | Maharashtra GR PDF, Karnataka notification PDF | Retrieval | Closing QA-010 and citing S003 directly |
+| 5 | Maharashtra GR PDF, Karnataka notification PDF | Retrieval | Closing QA-010 and citing S003 directly |
 
-Nothing on that list is started, and nothing in the note depends on it. The note describes what the
-current data supports and names what it does not.
+None of the pulls or documents on that list has been obtained, and nothing in the note depends on
+them. The note describes what the current data supports and names what it does not.
+
+The deck is not on that list because the decision has been taken: it stays at v0.6.2. It is final
+by the author's decision, so its version strings and its three QA counts lag the repository.
+`deck/README.md` records exactly which numbers a future rebuild would move, and the note remains the
+source of truth wherever the two differ.
 
 ---
 
@@ -175,6 +182,7 @@ current data supports and names what it does not.
 
 | Version | Date | Change |
 |---|---|---|
+| v0.7.1 | 2026-12-04 | QA-013 closed on clause 3.1 and 4.7.1; QA-018 opened for the `ELECTRIC(BOV)` / `PURE EV` overlap and the note's cross-reference corrected; QA-003 re-read against the full gazette; deck decision recorded instead of left open |
 | v0.7.0 | 2026-12-03 | First live VAHAN pull loaded (taken 2 Dec): portal Fuel x Month grid parsed directly, 34 fuel labels matched against the register, 35 months of BEV registrations, `Type (Transport)` scope recorded, label crossover reported, QA-017 opened |
 | v0.6.2 | 2026-12-02 | Fuel map rebuilt from the live VAHAN filter (34 labels); 8 phantom labels removed, 22 real ones added; map shared between cleaning and metrics; register-coverage build gate; pull procedure documented |
 | v0.6.1 | 2026-12-01 | Source register corrected (S005 and S012 merged), note figures read from data rather than the script, arithmetic and clause-reference claims corrected, requirements and licence added |

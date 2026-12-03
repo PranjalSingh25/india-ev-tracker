@@ -392,7 +392,7 @@ def build_reg_status(reg: dict) -> str:
                 f"{fmt_inr(bov.get(first, 0))} in {first} and {fmt_inr(bov.get(last, 0))} in "
                 f"{last}{tail}, while PURE EV ran {fmt_inr(pure.get(first, 0))} and "
                 f"{fmt_inr(pure.get(last, 0))}. Either label alone would show a collapse or a "
-                "boom that belongs to the label, so both are counted and the overlap is QA-003."
+                "boom that belongs to the label, so both are counted and the overlap is QA-018."
             )
 
     if n_un == 0:
@@ -623,7 +623,7 @@ def main() -> int:
         "TITLE_CLAIM": "Delhi is closing the three-wheeler market and nobody has claimed the subsidy",
         "SUBTITLE": (
             "A primary-document tracker of EV policy, registrations and charging in Delhi, "
-            "Maharashtra and Karnataka. Version 0.7.0."
+            "Maharashtra and Karnataka. Version 0.7.1."
         ),
         "SCOPE_LINE": (
             f"{len(pol)} policy measures in three states, read from the gazette notification, "
@@ -633,9 +633,9 @@ def main() -> int:
             f"{len(up)} incentive-uptake rows. Battery electric vehicles only."
         ),
         "METHOD_LINE": (
-            f"Definitions were fixed before any data was pulled. {n_qa} data and mapping issues are "
-            f"logged in `qa_log.csv`, and {n_open} of them are still open and named at the end of this "
-            "note. Every figure below is generated from the repository by script."
+            f"Definitions were fixed before any data was pulled. {n_qa} data, mapping and policy "
+            f"issues are logged in `qa_log.csv`, and {n_open} of them are still open and named at "
+            "the end of this note. Every figure below is generated from the repository by script."
         ),
         "CHART_1": ("![Monthly electric vehicle registrations, three states combined]"
                     "(../charts/chart1_policy_timeline.png)"),

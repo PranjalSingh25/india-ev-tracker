@@ -1,12 +1,12 @@
 # Delhi is closing the three-wheeler market and nobody has claimed the subsidy
 
-**A primary-document tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.7.0.**
+**A primary-document tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.7.1.**
 
 23 policy measures in three states, read from the gazette notification, Government Resolution or policy document. Delhi's rows carry clause numbers; the other two states cite the source document. 11 charging observations. 6 incentive-uptake rows. Battery electric vehicles only.
 
-Definitions were fixed before any data was pulled. 17 data and mapping issues are logged in `qa_log.csv`, and 8 of them are still open and named at the end of this note. Every figure below is generated from the repository by script.
+Definitions were fixed before any data was pulled. 18 data, mapping and policy issues are logged in `qa_log.csv`, and 8 of them are still open and named at the end of this note. Every figure below is generated from the repository by script.
 
-**Registrations:** 1,190 rows, 2024-01 to 2026-11. 35 months of registration data covering Delhi, Karnataka and Maharashtra as one combined series. Every row traces to the raw export. The export carries no state dimension, so no state can be separated from the series. A per-state comparison needs one export per state, and nothing here is apportioned to fill that gap. The two battery-electric labels swap over the series: ELECTRIC(BOV) ran 70,075 in 2024 and 9,840 in 2026 to November, while PURE EV ran 8,846 and 76,856. Either label alone would show a collapse or a boom that belongs to the label, so both are counted and the overlap is QA-003.
+**Registrations:** 1,190 rows, 2024-01 to 2026-11. 35 months of registration data covering Delhi, Karnataka and Maharashtra as one combined series. Every row traces to the raw export. The export carries no state dimension, so no state can be separated from the series. A per-state comparison needs one export per state, and nothing here is apportioned to fill that gap. The two battery-electric labels swap over the series: ELECTRIC(BOV) ran 70,075 in 2024 and 9,840 in 2026 to November, while PURE EV ran 8,846 and 76,856. Either label alone would show a collapse or a boom that belongs to the label, so both are counted and the overlap is QA-018.
 
 ## What the registrations show
 
@@ -117,10 +117,10 @@ For Delhi, the constraint on three-wheelers is finance and charging time rather 
 - **QA-005**: Karnataka public charging stations reported as 5,403 in February 2025 and 6,805 on 31 March 2026. OPEN.
 - **QA-008**: Delhi EV registrations for April to July 2026 circulate as 7,658, 8,738, 9,296 and 10,719. OPEN - the first pull is in (QA-017) but it is a three-state transport-only aggregate, so these Delhi figures are still unreconciled.
 - **QA-010**: Maharashtra policy outlay reported as Rs 1,993 crore and Rs 1,995 crore. OPEN - obtain the GR PDF.
-- **QA-013**: Draft versions of the policy gave strong hybrids a 50 percent road tax and registration concession. OPEN - read cl 4.7 of the gazette against the draft.
 - **QA-014**: Zero e-auto purchase subsidy applications five months after a Rs 50,000 incentive opened, against 12,584 e-2W claims. OPEN - locate the Transport Department incentive dashboard.
 - **QA-015**: State-level charger and battery-swapping counts are logged under S005, but the S005 page reports national totals only. OPEN - retrieve the state-wise charging and swapping reply.
 - **QA-017**: The first live pull reports 9,178 battery-electric registrations for July 2026 and is titled for Delhi, Karnataka and Maharashtra. OPEN - pull each state separately with an all-fuel export, and establish the S008 definition.
+- **QA-018**: VAHAN reports two battery-electric labels, ELECTRIC(BOV) and PURE EV, and both carry a count in 33 of the 35 months in the live pull. OPEN - establish whether the two labels overlap.
 - **Incentive uptake**: all 6 application counts are reported figures. The Transport Department dashboard behind them has not been located.
 
 ---
