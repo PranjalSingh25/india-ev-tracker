@@ -11,7 +11,9 @@ Run:  python scripts/02_metrics.py
 from __future__ import annotations
 
 import json
+import math
 import sys
+from datetime import date
 from pathlib import Path
 
 import matplotlib
@@ -330,11 +332,15 @@ def chart_charging(charging: dict) -> Path:
     ax.spines["left"].set_visible(False)
 
     # The unreconciled pair is the first two bars, both station counts, same unit.
+    d0 = date.fromisoformat(str(rows[0]["as_of"])[:10])
+    d1 = date.fromisoformat(str(rows[1]["as_of"])[:10])
+    gap = (d1.year - d0.year) * 12 + (d1.month - d0.month)
+    delta = values[1] - values[0]
     y_arrow = max(values) * 1.16
     ax.annotate("", xy=(1, y_arrow), xytext=(0, y_arrow),
                 arrowprops=dict(arrowstyle="<->", color=WARN, linewidth=1.2))
     ax.text(0.5, y_arrow + max(values) * 0.03,
-            "+23,567 stations in seven months,\nno definition change published",
+            f"+{delta:,} stations in {gap} months,\nno definition change published",
             ha="center", va="bottom", fontsize=8.5, color=WARN)
     fig.text(0.01, 0.01,
              "Source: Lok Sabha written reply 21 Jul 2026; industry note citing MHI, Sep 2026. See QA-004.",
@@ -394,6 +400,21 @@ def chart_uptake(uptake: dict) -> Path:
     return out
 
 
+def json_safe(obj):
+    """Replace NaN and infinity with null so the file is valid JSON.
+
+    pandas turns missing values into float NaN, and json.dumps writes that as the bare token
+    NaN, which strict JSON parsers reject. A missing as-of date is a null, not a number.
+    """
+    if isinstance(obj, dict):
+        return {k: json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [json_safe(v) for v in obj]
+    if isinstance(obj, float) and (math.isnan(obj) or math.isinf(obj)):
+        return None
+    return obj
+
+
 def main() -> int:
     CHARTS.mkdir(parents=True, exist_ok=True)
     df, origin = load_registrations()
@@ -409,7 +430,9 @@ def main() -> int:
         str(chart_charging(metrics["charging"]).relative_to(ROOT)).replace("\\", "/"),
         str(chart_uptake(metrics["uptake"]).relative_to(ROOT)).replace("\\", "/"),
     ]
-    (DATA / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    (DATA / "metrics.json").write_text(
+        json.dumps(json_safe(metrics), indent=2, allow_nan=False), encoding="utf-8"
+    )
 
     reg = metrics["registrations"]
     print(f"[02_metrics] registrations from {origin}")

@@ -183,6 +183,9 @@ def build_policy_values(pol: pd.DataFrame) -> dict:
     delhi_s = int(supply.get("Delhi", 0))
     mh_s = int(supply.get("Maharashtra", 0))
     ka_s = int(supply.get("Karnataka", 0))
+    delhi_o = int(by_state.get("Delhi", 0)) - delhi_m - delhi_p - delhi_s
+    mh_o = int(by_state.get("Maharashtra", 0)) - mh_m - mh_p - mh_s
+    ka_o = int(by_state.get("Karnataka", 0)) - ka_m - ka_p - ka_s
 
     n_states = pol["state"].nunique()
     f1_body = (
@@ -197,11 +200,14 @@ def build_policy_values(pol: pd.DataFrame) -> dict:
     )
 
     f1_evidence = (
-        "| State | Measures | Registration mandates | Purchase incentives | Manufacturing incentives |\n"
-        "|---|---|---|---|---|\n"
-        f"| Delhi | {by_state.get('Delhi', 0)} | {delhi_m} | {delhi_p} | {delhi_s} |\n"
-        f"| Maharashtra | {by_state.get('Maharashtra', 0)} | {mh_m} | {mh_p} | {mh_s} |\n"
-        f"| Karnataka | {by_state.get('Karnataka', 0)} | {ka_m} | {ka_p} | {ka_s} |\n\n"
+        "| State | Measures | Registration mandates | Purchase incentives | Manufacturing incentives | Other instruments |\n"
+        "|---|---|---|---|---|---|\n"
+        f"| Delhi | {by_state.get('Delhi', 0)} | {delhi_m} | {delhi_p} | {delhi_s} | {delhi_o} |\n"
+        f"| Maharashtra | {by_state.get('Maharashtra', 0)} | {mh_m} | {mh_p} | {mh_s} | {mh_o} |\n"
+        f"| Karnataka | {by_state.get('Karnataka', 0)} | {ka_m} | {ka_p} | {ka_s} | {ka_o} |\n\n"
+        "Other instruments are eligibility rules, road-tax and registration-fee exemptions, "
+        "scrapping incentives, charging provisions and headline targets. Each row sums to its "
+        "measure count.\n\n"
         "*Source: `data/seed/policy_seed.csv`. Delhi's rows carry clause numbers to S013. The "
         "Maharashtra and Karnataka rows cite S002, S003 and S004; the S003 PDF was not retrieved "
         "and Karnataka's figures are reported from S004.*"

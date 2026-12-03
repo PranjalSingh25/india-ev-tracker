@@ -28,11 +28,13 @@ The three states have written 23 measures between them and the mixes differ shar
 
 A purchase incentive lowers the price of a vehicle this year. A registration mandate removes the alternative. A manufacturing subsidy reduces the cost of building the vehicle. Each instrument needs different data to evaluate, and each fails for a different reason.
 
-| State | Measures | Registration mandates | Purchase incentives | Manufacturing incentives |
-|---|---|---|---|---|
-| Delhi | 13 | 3 | 3 | 0 |
-| Maharashtra | 7 | 0 | 4 | 0 |
-| Karnataka | 3 | 0 | 0 | 2 |
+| State | Measures | Registration mandates | Purchase incentives | Manufacturing incentives | Other instruments |
+|---|---|---|---|---|---|
+| Delhi | 13 | 3 | 3 | 0 | 7 |
+| Maharashtra | 7 | 0 | 4 | 0 | 3 |
+| Karnataka | 3 | 0 | 0 | 2 | 1 |
+
+Other instruments are eligibility rules, road-tax and registration-fee exemptions, scrapping incentives, charging provisions and headline targets. Each row sums to its measure count.
 
 *Source: `data/seed/policy_seed.csv`. Delhi's rows carry clause numbers to S013. The Maharashtra and Karnataka rows cite S002, S003 and S004; the S003 PDF was not retrieved and Karnataka's figures are reported from S004.*
 

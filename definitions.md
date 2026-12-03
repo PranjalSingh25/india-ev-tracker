@@ -141,7 +141,7 @@ QA-006 are closed on that basis.
 | Fast charger | A DC outlet. "Fast charger suitable for cars" is a narrower count than "fast charger". |
 | Swapping station | A battery-swap point. Not a charger. Never summed with chargers. |
 
-Every charging row carries `count_type`, `count`, `as_of_date` and `source_id`. Rows with
+Every charging row carries `count_type`, `count`, `as_of` and `source_id`. Rows with
 different `count_type` are never summed. See QA-004 and QA-005.
 
 ---

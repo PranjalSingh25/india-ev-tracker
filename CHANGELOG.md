@@ -78,6 +78,17 @@ what the documents actually say.
   table now comes from the policy matrix, and Delhi's effective date is printed from the data rather
   than described as "the next day". The note's claim that no value is typed into the script now
   holds for that table too.
+- **The policy table now sums.** Finding 1 showed each state's measure count next to three
+  instrument types, so a reader could not see where the rest of Delhi's 13 measures sat. An "Other
+  instruments" column makes each row add up, and the footnote names what sits in it.
+- **`metrics.json` is valid JSON.** pandas wrote missing as-of dates and the first month's growth
+  rate as the bare token `NaN`, which strict parsers reject. The writer now converts NaN and
+  infinity to `null` and refuses to emit them.
+- **The charging chart annotation is computed.** It printed a typed "+23,567 stations in seven
+  months". The delta and the month gap now come from the two seed rows the bars are drawn from.
+- **The ecosystem map names series, not tabs.** It referred to a charging tab and a bus tab that do
+  not exist in a repository with no dashboard. It now says charging data and bus series, and two
+  inflated sentences about trucks and a universal blind spot are gone.
 
 ### Changed
 - Version strings to 0.7.1. The log stands at 18 issues, 10 closed and 8 open.

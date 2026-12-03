@@ -193,7 +193,7 @@ source of truth wherever the two differ.
 | v0.6.1 | 2026-12-01 | Source register corrected (S005 and S012 merged), note figures read from data rather than the script, arithmetic and clause-reference claims corrected, requirements and licence added |
 | v0.6 | 2026-11-30 | Delhi notification obtained and QA-001/QA-006 closed; incentive-uptake table and chart added; fuel-label enumeration added to the cleaning step; fourth chart |
 | v0.5 | 2026-11-30 | Repository scaffold, definitions fixed, policy matrix seeded, QA log seeded, pipeline written |
-| v1.0 | planned | Per-state registrations for the three states, charging and bus tabs, field check |
+| v1.0 | planned | Per-state registrations for the three states, charging and bus series, field check |
 
 Full history in [`CHANGELOG.md`](CHANGELOG.md).
 

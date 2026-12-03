@@ -49,7 +49,7 @@
         "state": "DL+KA+MH",
         "month": "2024-01",
         "count": 6135,
-        "mom_growth": NaN
+        "mom_growth": null
       },
       {
         "state": "DL+KA+MH",
@@ -275,7 +275,7 @@
         "state": "Delhi",
         "count_type": "public_charging_stations",
         "count": 1967,
-        "as_of": NaN,
+        "as_of": null,
         "source_id": "S005",
         "verified": false,
         "note": "As-of date not stated in the source used. Cannot be plotted against other states until dated. Not on the S005 page; originating reply not retrieved (QA-015)."
@@ -284,7 +284,7 @@
         "state": "Maharashtra",
         "count_type": "public_charging_stations",
         "count": 4155,
-        "as_of": NaN,
+        "as_of": null,
         "source_id": "S005",
         "verified": false,
         "note": "As-of date not stated. Same pull as Delhi. Not on the S005 page; originating reply not retrieved (QA-015)."
