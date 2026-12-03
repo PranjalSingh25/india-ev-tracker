@@ -40,6 +40,11 @@ ACCESS_DATE = "2 December 2026"
 REPO = "github.com/PranjalSingh25/india-ev-tracker"
 PLACEHOLDER = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
 
+# PM E-DRIVE scheme status, quoted from S005 (Lok Sabha reply of August 2026). It is a scheme
+# status, not a charger count for the network, so it is not a charging observation.
+PM_EDRIVE_SANCTIONED = 6562
+PM_EDRIVE_INSTALLED = 0
+
 
 class BuildError(RuntimeError):
     pass
@@ -301,15 +306,17 @@ def build_charging_values(chg: pd.DataFrame) -> dict:
         "gets published rather than in what was collected.\n\n"
         f"India's public charging network is reported as {fmt_inr(dec)} stations in "
         f"{month_label(dec_date)} and {fmt_inr(jul)} stations in {month_label(jul_date)}. Both "
-        f"carry the station label, {num_words(gap)} months apart, an increase of {delta}. A third "
+        f"carry the station label and sit {num_words(gap)} months apart. A third "
         f"figure of "
         f"{fmt_inr(pts)} in {month_label(aug_date)} counts charging points, which is a different "
         "unit and cannot be compared with either.\n\n"
-        "The station and point distinction explains the third figure. It does not explain the "
-        "first two. That increase would be 23,567 stations in seven months, during a period when "
-        "the flagship central scheme installed no chargers at all. A wider definition "
-        "is the likelier explanation. No published document says which, so this tracker does not "
-        "compute a growth rate across the gap (QA-004)."
+        f"The station and point distinction explains the third figure. It does not explain the "
+        f"first two: the gap is {delta}. By August 2026 PM E-DRIVE had sanctioned "
+        f"{PM_EDRIVE_SANCTIONED:,} chargers and installed "
+        f"{'none' if PM_EDRIVE_INSTALLED == 0 else format(PM_EDRIVE_INSTALLED, ',')} (S005), so either "
+        "the July count uses a broader definition or one of the two is measuring something else. "
+        "No published document says which, and this tracker does not compute a growth rate across "
+        "the gap (QA-004)."
     )
     f3_evidence = (
         "| Figure | Unit | As of | Source |\n|---|---|---|---|\n"
@@ -598,9 +605,7 @@ def build_limits(reg: dict, pol: pd.DataFrame) -> str:
         "Registration is not sale and is not vehicle on road. VAHAN records the registering "
         "RTO rather than the operating jurisdiction, so a vehicle registered in Delhi may "
         "operate in Haryana. Where the portal reports an RTO coverage line it is recorded with "
-        "the pull and reported with the figure; this export does not carry one.\n\n"
-        "Population figures are National Commission on Population projections, not "
-        "enumerations."
+        "the pull and reported with the figure; this export does not carry one."
     )
 
 

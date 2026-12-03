@@ -44,6 +44,13 @@ what the documents actually say.
 - **One unsourced superlative removed.** The note said the 23,567 increase would be the fastest
   build-out the network had seen. The repository holds no series to support that comparison, so the
   sentence now states the increase and the period without the superlative.
+- **The scheme status behind that gap is now quoted.** S005 records that PM E-DRIVE had sanctioned
+  6,562 chargers by August 2026 and installed none. The note names the scheme and the source, and
+  the closing provenance line is corrected to say that this one fact is quoted rather than computed.
+- **A dead per-capita metric removed.** `02_metrics.py` computed EVs per 1,000 population from a
+  population table, but the pull carries no state dimension, so the metric always came out empty.
+  It is gone from the script, `metrics.json` and `definitions.md`, which now says why a per-capita
+  rate is not defined here.
 - **Mandate stated as written.** The note and README said the Delhi policy ends petrol and CNG
   three-wheeler registrations. Clause 8.1.1 allows only electric three-wheelers, so both now say
   that, and the note heading no longer narrows the change to petrol.

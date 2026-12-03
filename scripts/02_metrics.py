@@ -36,9 +36,6 @@ MUTED = "#8a8a8a"
 ACCENT = "#0b6e4f"
 WARN = "#b3261e"
 
-# NCP projections, millions. Projected, not enumerated; stated wherever used.
-POPULATION_MN = {"Delhi": 22.0, "Maharashtra": 126.0, "Karnataka": 68.0}
-
 POLICY_EVENTS = [
     ("Karnataka", "2025-02-11", "Karnataka policy\nin force"),
     ("Maharashtra", "2025-04-01", "Maharashtra policy\neffective"),
@@ -73,19 +70,6 @@ def compute_metrics(df: pd.DataFrame, origin: str) -> dict:
                     "verified": bool(g["verified"].astype(str).str.upper().eq("TRUE").all()),
                 })
 
-    ev_per_1000 = []
-    for state, g in by_state_month.groupby("state"):
-        pop = POPULATION_MN.get(state)
-        if pop is None:
-            continue
-        stock = float(g["count"].sum())          # cumulative only if the series is complete
-        ev_per_1000.append({
-            "state": state,
-            "evs_per_1000": round(stock / (pop * 1000) * 1000, 2),
-            "basis": "sum of available months only - NOT a stock figure unless the series is complete",
-            "verified": False,
-        })
-
     # The two battery-electric labels are not interchangeable across time. In this pull
     # ELECTRIC(BOV) declines while PURE EV rises, which is a change of label rather than a change
     # of market. A series built on either one alone would show a collapse or a boom that is an
@@ -104,7 +88,6 @@ def compute_metrics(df: pd.DataFrame, origin: str) -> dict:
         "verified_rows": int(df["verified"].astype(str).str.upper().eq("TRUE").sum()),
         "unverified_rows": int((~df["verified"].astype(str).str.upper().eq("TRUE")).sum()),
         "ev_share": shares,
-        "evs_per_1000_population": ev_per_1000,
         "monthly_series": by_state_month.round(4).to_dict(orient="records"),
         "ev_by_fuel_year": by_fuel_year,
     }

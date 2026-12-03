@@ -105,12 +105,11 @@ misleading in the other direction. `04_build_note.py` enforces this.
 | Metric | Numerator | Denominator |
 |---|---|---|
 | EV share of new registrations | BEV registrations | All-fuel registrations, same state × month × category |
-| EVs per 1,000 population | Cumulative BEV registrations | State population, NCP projection for the matching year |
 | Public chargers per 100 EVs | Cumulative public charging **stations** | Cumulative BEV registrations (stock basis) |
 | Monthly growth | BEV registrations, month *m* | BEV registrations, month *m−1* |
 
-**Population source:** National Commission on Population projections. Projected, not census. This is
-stated wherever the figure is used.
+A per-capita rate is not defined. The pull carries no state dimension, and a flow series cannot be
+turned into a stock without a complete registration history.
 
 ---
 
