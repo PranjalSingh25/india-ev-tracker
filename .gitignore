@@ -20,6 +20,9 @@ data/raw/*.xls
 !data/raw/README.md
 !data/raw/MANIFEST.csv
 !data/raw/fuel_filter_labels.csv
+# VAHAN portal exports are a few kilobytes and are the only record of what the source said on
+# the day of the pull. They are committed so that every figure in the note can be re-derived.
+!data/raw/vahan_*.csv
 
 # Rendered artefacts: regenerate from source rather than committing binaries.
 # The deck is authored in PowerPoint, so that binary is the source and is committed;

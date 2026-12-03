@@ -1,52 +1,274 @@
 {
   "registrations": {
-    "source_of_registrations": "data/seed/registrations_seed.csv (SEED - not verified)",
+    "source_of_registrations": "data/clean/registrations.csv",
     "months_covered": [
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02",
+      "2026-03",
       "2026-04",
       "2026-05",
       "2026-06",
-      "2026-07"
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
     ],
     "states_covered": [
-      "Delhi"
+      "DL+KA+MH"
     ],
-    "verified_rows": 1,
-    "unverified_rows": 3,
+    "verified_rows": 1190,
+    "unverified_rows": 0,
     "ev_share": [],
-    "evs_per_1000_population": [
-      {
-        "state": "Delhi",
-        "evs_per_1000": 1655.05,
-        "basis": "sum of available months only - NOT a stock figure unless the series is complete",
-        "verified": false
-      }
-    ],
+    "evs_per_1000_population": [],
     "monthly_series": [
       {
-        "state": "Delhi",
-        "month": "2026-04",
-        "count": 7658,
+        "state": "DL+KA+MH",
+        "month": "2024-01",
+        "count": 6135,
         "mom_growth": NaN
       },
       {
-        "state": "Delhi",
+        "state": "DL+KA+MH",
+        "month": "2024-02",
+        "count": 5214,
+        "mom_growth": -0.1501
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2024-03",
+        "count": 9428,
+        "mom_growth": 0.8082
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2024-04",
+        "count": 3490,
+        "mom_growth": -0.6298
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2024-05",
+        "count": 4919,
+        "mom_growth": 0.4095
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2024-06",
+        "count": 4631,
+        "mom_growth": -0.0585
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2024-07",
+        "count": 5754,
+        "mom_growth": 0.2425
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2024-08",
+        "count": 5486,
+        "mom_growth": -0.0466
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2024-09",
+        "count": 7724,
+        "mom_growth": 0.4079
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2024-10",
+        "count": 9561,
+        "mom_growth": 0.2378
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2024-11",
+        "count": 7800,
+        "mom_growth": -0.1842
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2024-12",
+        "count": 8779,
+        "mom_growth": 0.1255
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2025-01",
+        "count": 9940,
+        "mom_growth": 0.1322
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2025-02",
+        "count": 8679,
+        "mom_growth": -0.1269
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2025-03",
+        "count": 9955,
+        "mom_growth": 0.147
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2025-04",
+        "count": 7881,
+        "mom_growth": -0.2083
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2025-05",
+        "count": 8795,
+        "mom_growth": 0.116
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2025-06",
+        "count": 8004,
+        "mom_growth": -0.0899
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2025-07",
+        "count": 8206,
+        "mom_growth": 0.0252
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2025-08",
+        "count": 8811,
+        "mom_growth": 0.0737
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2025-09",
+        "count": 9212,
+        "mom_growth": 0.0455
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2025-10",
+        "count": 9162,
+        "mom_growth": -0.0054
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2025-11",
+        "count": 8289,
+        "mom_growth": -0.0953
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2025-12",
+        "count": 6794,
+        "mom_growth": -0.1804
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2026-01",
+        "count": 5541,
+        "mom_growth": -0.1844
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2026-02",
+        "count": 4885,
+        "mom_growth": -0.1184
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2026-03",
+        "count": 5385,
+        "mom_growth": 0.1024
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2026-04",
+        "count": 6360,
+        "mom_growth": 0.1811
+      },
+      {
+        "state": "DL+KA+MH",
         "month": "2026-05",
-        "count": 8738,
-        "mom_growth": 0.141
+        "count": 6647,
+        "mom_growth": 0.0451
       },
       {
-        "state": "Delhi",
+        "state": "DL+KA+MH",
         "month": "2026-06",
-        "count": 9296,
-        "mom_growth": 0.0639
+        "count": 7866,
+        "mom_growth": 0.1834
       },
       {
-        "state": "Delhi",
+        "state": "DL+KA+MH",
         "month": "2026-07",
-        "count": 10719,
-        "mom_growth": 0.1531
+        "count": 9178,
+        "mom_growth": 0.1668
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2026-08",
+        "count": 9940,
+        "mom_growth": 0.083
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2026-09",
+        "count": 12198,
+        "mom_growth": 0.2272
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2026-10",
+        "count": 10694,
+        "mom_growth": -0.1233
+      },
+      {
+        "state": "DL+KA+MH",
+        "month": "2026-11",
+        "count": 8002,
+        "mom_growth": -0.2517
       }
-    ]
+    ],
+    "ev_by_fuel_year": {
+      "ELECTRIC(BOV)": {
+        "2024": 70075,
+        "2025": 51582,
+        "2026": 9840
+      },
+      "PURE EV": {
+        "2024": 8846,
+        "2025": 52146,
+        "2026": 76856
+      }
+    }
   },
   "charging": {
     "rows": [

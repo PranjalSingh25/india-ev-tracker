@@ -36,7 +36,7 @@ POLICY = ROOT / "data" / "seed" / "policy_seed.csv"
 CHARGING = ROOT / "data" / "seed" / "charging_seed.csv"
 UPTAKE = ROOT / "data" / "seed" / "uptake_seed.csv"
 
-ACCESS_DATE = "30 November 2026"
+ACCESS_DATE = "2 December 2026"
 REPO = "github.com/PranjalSingh25/india-ev-tracker"
 PLACEHOLDER = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
 
@@ -53,6 +53,11 @@ def need(d: dict, key: str, where: str):
 
 def source_ids_in(text: str) -> set[str]:
     return set(re.findall(r"\bS\d{3}\b", text))
+
+
+def fmt_num(v: float) -> str:
+    """Plain thousands grouping for counts, matching how the note already writes them."""
+    return f"{int(round(v)):,}"
 
 
 def fmt_inr(v: float) -> str:
@@ -317,6 +322,31 @@ def build_charging_values(chg: pd.DataFrame) -> dict:
     }
 
 
+STATE_CODES = {"DL": "Delhi", "KA": "Karnataka", "MH": "Maharashtra"}
+
+
+def combined_states(states: list[str]) -> list[str]:
+    """Return the state names if the series is a multi-state aggregate, else an empty list.
+
+    A pull that selects several states at once comes back as one table with no state dimension,
+    and the filename records that as DL+KA+MH. The series is then real but indivisible, and the
+    note must say so rather than implying a per-state comparison it cannot support.
+    """
+    for s in states:
+        if "+" in str(s):
+            return [STATE_CODES.get(c.strip().upper(), c.strip()) for c in str(s).split("+")]
+    return []
+
+
+def describe_reg_scope(states: list[str], n_months: int) -> str:
+    combo = combined_states(states)
+    if combo:
+        return (f"{num_words(n_months)} months of registration data covering "
+                f"{', '.join(combo[:-1])} and {combo[-1]} as one combined series")
+    return (f"{num_words(n_months)} months of registration data from "
+            f"{num_words(len(states))} state{'' if len(states) == 1 else 's'}")
+
+
 def build_reg_status(reg: dict) -> str:
     states = reg["states_covered"]
     months = reg["months_covered"]
@@ -327,23 +357,55 @@ def build_reg_status(reg: dict) -> str:
         return "**Registrations:** no series loaded yet. Nothing here depends on one."
 
     span = f"{months[0]} to {months[-1]}" if months else "no months"
-    if len(states) == 1 or len(months) < 12:
+    combo = combined_states(states)
+    if combo:
+        only = (
+            "The export carries no state dimension, so no state can be separated from the "
+            "series. A per-state comparison needs one export per state, and nothing here is "
+            "apportioned to fill that gap."
+        )
+    elif len(states) == 1 or len(months) < 12:
         only = (
             f"{num_words(len(states)).capitalize()} "
             f"state{'' if len(states) == 1 else 's'} and {num_words(len(months))} "
             f"month{'' if len(months) == 1 else 's'} is too short to compare adoption across "
-            "states, so this version makes no cross-state adoption claim. The series is built and "
-            "tested. It is not yet populated."
+            "states, so this version makes no cross-state adoption claim."
         )
     else:
         only = (
             f"{len(states)} states over {len(months)} months supports a within-state "
             "before-and-after comparison but not a controlled one."
         )
+    # The two BEV labels swap places across the series. Say it with the years in the data rather
+    # than with a hardcoded claim, because the crossover point is a property of the pull.
+    fuel_year = reg.get("ev_by_fuel_year") or {}
+    bov, pure = fuel_year.get("ELECTRIC(BOV)"), fuel_year.get("PURE EV")
+    label_note = ""
+    if bov and pure:
+        years = sorted(set(bov) | set(pure))
+        if len(years) >= 2:
+            first, last = years[0], years[-1]
+            last_complete = str(months[-1]).endswith("-12") if months else True
+            tail = "" if last_complete else f" to {MONTHS_LONG[int(str(months[-1])[5:7]) - 1]}"
+            label_note = (
+                f" The two battery-electric labels swap over the series: ELECTRIC(BOV) ran "
+                f"{fmt_inr(bov.get(first, 0))} in {first} and {fmt_inr(bov.get(last, 0))} in "
+                f"{last}{tail}, while PURE EV ran {fmt_inr(pure.get(first, 0))} and "
+                f"{fmt_inr(pure.get(last, 0))}. Either label alone would show a collapse or a "
+                "boom that belongs to the label, so both are counted and the overlap is QA-003."
+            )
+
+    if n_un == 0:
+        verified = "Every row traces to the raw export."
+    else:
+        verified = (
+            f"{num_words(n_ver).capitalize()} rows trace to a primary pull and "
+            f"{num_words(n_un)} do not."
+        )
+
     return (
-        f"**Registrations:** {num_words(total)} rows loaded, {span}, {num_words(len(states))} "
-        f"state{'' if len(states) == 1 else 's'}. {num_words(n_ver).capitalize()} verified against "
-        f"a primary pull and {num_words(n_un)} not. {only}"
+        f"**Registrations:** {fmt_num(total)} rows, {span}. "
+        f"{describe_reg_scope(states, len(months))}. {verified} {only}{label_note}"
     )
 
 def build_tco_values(tco: dict) -> dict:
@@ -444,11 +506,77 @@ def build_recommendation(pol: pd.DataFrame) -> str:
     )
 
 
+def build_reg_series(reg: dict) -> str:
+    """Describe the loaded series on a like-for-like basis, or say nothing if there is no series."""
+    months = reg["months_covered"]
+    series = reg.get("monthly_series") or []
+    if not series or len(months) < 24:
+        return ""
+
+    by_month: dict[str, int] = {}
+    for row in series:
+        m = str(row["month"])
+        by_month[m] = by_month.get(m, 0) + int(row["count"])
+
+    final = str(months[-1])
+    last_year, last_month = int(final[:4]), int(final[5:7])
+    prev_year = last_year - 1
+
+    def window(year: int) -> list[str]:
+        return [f"{year}-{m:02d}" for m in range(1, last_month + 1)
+                if f"{year}-{m:02d}" in by_month]
+
+    cur_keys, prev_keys = window(last_year), window(prev_year)
+    if len(cur_keys) != last_month or len(prev_keys) != last_month:
+        return ""
+    cur = sum(by_month[k] for k in cur_keys)
+    prev = sum(by_month[k] for k in prev_keys)
+    if prev <= 0:
+        return ""
+
+    change = (cur - prev) / prev * 100
+    direction = "higher" if change > 0 else "lower"
+    span = f"January to {MONTHS_LONG[last_month - 1]}"
+
+    peak_month = max(by_month, key=by_month.get)
+    peak = by_month[peak_month]
+
+    yearly: dict[str, int] = {}
+    for m, v in by_month.items():
+        if int(m[5:7]) <= last_month:
+            yearly[m[:4]] = yearly.get(m[:4], 0) + v
+    complete = [y for y in sorted(yearly) if len(window(int(y))) == last_month]
+    rows = "\n".join(f"| {y} | {fmt_num(yearly[y])} |" for y in complete)
+    win_label = f"Jan-{MONTHS_SHORT[last_month - 1]}"
+
+    return (
+        "## What the registrations show\n\n"
+        f"Across the three states together, {fmt_num(cur)} electric transport vehicles were "
+        f"registered in {span} {last_year} against {fmt_num(prev)} in the same months of "
+        f"{prev_year}, {abs(change):.1f} percent {direction}. The busiest month in the series is "
+        f"{MONTHS_LONG[int(peak_month[5:7]) - 1]} {peak_month[:4]} at {fmt_num(peak)}.\n\n"
+        f"| Year | {win_label} registrations |\n|---|---|\n{rows}\n\n"
+        "VAHAN keeps accepting late registrations, so the most recent months in any pull are the "
+        "least settled and the newest figure will rise. This pull was taken on 2 December 2026, "
+        "which leaves November short of its final count. How much it will be revised is not "
+        "published. The count is also transport-only and carries no state dimension, so it cannot "
+        "be attributed to any one state or to any one policy."
+    )
+
+
 def build_limits(reg: dict, pol: pd.DataFrame) -> str:
     effective = parse_date(pol[pol["state"] == "Delhi"].iloc[0]["effective_date"])
     post = [m for m in reg["months_covered"] if parse_date(m) >= effective]
     n_post = len(post)
-    if n_post == 0:
+    combo = combined_states(reg["states_covered"])
+    if combo:
+        lead = (
+            f"The registration series combines {', '.join(combo[:-1])} and {combo[-1]} in one "
+            "table, so a Delhi policy date cannot be read against it. Nothing here claims that a "
+            "policy caused a change in registrations. The strongest claim made is that an "
+            "instrument exists and a date passed."
+        )
+    elif n_post == 0:
         lead = (
             "No post-policy registration month is loaded at this version, so nothing here can "
             "separate a policy effect from ordinary demand."
@@ -465,8 +593,8 @@ def build_limits(reg: dict, pol: pd.DataFrame) -> str:
         f"{lead}\n\n"
         "Registration is not sale and is not vehicle on road. VAHAN records the registering "
         "RTO rather than the operating jurisdiction, so a vehicle registered in Delhi may "
-        "operate in Haryana. The VAHAN RTO coverage line is recorded with every pull and "
-        "reported with every figure.\n\n"
+        "operate in Haryana. Where the portal reports an RTO coverage line it is recorded with "
+        "the pull and reported with the figure; this export does not carry one.\n\n"
         "Population figures are National Commission on Population projections, not "
         "enumerations."
     )
@@ -495,14 +623,13 @@ def main() -> int:
         "TITLE_CLAIM": "Delhi is closing the three-wheeler market and nobody has claimed the subsidy",
         "SUBTITLE": (
             "A primary-document tracker of EV policy, registrations and charging in Delhi, "
-            "Maharashtra and Karnataka. Version 0.6.2."
+            "Maharashtra and Karnataka. Version 0.7.0."
         ),
         "SCOPE_LINE": (
-            f"{num_words(pol['state'].nunique()).capitalize()} states. {len(pol)} policy measures "
-            "read from the gazette notification, Government Resolution or policy document. "
-            "Delhi's rows carry clause numbers; the other two states cite the source document. "
-            f"{num_words(n_months).capitalize()} months of registration data from {num_words(n_states)} "
-            f"state{'s' if n_states != 1 else ''}. {len(chg)} charging observations. "
+            f"{len(pol)} policy measures in three states, read from the gazette notification, "
+            "Government Resolution or policy document. Delhi's rows carry clause numbers; the "
+            "other two states cite the source document. "
+            f"{len(chg)} charging observations. "
             f"{len(up)} incentive-uptake rows. Battery electric vehicles only."
         ),
         "METHOD_LINE": (
@@ -510,11 +637,13 @@ def main() -> int:
             f"logged in `qa_log.csv`, and {n_open} of them are still open and named at the end of this "
             "note. Every figure below is generated from the repository by script."
         ),
-        "CHART_1": "![Registrations with policy dates](../charts/chart1_policy_timeline.png)",
+        "CHART_1": ("![Monthly electric vehicle registrations, three states combined]"
+                    "(../charts/chart1_policy_timeline.png)"),
         "CHART_2": "![Policy instruments by state](../charts/chart2_policy_instruments.png)",
         "CHART_3": "![Charging counts by unit](../charts/chart3_charging_count.png)",
         "CHART_4": "![Incentive applications by segment](../charts/chart4_incentive_uptake.png)",
         "REG_STATUS": build_reg_status(reg),
+        "REG_SERIES": build_reg_series(reg),
         "RECOMMENDATION": build_recommendation(pol),
         "UNVERIFIED_LIST": build_unverified_list(qa, reg, chg, up),
         "LIMITS": build_limits(reg, pol),

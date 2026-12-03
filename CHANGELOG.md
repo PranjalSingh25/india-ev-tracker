@@ -4,6 +4,65 @@ All notable changes to the tracker. Format follows Keep a Changelog.
 Every data refresh gets an entry here even when nothing else changes, because the commit history is
 the evidence that the tracker is maintained.
 
+## [0.7.0]: 2026-12-03
+
+First live registration data. The pipeline still runs end to end with no arguments; what changed is
+that `data/clean/registrations.csv` now holds a real VAHAN pull instead of the seed.
+
+### Added
+- **`data/raw/vahan_dl-ka-mh_20261202.csv`**, pulled from the public report form. A Fuel x Month
+  grid for 2024-01 to 2026-12, 34 fuel rows, 1,190 usable rows after cleaning. Stored byte for byte
+  as the portal produced it, including the quoted metadata block and the literal `\n\n` separator.
+- `read_portal_matrix()` in `01_clean_vahan.py`. The portal does not emit a normal CSV, so the
+  cleaner now detects that shape and melts it to the five-column table the rest of the pipeline
+  expects. A long-format file is still accepted for transcribed figures.
+- `portal_title()`, which reads the report title out of the metadata block and logs the vehicle
+  Type. The block otherwise lists every option in every dropdown, which is the full domain rather
+  than the selection, and cannot be read as a record of what was chosen.
+- `ALL` as a real category value. The Fuel x Month grid has no category dimension, so every row is
+  `ALL`; before this it would have been reported as unclassified residue.
+- A partial-month rule. The month equal to the pull month is dropped and logged, never
+  extrapolated. December 2026 held two days of registrations when the file was taken.
+- A "What the registrations show" section in the note: a like-for-like Jan-Nov comparison across
+  the years in the pull, the peak month, and an explicit statement of what the series cannot say.
+- https://github.com/PranjalSingh25/india-ev-tracker: `data/raw/vahan_*.csv` is now committed rather
+  than gitignored, because a 7 KB file is the only record of what the portal said on the day.
+
+### Changed
+- The registration chart draws one line for the combined series and omits the policy markers. An
+  instrument belongs to a state, and the export has no state dimension, so a marker on this line
+  would attribute the Delhi notification to Karnataka registrations. The chart says so in its
+  subtitle.
+- `build_reg_status()` reports a multi-state aggregate as an aggregate, names the states, and says
+  that no per-state figure was derived from it. It no longer says the series is "not yet populated".
+- The two battery-electric labels are reported as a swap, with the years and counts in the data,
+  rather than as a single number. `ELECTRIC(BOV)` runs 70,075 in 2024 and 9,840 in 2026 to November;
+  `PURE EV` runs 8,846 and 76,856. A series built on either label alone would show a collapse or a
+  boom that belongs to the label.
+- The limits section no longer reads a Delhi policy date against the series, and no longer claims an
+  RTO coverage line that this export does not carry.
+- `data/raw/README.md` now documents the real form: ten fields, two axes, X-Axis = Fuel and
+  Y-Axis = Month Wise, one export per state, plus a second all-fuel export for the denominator. The
+  previous table described fields the form does not have.
+- Version strings in the note, README and this changelog to 0.7.0.
+
+### Fixed
+- The cleaner was reading the portal's `Total` row and `Total` column as data. Both are dropped
+  before anything is summed. The portal's total counts `STRONG HYBRID EV`, which this tracker
+  excludes, so its total is not the numerator even when every row is BEV.
+- `normalise()` dropped the `source_id` and `verified` columns that `read_portal_matrix()` sets, so
+  every portal row came out `UNASSIGNED` and unverified. The portal is the primary record, so its
+  rows are now `S009` and verified; what is not verified is the scope, which is QA-017.
+- `04_build_note.py` imported `n_states` into a scope string that also repeated the same sentence.
+  Both now come from one helper.
+
+### Open
+- **QA-017**: the pull is titled for three states and `Type (Transport)`, and reports 9,178 BEV
+  registrations for July 2026 against a published Delhi figure of 10,719 for the same month. A
+  transport-only three-state count is a smaller population than an all-Delhi count, which explains
+  most of the gap, but the S008 definition is still unknown. The next pull is one state at a time,
+  with an all-fuel export.
+
 ## [0.6.2]: 2026-12-02
 
 ### Fixed

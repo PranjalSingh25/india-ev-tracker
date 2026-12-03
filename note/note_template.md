@@ -15,6 +15,8 @@
 
 {{REG_STATUS}}
 
+{{REG_SERIES}}
+
 ---
 
 ## Finding 1: {{F1_HEAD}}

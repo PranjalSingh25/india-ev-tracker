@@ -40,9 +40,9 @@ WARN = "#b3261e"
 POPULATION_MN = {"Delhi": 22.0, "Maharashtra": 126.0, "Karnataka": 68.0}
 
 POLICY_EVENTS = [
-    ("2025-02-11", "Karnataka policy\nin force"),
-    ("2025-04-01", "Maharashtra policy\neffective"),
-    ("2026-07-01", "Delhi policy\nnotified 30 Jun"),
+    ("Karnataka", "2025-02-11", "Karnataka policy\nin force"),
+    ("Maharashtra", "2025-04-01", "Maharashtra policy\neffective"),
+    ("Delhi", "2026-07-01", "Delhi policy\nnotified 30 Jun"),
 ]
 
 
@@ -86,6 +86,17 @@ def compute_metrics(df: pd.DataFrame, origin: str) -> dict:
             "verified": False,
         })
 
+    # The two battery-electric labels are not interchangeable across time. In this pull
+    # ELECTRIC(BOV) declines while PURE EV rises, which is a change of label rather than a change
+    # of market. A series built on either one alone would show a collapse or a boom that is an
+    # artefact, so the year split is carried into the note.
+    evx = ev.assign(year=ev["month"].astype(str).str[:4])
+    by_fuel_year: dict[str, dict[str, int]] = {}
+    for fuel, g in evx.groupby("fuel"):
+        by_fuel_year[str(fuel)] = {
+            str(y): int(v) for y, v in g.groupby("year")["count"].sum().items()
+        }
+
     return {
         "source_of_registrations": origin,
         "months_covered": sorted(df["month"].astype(str).unique().tolist()),
@@ -95,6 +106,7 @@ def compute_metrics(df: pd.DataFrame, origin: str) -> dict:
         "ev_share": shares,
         "evs_per_1000_population": ev_per_1000,
         "monthly_series": by_state_month.round(4).to_dict(orient="records"),
+        "ev_by_fuel_year": by_fuel_year,
     }
 
 
@@ -168,6 +180,19 @@ def style(ax, title: str, subtitle: str | None = None) -> None:
     ax.set_axisbelow(True)
 
 
+STATE_DISPLAY = {"DL": "Delhi", "KA": "Karnataka", "MH": "Maharashtra"}
+
+
+def display_state(state: str) -> str:
+    """Readable label for a state, including a multi-state aggregate like DL+KA+MH."""
+    if "+" not in str(state):
+        return str(state)
+    parts = [STATE_DISPLAY.get(p.strip().upper(), p.strip()) for p in str(state).split("+")]
+    if len(parts) == 1:
+        return parts[0]
+    return ", ".join(parts[:-1]) + " and " + parts[-1] + " combined"
+
+
 def chart_timeline(df: pd.DataFrame) -> Path:
     ev = df[df["fuel"].astype(str).str.upper().isin(sorted(EV_LABELS))].copy()
     ev["verified"] = ev["verified"].astype(str).str.upper().eq("TRUE")
@@ -181,15 +206,25 @@ def chart_timeline(df: pd.DataFrame) -> Path:
     palette = [ACCENT, "#1f4e79", "#8a5a00", "#6b3fa0"]
 
     fig, ax = plt.subplots(figsize=(10, 5.2), dpi=200)
-    style(ax, "Monthly electric vehicle registrations, with policy dates",
-          "Policy markers are the dates an instrument took effect, not the date an effect was observed")
+    has_markers = any(ev_state in states for ev_state, _, _ in POLICY_EVENTS)
+    title = "Monthly electric vehicle registrations"
+    if has_markers:
+        title += ", with policy dates"
+        subtitle = ("Policy markers are the dates an instrument took effect, not the date an "
+                    "effect was observed")
+    else:
+        subtitle = ("Policy dates omitted: the export has no state dimension, so no instrument "
+                    "can be tied to a point on this line")
+    style(ax, title, subtitle)
+
+    ymax = float(s["count"].max()) if len(s) else 1.0
 
     for i, state in enumerate(states):
         g = s[s["state"] == state]
         xs = [idx[m] for m in g["month"]]
         ys = g["count"].tolist()
         colour = palette[i % len(palette)]
-        ax.plot(xs, ys, linewidth=2, color=colour, label=state, zorder=2)
+        ax.plot(xs, ys, linewidth=2, color=colour, label=display_state(state), zorder=2)
         for x, y, v in zip(xs, ys, g["verified"]):
             if v:
                 ax.plot(x, y, "o", markersize=6, color=colour, zorder=3)
@@ -197,27 +232,35 @@ def chart_timeline(df: pd.DataFrame) -> Path:
                 ax.plot(x, y, "o", markersize=6, markerfacecolor="white",
                         markeredgecolor=colour, markeredgewidth=1.6, zorder=3)
 
-    ymax = float(s["count"].max()) if len(s) else 1.0
-    for d, label in POLICY_EVENTS:
-        month = d[:7]
-        if month not in idx:
-            continue
-        x = idx[month]
-        ax.axvline(x, color=MUTED, linestyle=":", linewidth=1, zorder=1)
-        # Keep the label inside the axes when the marker sits on the last month.
-        left = x < len(months) - 1
-        ax.text(x + (0.08 if left else -0.08), ymax * 1.12, label, fontsize=7.5,
-                color=MUTED, ha="left" if left else "right", va="top")
+        # A policy date belongs to one state. Drawing every marker on every line attributes a
+        # Delhi instrument to Karnataka, which is the kind of unearned causal hint this
+        # repository exists to avoid. A combined series matches no single state, so it gets none.
+        gmax = float(g["count"].max()) if len(g) else 1.0
+        for ev_state, d, label in POLICY_EVENTS:
+            if ev_state != state:
+                continue
+            month = d[:7]
+            if month not in idx:
+                continue
+            x = idx[month]
+            ax.axvline(x, color=colour, linestyle=":", linewidth=1, alpha=0.7, zorder=1)
+            left = x < len(months) - 1
+            ax.text(x + (0.08 if left else -0.08), gmax * 1.12, label, fontsize=7.5,
+                    color=colour, ha="left" if left else "right", va="top")
 
-    ax.set_xticks(range(len(months)), months, rotation=45 if len(months) > 8 else 0, ha="right" if len(months) > 8 else "center")
+    step = 3 if len(months) > 18 else 1
+    ticks = list(range(0, len(months), step))
+    ax.set_xticks(ticks, [months[i] for i in ticks], rotation=45, ha="right")
     ax.set_xlim(-0.7, len(months) - 0.3)
     ax.set_ylim(0, ymax * 1.30)
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{int(v):,}"))
     ax.set_ylabel("Registrations", color=MUTED, fontsize=9)
     ax.legend(frameon=False, fontsize=9, loc="upper left")
 
     n_unver = int((~s["verified"]).sum())
     n_total = int(len(s))
-    caption = f"Source: VAHAN. {n_total} state-month points."
+    unit = "monthly points" if any("+" in str(x) for x in states) else "state-month points"
+    caption = f"Source: VAHAN. {n_total} {unit}."
     if n_unver:
         caption += (f" {n_unver} of {n_total} are not verified against a primary pull and are "
                     "shown as open markers.")

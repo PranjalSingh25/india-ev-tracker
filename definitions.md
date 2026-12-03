@@ -69,10 +69,15 @@ cleaning-log row for every such cell and records the sum as potentially double-c
 | `4W_car` | `MOTOR CAR`, `JEEP`, `TAXI`, `FOUR WHEELER (PASSENGER)` |
 | `4W_goods` | `LIGHT GOODS VEHICLE`, `GOODS CARRIER` (4W), N1 |
 | `bus` | `BUS`, `STAGE CARRIAGE`, `CONTRACT CARRIAGE` |
+| `ALL` | The portal's Fuel x Month crosstab, which carries no category dimension. Not a mapping failure. |
 
 `E-RICKSHAW WITH CART (G)` is a goods vehicle by function but sits in the e-rickshaw family. It is
 mapped to `3W_goods` and the choice is flagged in the QA log, because it changes the Delhi
 passenger-3W series materially.
+
+A `Fuel` x `Month Wise` export from the public report form has exactly one row per fuel and one
+column per month, so there is no category to map. Those rows are `ALL`, and `EV share` is
+unavailable from that export because it has no all-fuel denominator either.
 
 ---
 

@@ -32,6 +32,13 @@ which are registered as S013 and S014.
 
 ## Outstanding on the deck
 
+**Version lag.** The deck was built at v0.6.2 and says so on slides 3, 7 and 9. Slide 3 also states
+16 issues logged, 9 closed and 7 open. The repository is at v0.7.0 with 17 issues and 8 open, because
+the first live VAHAN pull opened QA-017. The slide text has been left alone: the deck is final and
+its wording is not edited by the pipeline. If it is regenerated, those three figures and the two
+version strings are the only numbers that need to change, and slide 9's "Next" line should say
+per-state pulls rather than "3 states, 24 months", which 35 combined months have partly overtaken.
+
 Slides 5 and 6 name publications that `sources.csv` does not hold: Business Today (25 Nov 2026),
 Autocar Pro, The Pioneer (2 Jul 2026), WRI India, and Business Standard (4 Aug 2026). The figures
 those slides use are carried by registered sources (S015 for the application counts, S005 for the

@@ -1,12 +1,24 @@
 # Delhi is closing the three-wheeler market and nobody has claimed the subsidy
 
-**A primary-document tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.6.2.**
+**A primary-document tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.7.0.**
 
-Three states. 23 policy measures read from the gazette notification, Government Resolution or policy document. Delhi's rows carry clause numbers; the other two states cite the source document. Four months of registration data from one state. 11 charging observations. 6 incentive-uptake rows. Battery electric vehicles only.
+23 policy measures in three states, read from the gazette notification, Government Resolution or policy document. Delhi's rows carry clause numbers; the other two states cite the source document. 11 charging observations. 6 incentive-uptake rows. Battery electric vehicles only.
 
-Definitions were fixed before any data was pulled. 16 data and mapping issues are logged in `qa_log.csv`, and 7 of them are still open and named at the end of this note. Every figure below is generated from the repository by script.
+Definitions were fixed before any data was pulled. 17 data and mapping issues are logged in `qa_log.csv`, and 8 of them are still open and named at the end of this note. Every figure below is generated from the repository by script.
 
-**Registrations:** four rows loaded, 2026-04 to 2026-07, one state. One verified against a primary pull and three not. One state and four months is too short to compare adoption across states, so this version makes no cross-state adoption claim. The series is built and tested. It is not yet populated.
+**Registrations:** 1,190 rows, 2024-01 to 2026-11. 35 months of registration data covering Delhi, Karnataka and Maharashtra as one combined series. Every row traces to the raw export. The export carries no state dimension, so no state can be separated from the series. A per-state comparison needs one export per state, and nothing here is apportioned to fill that gap. The two battery-electric labels swap over the series: ELECTRIC(BOV) ran 70,075 in 2024 and 9,840 in 2026 to November, while PURE EV ran 8,846 and 76,856. Either label alone would show a collapse or a boom that belongs to the label, so both are counted and the overlap is QA-003.
+
+## What the registrations show
+
+Across the three states together, 86,696 electric transport vehicles were registered in January to November 2026 against 96,934 in the same months of 2025, 10.6 percent lower. The busiest month in the series is September 2026 at 12,198.
+
+| Year | Jan-Nov registrations |
+|---|---|
+| 2024 | 70,142 |
+| 2025 | 96,934 |
+| 2026 | 86,696 |
+
+VAHAN keeps accepting late registrations, so the most recent months in any pull are the least settled and the newest figure will rise. This pull was taken on 2 December 2026, which leaves November short of its final count. How much it will be revised is not published. The count is also transport-only and carries no state dimension, so it cannot be attributed to any one state or to any one policy.
 
 ---
 
@@ -81,7 +93,7 @@ Remove the Delhi purchase incentive and it is still cheaper, saving about Rs 80,
 
 ## Charts
 
-![Registrations with policy dates](../charts/chart1_policy_timeline.png)
+![Monthly electric vehicle registrations, three states combined](../charts/chart1_policy_timeline.png)
 
 ![Policy instruments by state](../charts/chart2_policy_instruments.png)
 
@@ -103,21 +115,21 @@ For Delhi, the constraint on three-wheelers is finance and charging time rather 
 
 - **QA-004**: National public charging infrastructure is reported as 29,151 stations in December 2025, 52,718 stations in July 2026 and 67,657 charging points in August 2026. OPEN - seek both replies and compare their footnotes.
 - **QA-005**: Karnataka public charging stations reported as 5,403 in February 2025 and 6,805 on 31 March 2026. OPEN.
-- **QA-008**: Delhi EV registrations for April to July 2026 circulate as 7,658, 8,738, 9,296 and 10,719. OPEN - confirm on pull.
+- **QA-008**: Delhi EV registrations for April to July 2026 circulate as 7,658, 8,738, 9,296 and 10,719. OPEN - the first pull is in (QA-017) but it is a three-state transport-only aggregate, so these Delhi figures are still unreconciled.
 - **QA-010**: Maharashtra policy outlay reported as Rs 1,993 crore and Rs 1,995 crore. OPEN - obtain the GR PDF.
 - **QA-013**: Draft versions of the policy gave strong hybrids a 50 percent road tax and registration concession. OPEN - read cl 4.7 of the gazette against the draft.
 - **QA-014**: Zero e-auto purchase subsidy applications five months after a Rs 50,000 incentive opened, against 12,584 e-2W claims. OPEN - locate the Transport Department incentive dashboard.
 - **QA-015**: State-level charger and battery-swapping counts are logged under S005, but the S005 page reports national totals only. OPEN - retrieve the state-wise charging and swapping reply.
-- **Registration months**: 3 of 4 rows in the current series are not traced to a primary pull and carry an `[UNVERIFIED]` marker.
+- **QA-017**: The first live pull reports 9,178 battery-electric registrations for July 2026 and is titled for Delhi, Karnataka and Maharashtra. OPEN - pull each state separately with an all-fuel export, and establish the S008 definition.
 - **Incentive uptake**: all 6 application counts are reported figures. The Transport Department dashboard behind them has not been located.
 
 ---
 
 ## Sources and limits
 
-Only one month of post-policy registration data exists at this version. That is not enough to separate a policy effect from festive-season demand that begins around October. Nothing here claims that a policy caused a change in registrations. The strongest claim made is that an instrument exists and a date passed.
+The registration series combines Delhi, Karnataka and Maharashtra in one table, so a Delhi policy date cannot be read against it. Nothing here claims that a policy caused a change in registrations. The strongest claim made is that an instrument exists and a date passed.
 
-Registration is not sale and is not vehicle on road. VAHAN records the registering RTO rather than the operating jurisdiction, so a vehicle registered in Delhi may operate in Haryana. The VAHAN RTO coverage line is recorded with every pull and reported with every figure.
+Registration is not sale and is not vehicle on road. VAHAN records the registering RTO rather than the operating jurisdiction, so a vehicle registered in Delhi may operate in Haryana. Where the portal reports an RTO coverage line it is recorded with the pull and reported with the figure; this export does not carry one.
 
 Population figures are National Commission on Population projections, not enumerations.
 
@@ -126,4 +138,4 @@ in this repository at build time. No value in the prose or the tables is typed i
 Sources are listed in `sources.csv` with publisher, document date and access date. Discrepancies are
 logged in `qa_log.csv` and reported rather than resolved.
 
-*Data accessed 30 November 2026. Repository: github.com/PranjalSingh25/india-ev-tracker*
+*Data accessed 2 December 2026. Repository: github.com/PranjalSingh25/india-ev-tracker*

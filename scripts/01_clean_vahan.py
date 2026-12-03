@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import re
 import sys
 from datetime import date
@@ -66,6 +67,122 @@ CATEGORY_RULES: list[tuple[str, str]] = [
 
 MONTH_RE = re.compile(r"^(?P<y>\d{4})-(?P<m>\d{2})$")
 
+# --- Reading the portal's own export ----------------------------------------
+# analytics.parivahan.gov.in does not emit a plain CSV. It writes a quoted block naming every
+# filter option, then two LITERAL backslash-n characters, then the table. The table is a wide
+# Fuel x Month grid with a Total row and a Total column.
+#
+# Two traps, both silent:
+#   1. The Total row and column double-count if the grid is melted as-is.
+#   2. The Total row counts STRONG HYBRID EV. This tracker is BEV only (fuel_map.py), so the
+#      portal's own total is not the numerator and must be recomputed from the fuel rows.
+PORTAL_SEP = "\\n\\n"
+MONTH_LABEL_RE = re.compile(r"^(?P<y>\d{4})-(?P<mon>[A-Za-z]{3})$")
+MONTHS = {m: i for i, m in enumerate(
+    ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
+
+STATE_SLUGS = {
+    "delhi": "Delhi", "dl": "Delhi",
+    "maharashtra": "Maharashtra", "mh": "Maharashtra",
+    "karnataka": "Karnataka", "ka": "Karnataka",
+    "dl-ka-mh": "DL+KA+MH", "dl-mh-ka": "DL+KA+MH",
+}
+
+RAW_NAME_RE = re.compile(r"^vahan_(?P<slug>.+?)_(?P<date>\d{8})(?:_(?P<tag>[a-z]+))?$")
+
+
+def state_from_filename(path: Path) -> tuple[str, date | None]:
+    """Recover the state and the access date from vahan_<slug>_<YYYYMMDD>.csv."""
+    m = RAW_NAME_RE.match(path.stem)
+    if not m:
+        return path.stem, None
+    slug = m.group("slug").lower()
+    state = STATE_SLUGS.get(slug, slug.replace("-", " ").title())
+    try:
+        access = date(int(m.group("date")[:4]), int(m.group("date")[4:6]), int(m.group("date")[6:]))
+    except ValueError:
+        access = None
+    return state, access
+
+
+TITLE_RE = re.compile(
+    r"Type \((?P<type>[^)]*)\) Wise Fuel and Month Wise Data for (?P<scope>[^(]+)\((?P<years>[^)]*)\)"
+)
+
+
+def portal_title(path: Path) -> dict[str, str]:
+    """Read the report title out of the metadata block, if there is one.
+
+    The block also lists every option in every dropdown, which is the full domain rather than the
+    selection. The title is the only part that states what was actually chosen, and it states the
+    vehicle Type. That matters: a Transport-only pull is a subset of all registrations, and the
+    difference is the first thing to check when a figure looks low against a published one.
+    """
+    text = path.read_text(encoding="utf-8-sig", errors="replace")
+    if PORTAL_SEP not in text:
+        return {}
+    meta = text.split(PORTAL_SEP, 1)[0]
+    m = TITLE_RE.search(meta)
+    if not m:
+        return {}
+    return {k: m.group(k).strip() for k in ("type", "scope", "years")}
+
+
+def read_portal_matrix(path: Path) -> pd.DataFrame | None:
+    """Return the portal grid as a long frame, or None if this is not that format.
+
+    Output columns: state, month (YYYY-MM), vehicle_category, fuel, count.
+    The portal grid carries no category dimension, so every row is category ALL.
+    """
+    text = path.read_text(encoding="utf-8-sig", errors="replace")
+    if PORTAL_SEP not in text:
+        return None
+    _, _, body = text.partition(PORTAL_SEP)
+    if "Fuel," not in body[:40]:
+        return None
+
+    grid = pd.read_csv(io.StringIO(body))
+    label_col = grid.columns[0]
+    if str(label_col).strip().lower() != "fuel":
+        return None
+
+    # Drop the portal's own totals before anything is summed.
+    grid = grid[grid[label_col].astype(str).str.strip().str.lower() != "total"]
+    month_cols = [c for c in grid.columns if c not in (label_col, "Total")]
+    grid = grid.set_index(label_col)[month_cols]
+
+    long = (
+        grid.reset_index()
+        .melt(id_vars=label_col, var_name="month_label", value_name="count")
+        .rename(columns={label_col: "fuel"})
+    )
+
+    parsed = long["month_label"].astype(str).str.strip().str.match(MONTH_LABEL_RE)
+    dropped = int((~parsed).sum())
+    long = long[parsed].copy()
+    parts = long["month_label"].str.strip().str.extract(MONTH_LABEL_RE)
+    long["month"] = parts["y"] + "-" + parts["mon"].str.title().map(
+        lambda m: f"{MONTHS[m]:02d}")
+
+    long["count"] = pd.to_numeric(long["count"], errors="coerce")
+    long = long.dropna(subset=["count"])
+    long["count"] = long["count"].astype(int)
+
+    state, _ = state_from_filename(path)
+    long["state"] = state
+    long["vehicle_category"] = "ALL"
+    # A portal export is the primary record, so its counts are verified by definition. What is
+    # not verified is the scope: see the state slug in the filename and the QA row that records
+    # whether the pull covered one state or several.
+    long["source_id"] = "S009"
+    long["verified"] = "TRUE"
+
+    if dropped:
+        print(f"[01_clean_vahan] {path.name}: {dropped} non-month columns ignored")
+
+    return long[["state", "month", "vehicle_category", "fuel", "count",
+                 "source_id", "verified"]]
+
 
 def map_fuel(raw: str) -> tuple[str, str]:
     """Return (fuel_class, is_ev_flag). fuel_class in {EV, COMPARATOR, OTHER, NOT_A_FUEL, UNCLASSIFIED}."""
@@ -74,6 +191,10 @@ def map_fuel(raw: str) -> tuple[str, str]:
 
 def map_category(raw: str) -> str:
     c = (raw or "").strip().upper()
+    # The portal's Fuel x Month grid carries no category dimension. ALL is a real value here,
+    # not a mapping failure, and must not be reported as unclassified residue.
+    if c in {"ALL", "ALL CATEGORIES", "TOTAL"}:
+        return "ALL"
     for pattern, bucket in CATEGORY_RULES:
         if pattern in c:
             # A 4W goods carrier reports as GOODS CARRIER too; disambiguate on wheel words.
@@ -154,15 +275,53 @@ def check_label_register(path: Path) -> tuple[int, list[str]]:
 
 
 def normalise(path: Path) -> tuple[pd.DataFrame, list[dict]]:
-    """Accept a raw export and return a normalised frame plus cleaning log entries."""
+    """Accept a raw export and return a normalised frame plus cleaning log entries.
+
+    Two shapes are accepted: the long table this repository defines (state, month,
+    vehicle_category, fuel, count), and the portal's own wide Fuel x Month grid, which is
+    melted first. The wide form is the one the live report actually produces.
+    """
     log: list[dict] = []
-    df = pd.read_csv(path)
+    wide = read_portal_matrix(path)
+    if wide is not None:
+        df = wide
+        log.append({
+            "date_found": date.today().isoformat(), "file": path.name,
+            "issue": "portal grid (Fuel x Month) melted to long; portal Total row and column dropped",
+            "rows": int(len(df)), "action": "portal Total excluded because it counts strong hybrids",
+        })
+        title = portal_title(path)
+        if title:
+            log.append({
+                "date_found": date.today().isoformat(), "file": path.name,
+                "issue": (f"report title: Type ({title['type']}), scope {title['scope']}, "
+                          f"{title['years']}"),
+                "rows": 0,
+                "action": ("scope recorded, not adjusted; a Type filter is a subset of all "
+                           "registrations"),
+            })
+    else:
+        df = pd.read_csv(path)
     df.columns = [c.strip().lower().replace(" ", "_") for c in df.columns]
 
     required = {"state", "month", "vehicle_category", "fuel", "count"}
     missing = required - set(df.columns)
     if missing:
         raise ValueError(f"{path.name}: missing required columns {sorted(missing)}")
+
+    # A month equal to the pull month is a partial month. The portal reports whatever has been
+    # registered up to the moment of the pull, so the last month in a fresh export is a stub.
+    _, access = state_from_filename(path)
+    if access is not None:
+        pull_month = f"{access.year}-{access.month:02d}"
+        partial = df["month"].astype(str) == pull_month
+        if partial.any():
+            log.append({
+                "date_found": date.today().isoformat(), "file": path.name,
+                "issue": f"partial month {pull_month} dropped (pull taken {access.isoformat()})",
+                "rows": int(partial.sum()), "action": "dropped, not extrapolated",
+            })
+            df = df[~partial].copy()
 
     df["state"] = df["state"].astype(str).str.strip()
     df["month"] = df["month"].astype(str).str.strip()

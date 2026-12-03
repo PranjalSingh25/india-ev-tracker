@@ -1,8 +1,8 @@
 # india-ev-tracker
 
-**Status (v0.6.2): policy matrix complete for three states, incentive uptake added, registrations still seeded.**
+**Status (v0.7.0): policy matrix complete for three states, first live VAHAN pull loaded, registrations real but combined across the three states.**
 
-**Start here:** [the note](note/EV_Note_v1.md) · [the 9-slide deck](deck/EV_Deck_Consulting_v1.pptx) · [the QA log](qa_log.csv) · [sources](sources.csv)
+**Start here:** [the note](note/EV_Note_v1.md) · [the 9-slide deck](deck/EV_Deck_Consulting_v1.pptx) (built at v0.6.2; `deck/README.md` lists what has moved since) · [the QA log](qa_log.csv) · [sources](sources.csv)
 
 Delhi notified an EV policy in June 2026 that ends new petrol and CNG three-wheeler registrations
 on 1 January 2027, attached a Rs 50,000 incentive to it, and reported zero three-wheeler applicants
@@ -27,8 +27,10 @@ The three states use three different instruments:
 
 They publish in different formats, on different dates, under different definitions. This tracker
 asks whether policy intensity, measured consistently, tracks registrations, and records where the
-published data cannot answer the question. At v0.6 it can describe the policy instruments and expose
-the charging conflict. It cannot yet measure a registration response.
+published data cannot answer the question. At v0.7 it can describe the policy instruments, expose
+the charging conflict, and plot 35 months of real VAHAN registrations. It cannot yet measure a
+registration response, because the pull covers three states in one table and carries no state
+dimension.
 
 ---
 
@@ -60,6 +62,9 @@ They stay in a separate row and are reported as a memo line next to every e-2W s
 EV share is BEV registrations divided by all-fuel registrations in the same state, month and
 category bucket. The denominator is pulled in the same session as the numerator so the two cannot
 drift apart by vintage. A month without a denominator gets a blank share, never an interpolated one.
+
+The first live pull was filtered to electric vehicle types, so it has no denominator and no share is
+computed from it. `data/raw/README.md` specifies the second export that supplies one.
 
 ### 2.5 Flow and stock
 Registrations are a flow. Chargers per EV is a stock ratio (cumulative chargers over cumulative EV
@@ -131,10 +136,15 @@ CNG 3W. Incentive applications by segment for Delhi.
 
 **Known limits:**
 
-- One month of post-policy registration data exists at this version, which cannot separate a policy
-  effect from festive-season demand that starts around October.
-- VAHAN coverage is not universal. The dashboard reports its own RTO coverage line; it is recorded
-  per pull and reported with every registration figure.
+- The live registration pull covers Delhi, Karnataka and Maharashtra as one table with no state
+  dimension, and is titled `Type (Transport)`, so it excludes private vehicles and cannot be split
+  by state. No per-state figure and no EV share is derived from it. See QA-017.
+- The two battery-electric fuel labels swap places across the series, so the summed total is the
+  only defensible series and the split is reported rather than explained. See QA-003.
+- The pull was taken on 2 December 2026, which leaves the most recent month short of its final
+  count. VAHAN revises backwards and the size of that revision is not published.
+- VAHAN coverage is not universal. Where the portal reports an RTO coverage line it is recorded
+  per pull and reported with the registration figure; this export does not carry one.
 - Registration is not sale and not vehicle on road. A vehicle registered in Delhi may operate in
   Haryana.
 - The Delhi incentive-uptake counts in `data/seed/uptake_seed.csv` come from a news report, not from
@@ -146,6 +156,7 @@ CNG 3W. Incentive applications by segment for Delhi.
 
 | Version | Date | Change |
 |---|---|---|
+| v0.7.0 | 2026-12-03 | First live VAHAN pull loaded (taken 2 Dec): portal Fuel x Month grid parsed directly, 34 fuel labels matched against the register, 35 months of BEV registrations, `Type (Transport)` scope recorded, label crossover reported, QA-017 opened |
 | v0.6.2 | 2026-12-02 | Fuel map rebuilt from the live VAHAN filter (34 labels); 8 phantom labels removed, 22 real ones added; map shared between cleaning and metrics; register-coverage build gate; pull procedure documented |
 | v0.6.1 | 2026-12-01 | Source register corrected (S005 and S012 merged), note figures read from data rather than the script, arithmetic and clause-reference claims corrected, requirements and licence added |
 | v0.6 | 2026-11-30 | Delhi notification obtained and QA-001/QA-006 closed; incentive-uptake table and chart added; fuel-label enumeration added to the cleaning step; fourth chart |
@@ -175,6 +186,10 @@ python scripts/04_build_note.py      # metrics + tco -> note/EV_Note_v1.md
 `data/seed/` lets the pipeline run end to end before the VAHAN pull exists. Seed rows carry
 `verified = FALSE` and the note prints them with an `[UNVERIFIED]` marker. The seed data is a
 scaffold, not a finding.
+
+Once a real pull is present in `data/raw/`, `01_clean_vahan.py` uses it in place of the seed and
+`02_metrics.py` reads `data/clean/registrations.csv`. The seed is not merged with a live pull and
+does not top one up; if both are present the live file wins and the note says so.
 
 ---
 
