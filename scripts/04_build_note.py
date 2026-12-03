@@ -175,6 +175,8 @@ def build_policy_values(pol: pd.DataFrame) -> dict:
     delhi_p = int(purchase.get("Delhi", 0))
     mh_p = int(purchase.get("Maharashtra", 0))
     ka_p = int(purchase.get("Karnataka", 0))
+    delhi_s = int(supply.get("Delhi", 0))
+    mh_s = int(supply.get("Maharashtra", 0))
     ka_s = int(supply.get("Karnataka", 0))
 
     n_states = pol["state"].nunique()
@@ -192,8 +194,8 @@ def build_policy_values(pol: pd.DataFrame) -> dict:
     f1_evidence = (
         "| State | Measures | Registration mandates | Purchase incentives | Manufacturing incentives |\n"
         "|---|---|---|---|---|\n"
-        f"| Delhi | {by_state.get('Delhi', 0)} | {delhi_m} | {delhi_p} | 0 |\n"
-        f"| Maharashtra | {by_state.get('Maharashtra', 0)} | {mh_m} | {mh_p} | 0 |\n"
+        f"| Delhi | {by_state.get('Delhi', 0)} | {delhi_m} | {delhi_p} | {delhi_s} |\n"
+        f"| Maharashtra | {by_state.get('Maharashtra', 0)} | {mh_m} | {mh_p} | {mh_s} |\n"
         f"| Karnataka | {by_state.get('Karnataka', 0)} | {ka_m} | {ka_p} | {ka_s} |\n\n"
         "*Source: `data/seed/policy_seed.csv`. Delhi's rows carry clause numbers to S013. The "
         "Maharashtra and Karnataka rows cite S002, S003 and S004; the S003 PDF was not retrieved "
@@ -240,7 +242,8 @@ def build_uptake_values(up: pd.DataFrame, pol: pd.DataFrame) -> dict:
         return "none" if n == 0 else fmt_inr(n)
 
     f2_body = (
-        f"Delhi notified its policy on {fmt_long(notified)} and it took effect the next day. "
+        f"Delhi notified its policy on {fmt_long(notified)} and it took effect on "
+        f"{fmt_long(effective)}. "
         f"Clause 8.1.1 ends new petrol and CNG three-wheeler registrations on "
         f"{fmt_long(mandate_3w)}. Clause 8.1.2 applies the same date to N1 goods vehicles. With "
         f"the three-wheeler deadline came a Rs {fmt_inr(cap_3w)} purchase incentive.\n\n"

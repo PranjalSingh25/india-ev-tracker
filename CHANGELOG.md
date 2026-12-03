@@ -25,6 +25,10 @@ No new data. Four record-keeping fixes, so the log and the note say what the gaz
 - **Cleaning log is deterministic.** Rows are dated to the pull they came from, not to the day the
   script ran. A rerun on another day used to rewrite all four committed rows and imply that the
   same findings had just been discovered.
+- **Two typed values removed from the note.** The manufacturing-incentive column in Finding 1's
+  table now comes from the policy matrix, and Delhi's effective date is printed from the data rather
+  than described as "the next day". The note's claim that no value is typed into the script now
+  holds for that table too.
 
 ### Changed
 - Version strings to 0.7.1. The log stands at 18 issues, 10 closed and 8 open.

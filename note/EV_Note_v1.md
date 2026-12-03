@@ -40,7 +40,7 @@ A purchase incentive lowers the price of a vehicle this year. A registration man
 
 ## Finding 2: Delhi banned new petrol three-wheelers and nobody claimed the subsidy
 
-Delhi notified its policy on 30 June 2026 and it took effect the next day. Clause 8.1.1 ends new petrol and CNG three-wheeler registrations on 1 January 2027. Clause 8.1.2 applies the same date to N1 goods vehicles. With the three-wheeler deadline came a Rs 50,000 purchase incentive.
+Delhi notified its policy on 30 June 2026 and it took effect on 1 July 2026. Clause 8.1.1 ends new petrol and CNG three-wheeler registrations on 1 January 2027. Clause 8.1.2 applies the same date to N1 goods vehicles. With the three-wheeler deadline came a Rs 50,000 purchase incentive.
 
 By 26 November 2026, 12,584 two-wheeler buyers had claimed a purchase incentive. Three-wheeler buyers had claimed none. Goods vehicle operators had claimed 37. Scrappage claims against a conventional three-wheeler: none.
 

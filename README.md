@@ -168,8 +168,8 @@ claim more, in the order they unlock the most.
 | 4 | Field check of 20 public chargers in Delhi | Travel | The charging section moves from reported counts to observation |
 | 5 | Maharashtra GR PDF, Karnataka notification PDF | Retrieval | Closing QA-010 and citing S003 directly |
 
-None of the pulls or documents on that list has been obtained, and nothing in the note depends on
-them. The note describes what the current data supports and names what it does not.
+None of the work on that list has been done, and nothing in the note depends on it. The note
+describes what the current data supports and names what it does not.
 
 The deck is not on that list because the decision has been taken: it stays at v0.6.2. It is final
 by the author's decision, so its version strings and its three QA counts lag the repository.
@@ -182,13 +182,13 @@ source of truth wherever the two differ.
 
 | Version | Date | Change |
 |---|---|---|
-| v0.7.1 | 2026-12-04 | QA-013 closed on clause 3.1 and 4.7.1; QA-018 opened for the `ELECTRIC(BOV)` / `PURE EV` overlap and the note's cross-reference corrected; QA-003 re-read against the full gazette; deck decision recorded instead of left open |
+| v0.7.1 | 2026-12-04 | QA-013 closed on clause 3.1 and 4.7.1; QA-018 opened for the `ELECTRIC(BOV)` / `PURE EV` overlap and the note's cross-reference corrected; QA-003 re-read against the full gazette; cleaning log dated to the pull so reruns are reproducible; deck decision recorded instead of left open |
 | v0.7.0 | 2026-12-03 | First live VAHAN pull loaded (taken 2 Dec): portal Fuel x Month grid parsed directly, 34 fuel labels matched against the register, 35 months of BEV registrations, `Type (Transport)` scope recorded, label crossover reported, QA-017 opened |
 | v0.6.2 | 2026-12-02 | Fuel map rebuilt from the live VAHAN filter (34 labels); 8 phantom labels removed, 22 real ones added; map shared between cleaning and metrics; register-coverage build gate; pull procedure documented |
 | v0.6.1 | 2026-12-01 | Source register corrected (S005 and S012 merged), note figures read from data rather than the script, arithmetic and clause-reference claims corrected, requirements and licence added |
 | v0.6 | 2026-11-30 | Delhi notification obtained and QA-001/QA-006 closed; incentive-uptake table and chart added; fuel-label enumeration added to the cleaning step; fourth chart |
 | v0.5 | 2026-11-30 | Repository scaffold, definitions fixed, policy matrix seeded, QA log seeded, pipeline written |
-| v1.0 | planned | Registrations for 3 states × 24 months, charging and bus tabs, field check |
+| v1.0 | planned | Per-state registrations for the three states, charging and bus tabs, field check |
 
 Full history in [`CHANGELOG.md`](CHANGELOG.md).
 
