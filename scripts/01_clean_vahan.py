@@ -364,8 +364,17 @@ def normalise(path: Path) -> tuple[pd.DataFrame, list[dict]]:
         })
 
     before = len(df)
-    df = df.drop_duplicates(subset=["state", "month", "category_bucket", "fuel"])
-    if before != len(df):
+    key = ["state", "month", "category_bucket", "fuel"]
+    dup = df[df.duplicated(key, keep=False)]
+    if not dup.empty:
+        conflict = dup.groupby(key)["count"].nunique()
+        conflict = conflict[conflict > 1]
+        if len(conflict):
+            raise ValueError(
+                f"{len(conflict)} repeated keys carry different counts, first {conflict.index[0]}. "
+                "A row repeated with two different numbers cannot be resolved by the cleaner."
+            )
+        df = df.drop_duplicates(subset=key)
         log.append({
             "date_found": found, "file": path.name, "issue": "exact duplicates",
             "rows": before - len(df), "action": "removed",
@@ -376,8 +385,51 @@ def normalise(path: Path) -> tuple[pd.DataFrame, list[dict]]:
     df["rto_coverage"] = df.get("rto_coverage", "")
     df["verified"] = df.get("verified", "FALSE")
     df["raw_file"] = path.name
+    df["pull_date"] = access.isoformat() if access is not None else ""
 
     return df, log
+
+
+def resolve_pulls(df: pd.DataFrame, logs: list[dict]) -> pd.DataFrame:
+    """Keep one row per state-month-category-fuel, taking the most recent pull.
+
+    A re-pull is expected and VAHAN revises backwards, so a later access date is the authority
+    for the same key. Two files dated the same day that disagree cannot be ordered: that is what
+    an EV-filtered export and an all-fuel export of one state look like if both are dropped in,
+    and the cleaner has no basis for choosing between them. It stops instead of guessing.
+    """
+    key = ["state", "month", "category_bucket", "fuel"]
+    if "pull_date" not in df.columns:
+        return df
+    dup = df[df.duplicated(key, keep=False)]
+    if dup.empty:
+        return df
+
+    same_day = dup.groupby(key + ["pull_date"])["count"].nunique()
+    same_day = same_day[same_day > 1]
+    if len(same_day):
+        files = sorted(dup["raw_file"].unique().tolist())
+        raise ValueError(
+            f"{len(same_day)} keys carry different counts in files dated the same day. "
+            f"Files loaded: {', '.join(files)}. An EV-filtered export and an all-fuel export of "
+            "the same state disagree on the shared fuel rows, so keep one of them for now."
+        )
+
+    before = len(df)
+    df = (df.sort_values("pull_date", kind="stable")
+            .drop_duplicates(subset=key, keep="last")
+            .reset_index(drop=True))
+    dropped = before - len(df)
+    if dropped:
+        dates = [p for p in df["pull_date"].astype(str).unique() if p]
+        logs.append({
+            "date_found": max(dates) if dates else date.today().isoformat(), "file": "clean",
+            "issue": "duplicate key across files",
+            "rows": dropped,
+            "action": ("kept one row per key, preferring the newest access date; the earlier row is "
+                       "still in data/raw"),
+        })
+    return df
 
 
 def continuity_check(df: pd.DataFrame, found: str) -> list[dict]:
@@ -439,6 +491,7 @@ def main() -> int:
         return 1
 
     clean = pd.concat(frames, ignore_index=True)
+    clean = resolve_pulls(clean, logs)
     found = max(log_date(RAW / f) for f in clean["raw_file"].unique())
     logs.extend(continuity_check(clean, found))
     logs.extend(overlap_check(clean, found))

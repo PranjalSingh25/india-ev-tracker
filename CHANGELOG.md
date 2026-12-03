@@ -25,6 +25,10 @@ No new data. Four record-keeping fixes, so the log and the note say what the gaz
 - **Cleaning log is deterministic.** Rows are dated to the pull they came from, not to the day the
   script ran. A rerun on another day used to rewrite all four committed rows and imply that the
   same findings had just been discovered.
+- **Re-pulls no longer double-count.** The cleaner keeps one row per state, month, category and
+  fuel, preferring the newest access date, and logs how many rows a later pull superseded. Two
+  files dated the same day that disagree stop the build, because that is what an EV-filtered export
+  and an all-fuel export of one state look like together.
 - **Two typed values removed from the note.** The manufacturing-incentive column in Finding 1's
   table now comes from the policy matrix, and Delhi's effective date is printed from the data rather
   than described as "the next day". The note's claim that no value is typed into the script now

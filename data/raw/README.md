@@ -37,8 +37,11 @@ A raw file without a manifest row is treated as unattributed and is not used.
    fact that it was still the same on a later date is information.
 3. **Keep the coverage screenshot.** VAHAN reports its own RTO coverage; that number changes and
    is needed to interpret every registration figure pulled that day.
-4. Raw pulls are gitignored by default. If a file is small and essential for reproducibility,
-   remove the pattern in `.gitignore` for that specific file and say why in the commit message.
+4. **Committed raw files are deliberate.** `data/raw/vahan_*.csv` and `fuel_filter_labels.csv` are
+   a few kilobytes each and are the only record of what the portal said on the day, so they are
+   committed and every figure in the note can be re-derived from them. Other raw pulls, including
+   PDFs, stay gitignored; if one has to be committed, add a narrow exception in `.gitignore` and say
+   why in the commit message.
 
 ## How to pull, and why it is a manual step
 
@@ -82,6 +85,19 @@ be computed from it. If the portal does not offer an unfiltered fuel axis, note 
 
 Name each file `vahan_<state>_<YYYYMMDD>.csv`, or `vahan_<state>_<YYYYMMDD>_allfuel.csv` for the
 denominator export, and add a row to `MANIFEST.csv` with the access date.
+
+### Loading more than one pull
+
+`01_clean_vahan.py` keeps the most recent access date for any state, month, category and fuel key.
+A re-pull therefore replaces the older row, and the older file stays in this folder as the record of
+what the portal said on the earlier date. The cleaning log names how many rows were superseded.
+
+Two files dated the same day that disagree stop the build. An EV-filtered export and an all-fuel
+export of one state share the fuel rows with different counts, and the cleaner has no basis for
+choosing between them. If the all-fuel export comes back with petrol and diesel non-zero, it
+contains the EV rows as well, so load that one and leave the EV-filtered file here as the record.
+If it comes back with the non-electric fuels still at zero, the EV Type filter is still on and the
+denominator is not in the file.
 
 ### What the cleaner reads
 

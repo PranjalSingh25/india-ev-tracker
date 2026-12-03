@@ -108,9 +108,10 @@ data/raw/ --01_clean_vahan.py--> data/clean/ --02_metrics.py--> data/metrics.jso
 `01_clean_vahan.py` standardises names, checks month continuity, removes exact duplicates, and flags
 unknown-fuel and unknown-category rows instead of deleting them. Every flag is written to
 `data/clean/cleaning_log.csv`, dated to the pull it came from rather than to the day the script ran,
-so a rerun reproduces the log byte for byte. It also writes the fuel-label register and flags cells
-where `ELECTRIC(BOV)` and `PURE EV` both report a count, since those may overlap. QA-018 records
-what that flag means for the summed series.
+so a rerun reproduces the log byte for byte. A re-pull supersedes the earlier row for the same key;
+two files dated the same day that disagree stop the build. It also writes the fuel-label register
+and flags cells where `ELECTRIC(BOV)` and `PURE EV` both report a count, since those may overlap.
+QA-018 records what that flag means for the summed series.
 
 `04_build_note.py` refuses to emit the note if:
 
