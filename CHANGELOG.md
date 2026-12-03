@@ -6,7 +6,8 @@ the evidence that the tracker is maintained.
 
 ## [0.7.1]: 2026-12-04
 
-No new data. Four record-keeping fixes, so the log and the note say what the gazette actually says.
+No new data. A bookkeeping and provenance pass, so the log, the source register and the cleaner say
+what the documents actually say.
 
 ### Fixed
 - **QA-013 closed.** Clause 3.1 of S013 defines an electric vehicle as a battery operated vehicle
@@ -25,6 +26,11 @@ No new data. Four record-keeping fixes, so the log and the note say what the gaz
 - **Cleaning log is deterministic.** Rows are dated to the pull they came from, not to the day the
   script ran. A rerun on another day used to rewrite all four committed rows and imply that the
   same findings had just been discovered.
+- **S008 read in full.** The page carries a Delhi-only monthly series from January to July 2026 and
+  dates itself 4 August, not 1 August. It calls the count pure EV and never names the VAHAN fuel
+  labels or the vehicle-type filter, so QA-008's attribution question is closed and what remains is
+  definitional. QA-017 now says the benchmark is a Delhi-only city total rather than leaving that
+  open. No figure in the note changes.
 - **Re-pulls no longer double-count.** The cleaner keeps one row per state, month, category and
   fuel, preferring the newest access date, and logs how many rows a later pull superseded. Two
   files dated the same day that disagree stop the build, because that is what an EV-filtered export

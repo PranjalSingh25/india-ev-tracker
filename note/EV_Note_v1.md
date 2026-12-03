@@ -115,7 +115,7 @@ For Delhi, the constraint on three-wheelers is finance and charging time rather 
 
 - **QA-004**: National public charging infrastructure is reported as 29,151 stations in December 2025, 52,718 stations in July 2026 and 67,657 charging points in August 2026. OPEN - seek both replies and compare their footnotes.
 - **QA-005**: Karnataka public charging stations reported as 5,403 in February 2025 and 6,805 on 31 March 2026. OPEN.
-- **QA-008**: Delhi EV registrations for April to July 2026 circulate as 7,658, 8,738, 9,296 and 10,719. OPEN - the first pull is in (QA-017) but it is a three-state transport-only aggregate, so these Delhi figures are still unreconciled.
+- **QA-008**: S008 gives a Delhi-only monthly series for January to July 2026, from 6,077 in January to 10,719 in July, and calls the count pure EV. OPEN - S008 read in full; its pure EV definition and vehicle scope are still unnamed.
 - **QA-010**: Maharashtra policy outlay reported as Rs 1,993 crore and Rs 1,995 crore. OPEN - obtain the GR PDF.
 - **QA-014**: Zero e-auto purchase subsidy applications five months after a Rs 50,000 incentive opened, against 12,584 e-2W claims. OPEN - locate the Transport Department incentive dashboard.
 - **QA-015**: State-level charger and battery-swapping counts are logged under S005, but the S005 page reports national totals only. OPEN - retrieve the state-wise charging and swapping reply.
