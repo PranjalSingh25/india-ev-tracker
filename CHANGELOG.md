@@ -89,6 +89,12 @@ what the documents actually say.
 - **The ecosystem map names series, not tabs.** It referred to a charging tab and a bus tab that do
   not exist in a repository with no dashboard. It now says charging data and bus series, and two
   inflated sentences about trucks and a universal blind spot are gone.
+- **The deadline sentence is anchored.** "The deadline is five weeks away" read as if written on the
+  day of reading, when it was measured from the 26 November uptake count. It now says "As of that
+  date".
+- **Deck README corrected on PM E-DRIVE.** It said the 6,562 figure rested on one unregistered
+  citation. The note now carries it from S005, and the README records that the slide's 22 July date
+  does not match S005's August reply.
 
 ### Changed
 - Version strings to 0.7.1. The log stands at 18 issues, 10 closed and 8 open.

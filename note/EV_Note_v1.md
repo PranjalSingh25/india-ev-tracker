@@ -46,7 +46,7 @@ Delhi notified its policy on 30 June 2026 and it took effect on 1 July 2026. Cla
 
 By 26 November 2026, 12,584 two-wheeler buyers had claimed a purchase incentive. Three-wheeler buyers had claimed none. Goods vehicle operators had claimed 37. Scrappage claims against a conventional three-wheeler: none.
 
-The deadline is five weeks away and the incentive has had no takers in five months. Something between the offer and the operator is not working, and the published data does not say what.
+As of that date the deadline was five weeks away and the incentive had drawn no takers in five months. Something between the offer and the operator is not working, and the published data does not say what.
 
 | Segment | Year-1 incentive | Purchase claims | Scrappage claims | Electric-only from |
 |---|---|---|---|---|

@@ -52,8 +52,9 @@ Autocar Pro, The Pioneer (2 Jul 2026), WRI India, and Business Standard (4 Aug 2
 those slides use are carried by registered sources (S015 for the application counts, S005 for the
 charging series), but the names do not resolve. Either add a register row with publisher, date and
 URL for each, or cut the names back to what the register holds. The PM E-DRIVE figure on slide 6
-(6,562 chargers sanctioned, none installed by 22 July 2026) is not in any data file and rests on
-that Business Standard citation alone.
+(6,562 chargers sanctioned, none installed by 22 July 2026) now appears in the note, sourced to
+S005, which dates the reply to August 2026. The slide's 22 July date does not match S005 and is left
+as built.
 
 **One number the note does not carry.** Slide 6 prints an 81 percent increase between the December
 2025 and July 2026 station counts. The arithmetic is right for those two figures (29,151 to 52,718),

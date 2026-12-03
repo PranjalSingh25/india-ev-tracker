@@ -262,9 +262,9 @@ def build_uptake_values(up: pd.DataFrame, pol: pd.DataFrame) -> dict:
         f"Three-wheeler buyers had claimed {count(three_w)}. Goods vehicle operators had claimed "
         f"{count(goods)}. Scrappage claims against a conventional three-wheeler: "
         f"{count(three_w_scr)}.\n\n"
-        f"The deadline is {num_words(weeks)} weeks away and the incentive has had no takers in "
-        f"{num_words(months)} months. Something between the offer and the operator is not working, "
-        "and the published data does not say what."
+        f"As of that date the deadline was {num_words(weeks)} weeks away and the incentive had "
+        f"drawn no takers in {num_words(months)} months. Something between the offer and the "
+        "operator is not working, and the published data does not say what."
     )
 
     f2_evidence = (
