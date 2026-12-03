@@ -12,7 +12,8 @@ what cannot be confirmed.
 It tracks electric-vehicle policy, registrations and charging infrastructure in **Delhi, Maharashtra
 and Karnataka**, built from government documents and the VAHAN dashboard, with secondary reporting
 named wherever the primary record is missing. Every figure in the published note is generated from
-the data in this repository by `scripts/04_build_note.py`.
+the data in this repository by `scripts/04_build_note.py`, except where a sentence names another
+source.
 
 ---
 

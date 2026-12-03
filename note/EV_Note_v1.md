@@ -2,9 +2,9 @@
 
 **A tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.7.1.**
 
-23 policy measures in three states, read from the gazette notification, Government Resolution or policy document. Delhi's rows carry clause numbers; the other two states cite the source document. 11 charging observations. 6 incentive-uptake rows. Battery electric vehicles only.
+23 policy measures in three states, read from the gazette notification, Government Resolution or policy document. Delhi's rows carry clause references; Maharashtra and Karnataka cite their source documents, and Karnataka's figures come from the state's press note because the notification PDF was not retrieved. 11 charging observations. 6 incentive-uptake rows. Battery electric vehicles only.
 
-Definitions were fixed before any data was pulled. 18 data, mapping and policy issues are logged in `qa_log.csv`, and 8 of them are still open and named at the end of this note. Every figure below is generated from the repository by script.
+Definitions were fixed before any data was pulled. 18 data, mapping and policy issues are logged in `qa_log.csv`, and 8 of them are still open and named at the end of this note. Figures below are generated from the repository by script unless the sentence names a source.
 
 **Registrations:** 1,190 rows, 2024-01 to 2026-11. 35 months of registration data covering Delhi, Karnataka and Maharashtra as one combined series. Every row traces to the raw export. The export carries no state dimension, so no state can be separated from the series. A per-state comparison needs one export per state, and nothing here is apportioned to fill that gap. The two battery-electric labels swap over the series: ELECTRIC(BOV) ran 70,075 in 2024 and 9,840 in 2026 to November, while PURE EV ran 8,846 and 76,856. Either label alone would show a collapse or a boom that belongs to the label, so both are counted and the overlap is QA-018.
 
@@ -36,7 +36,7 @@ A purchase incentive lowers the price of a vehicle this year. A registration man
 
 Other instruments are eligibility rules, road-tax and registration-fee exemptions, scrapping incentives, charging provisions and headline targets. Each row sums to its measure count.
 
-*Source: `data/seed/policy_seed.csv`. Delhi's rows carry clause numbers to S013. The Maharashtra and Karnataka rows cite S002, S003 and S004; the S003 PDF was not retrieved and Karnataka's figures are reported from S004.*
+*Source: `data/seed/policy_seed.csv`. Delhi's rows carry clause references to S013. The Maharashtra and Karnataka rows cite S002, S003 and S004; the S003 PDF was not retrieved and Karnataka's figures are reported from S004.*
 
 ---
 

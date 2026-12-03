@@ -208,7 +208,7 @@ def build_policy_values(pol: pd.DataFrame) -> dict:
         "Other instruments are eligibility rules, road-tax and registration-fee exemptions, "
         "scrapping incentives, charging provisions and headline targets. Each row sums to its "
         "measure count.\n\n"
-        "*Source: `data/seed/policy_seed.csv`. Delhi's rows carry clause numbers to S013. The "
+        "*Source: `data/seed/policy_seed.csv`. Delhi's rows carry clause references to S013. The "
         "Maharashtra and Karnataka rows cite S002, S003 and S004; the S003 PDF was not retrieved "
         "and Karnataka's figures are reported from S004.*"
     )
@@ -642,15 +642,17 @@ def main() -> int:
         ),
         "SCOPE_LINE": (
             f"{len(pol)} policy measures in three states, read from the gazette notification, "
-            "Government Resolution or policy document. Delhi's rows carry clause numbers; the "
-            "other two states cite the source document. "
+            "Government Resolution or policy document. Delhi's rows carry clause references; "
+            "Maharashtra and Karnataka cite their source documents, and Karnataka's figures come "
+            "from the state's press note because the notification PDF was not retrieved. "
             f"{len(chg)} charging observations. "
             f"{len(up)} incentive-uptake rows. Battery electric vehicles only."
         ),
         "METHOD_LINE": (
             f"Definitions were fixed before any data was pulled. {n_qa} data, mapping and policy "
             f"issues are logged in `qa_log.csv`, and {n_open} of them are still open and named at "
-            "the end of this note. Every figure below is generated from the repository by script."
+            "the end of this note. Figures below are generated from the repository by script unless "
+            "the sentence names a source."
         ),
         "CHART_1": ("![Monthly electric vehicle registrations, three states combined]"
                     "(../charts/chart1_registrations.png)"),
