@@ -152,7 +152,26 @@ CNG 3W. Incentive applications by segment for Delhi.
 
 ---
 
-## 6. Update log
+## 6. What remains
+
+The repository is complete at v0.7.0 for what it claims. These are the upgrades that would let it
+claim more, in the order they unlock the most.
+
+| # | Work | Blocked on | Unlocks |
+|---|---|---|---|
+| 1 | Per-state VAHAN pulls, `Type` left at All | A manual CAPTCHA export per state | Per-state series, the Delhi reconciliation in QA-008, policy dates that can be drawn on a chart |
+| 2 | A second export with the fuel filter at All | The same manual step | The denominator, and therefore EV share |
+| 3 | Establish what S008 counts | A primary figure for Delhi EV registrations | Closing or confirming QA-017 |
+| 4 | Field check of 20 public chargers in Delhi | Travel | The charging section moves from reported counts to observation |
+| 5 | Regenerate the deck at v0.7.0 | A decision, not data | Removing the version lag documented in `deck/README.md` |
+| 6 | Maharashtra GR PDF, Karnataka notification PDF | Retrieval | Closing QA-010 and citing S003 directly |
+
+Nothing on that list is started, and nothing in the note depends on it. The note describes what the
+current data supports and names what it does not.
+
+---
+
+## 7. Update log
 
 | Version | Date | Change |
 |---|---|---|
@@ -167,7 +186,7 @@ Full history in [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
-## 7. Reproducing
+## 8. Reproducing
 
 ```bash
 pip install -r requirements.txt
@@ -193,7 +212,7 @@ does not top one up; if both are present the live file wins and the note says so
 
 ---
 
-## 8. Author
+## 9. Author
 
 Pranjal Singh, B.Tech Chemical Engineering, Delhi Technological University (2027). Independent
 research project. Not affiliated with RMI, any state government, or any charge point operator.
