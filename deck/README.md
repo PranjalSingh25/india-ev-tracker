@@ -7,9 +7,10 @@ PowerPoint, with three native charts and speaker notes.
 
 1. **The note is the source of truth.** If a slide and the note disagree, the note is right and
    the deck is stale. Regenerate the note first, then update the slide.
-2. **No slide carries a number the note does not carry.** Slides compress; they do not add. This
-   is why the deck does not compute a charging growth rate: QA-004 leaves the definition
-   unresolved, and the note declines to average across it.
+2. **No slide carries a number the note does not carry.** Slides compress; they do not add. The one
+   recorded exception is the 81 percent increase on slide 6, flagged under Outstanding below. The
+   deck does not turn the charging series into a trend line, because QA-004 leaves the definition
+   unresolved and the note declines to average across it.
 3. **A citation on a slide must resolve in `sources.csv`.** Naming a publication the register does
    not hold breaks the one claim the repository makes about itself.
 
@@ -53,6 +54,13 @@ charging series), but the names do not resolve. Either add a register row with p
 URL for each, or cut the names back to what the register holds. The PM E-DRIVE figure on slide 6
 (6,562 chargers sanctioned, none installed by 22 July 2026) is not in any data file and rests on
 that Business Standard citation alone.
+
+**One number the note does not carry.** Slide 6 prints an 81 percent increase between the December
+2025 and July 2026 station counts. The arithmetic is right for those two figures (29,151 to 52,718),
+and the slide says in the same breath that a wider definition is likelier than new build. The note
+declines to compute a growth rate across that gap because QA-004 leaves the definition unresolved.
+Rule 2 above therefore has this one exception, recorded here rather than quietly ignored. If the
+deck is rebuilt, decide whether the percentage stays.
 
 ## History
 

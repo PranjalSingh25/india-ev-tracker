@@ -29,6 +29,9 @@ No new data. Four record-keeping fixes, so the log and the note say what the gaz
   fuel, preferring the newest access date, and logs how many rows a later pull superseded. Two
   files dated the same day that disagree stop the build, because that is what an EV-filtered export
   and an all-fuel export of one state look like together.
+- **A bad raw file stops the build.** A file that cannot be read used to be skipped with a printed
+  note while the pipeline carried on, so the note could be built from fewer states than the folder
+  held without saying so. The run now lists every unreadable file and writes nothing.
 - **Two typed values removed from the note.** The manufacturing-incentive column in Finding 1's
   table now comes from the policy matrix, and Delhi's effective date is printed from the data rather
   than described as "the next day". The note's claim that no value is typed into the script now
@@ -38,6 +41,8 @@ No new data. Four record-keeping fixes, so the log and the note say what the gaz
 - Version strings to 0.7.1. The log stands at 18 issues, 10 closed and 8 open.
 - `deck/README.md` and README section 6 record the deck decision: it stays at v0.6.2, final, and the
   lag is named on disk instead of carried as an open question. README section 6 is now five items.
+  `deck/README.md` also records the one slide number the note does not carry: the 81 percent
+  charging increase on slide 6.
 
 ## [0.7.0]: 2026-12-03
 

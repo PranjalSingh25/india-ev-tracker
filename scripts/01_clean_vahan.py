@@ -471,27 +471,39 @@ def main() -> int:
         print(f"[01_clean_vahan] no raw files in {RAW}")
         print("  Expected: vahan_<state>_<YYYYMMDD>.csv")
         print("  Pipeline will fall back to data/seed/registrations_seed.csv in 02_metrics.py.")
-        print("  The next step is the export itself: three states, 24 months, from")
-        print("  analytics.parivahan.gov.in. The fuel register is already enumerated.")
+        print("  The next step is the export itself: one state per file, X-Axis = Fuel,")
+        print("  Y-Axis = Month Wise, Type and EV Type at All, from analytics.parivahan.gov.in.")
         return 0
 
-    frames, logs = [], []
+    frames, logs, skipped = [], [], []
     for path in raw_files:
         try:
             df, log = normalise(path)
-        except Exception as exc:  # noqa: BLE001 - one bad file must not stop the run
-            print(f"[01_clean_vahan] SKIP {path.name}: {exc}")
+        except Exception as exc:  # noqa: BLE001 - report every bad file before stopping
+            print(f"[01_clean_vahan] FAIL {path.name}: {exc}")
+            skipped.append(path.name)
             continue
         frames.append(df)
         logs.extend(log)
         print(f"[01_clean_vahan] {path.name}: {len(df)} rows")
+
+    if skipped:
+        print(f"[01_clean_vahan] {len(skipped)} file(s) could not be read: {', '.join(skipped)}")
+        print("  Nothing was written. A note built from the remaining files would describe a")
+        print("  smaller set of states than the folder holds, which is the silent failure this")
+        print("  pipeline exists to avoid. Fix the file, or move it out of data/raw and re-run.")
+        return 1
 
     if not frames:
         print("[01_clean_vahan] nothing cleanable")
         return 1
 
     clean = pd.concat(frames, ignore_index=True)
-    clean = resolve_pulls(clean, logs)
+    try:
+        clean = resolve_pulls(clean, logs)
+    except ValueError as exc:
+        print(f"[01_clean_vahan] STOP: {exc}")
+        return 1
     found = max(log_date(RAW / f) for f in clean["raw_file"].unique())
     logs.extend(continuity_check(clean, found))
     logs.extend(overlap_check(clean, found))
