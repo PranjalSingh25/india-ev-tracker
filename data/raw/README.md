@@ -78,7 +78,7 @@ row. `01_clean_vahan.py` reads this shape directly, including the metadata block
 prepends.
 
 A second export with **X-Axis = Fuel, Y-Axis = Month Wise, and the fuel filter left at All** is
-what supplies the denominator for EV share. The first pull came back with every non-electric fuel at
+what supplies the denominator for EV share. The first pull came back with every fossil fuel at
 zero, which means the EV Type filter was active on it, so there is no denominator and no share can
 be computed from it. If the portal does not offer an unfiltered fuel axis, note that in
 `MANIFEST.csv` and EV share stays unavailable rather than being estimated.
@@ -96,7 +96,7 @@ Two files dated the same day that disagree stop the build. An EV-filtered export
 export of one state share the fuel rows with different counts, and the cleaner has no basis for
 choosing between them. If the all-fuel export comes back with petrol and diesel non-zero, it
 contains the EV rows as well, so load that one and leave the EV-filtered file here as the record.
-If it comes back with the non-electric fuels still at zero, the EV Type filter is still on and the
+If it comes back with the fossil fuels still at zero, the EV Type filter is still on and the
 denominator is not in the file.
 
 ### What the cleaner reads

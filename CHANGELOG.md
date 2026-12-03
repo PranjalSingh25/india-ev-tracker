@@ -47,6 +47,10 @@ what the documents actually say.
 - **Mandate stated as written.** The note and README said the Delhi policy ends petrol and CNG
   three-wheeler registrations. Clause 8.1.1 allows only electric three-wheelers, so both now say
   that, and the note heading no longer narrows the change to petrol.
+- **A false zero corrected.** The manifest, the raw-folder note and QA-017 said every non-electric
+  fuel in the pull is zero. `STRONG HYBRID EV` carries 2,783 registrations and is not electric, so
+  the claim was wrong. They now say every fossil fuel is zero and strong hybrid is the only
+  non-electric label with a count.
 - **Re-pulls no longer double-count.** The cleaner keeps one row per state, month, category and
   fuel, preferring the newest access date, and logs how many rows a later pull superseded. Two
   files dated the same day that disagree stop the build, because that is what an EV-filtered export
