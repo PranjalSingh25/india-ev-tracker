@@ -1,5 +1,5 @@
 state,month,category_bucket,fuel,count,denominator_all_fuel,source_id,verified,note
-Delhi,2026-04,ALL_BEV,ELECTRIC(BOV),7658,,S008,FALSE,"Circulated figure, no stated source located. Seed value only."
-Delhi,2026-05,ALL_BEV,ELECTRIC(BOV),8738,,S008,FALSE,"Circulated figure, no stated source located. Seed value only."
-Delhi,2026-06,ALL_BEV,ELECTRIC(BOV),9296,,S008,FALSE,"Circulated figure, no stated source located. Seed value only."
-Delhi,2026-07,ALL_BEV,ELECTRIC(BOV),10719,,S008,TRUE,"Traced to VAHAN via S008. Reconciliation benchmark."
+Delhi,2026-04,ALL_BEV,ELECTRIC(BOV),7658,,S008,FALSE,"Reported by S008 as part of a Delhi-only monthly series. Secondary reporting, and the pure EV definition and vehicle scope are unnamed, so the row stays unverified until a Delhi-only pull confirms it. Seed value only."
+Delhi,2026-05,ALL_BEV,ELECTRIC(BOV),8738,,S008,FALSE,"Reported by S008 as part of a Delhi-only monthly series. Secondary reporting, and the pure EV definition and vehicle scope are unnamed, so the row stays unverified until a Delhi-only pull confirms it. Seed value only."
+Delhi,2026-06,ALL_BEV,ELECTRIC(BOV),9296,,S008,FALSE,"Reported by S008 as part of a Delhi-only monthly series. Secondary reporting, and the pure EV definition and vehicle scope are unnamed, so the row stays unverified until a Delhi-only pull confirms it. Seed value only."
+Delhi,2026-07,ALL_BEV,ELECTRIC(BOV),10719,,S008,FALSE,"Reported by S008 as part of a Delhi-only monthly series. Secondary reporting, and the pure EV definition and vehicle scope are unnamed, so the row stays unverified until a Delhi-only pull confirms it. Seed value only."

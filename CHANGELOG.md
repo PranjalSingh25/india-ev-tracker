@@ -36,6 +36,17 @@ what the documents actually say.
   the 29,151 figure is second-hand, from an industry note citing ministry data rather than a
   parliamentary reply. QA-004 keeps its open status with that provenance written down. The note now
   says both figures carry the station label instead of asserting they share a unit.
+- **Seed rows and chart names match the record.** All four Delhi seed rows now say the figure is
+  reported by S008, a secondary source whose definition is unnamed, so July joins the other three as
+  unverified. `chart1_policy_timeline.png` is now `chart1_registrations.png` because that is what it
+  draws. `definitions.md` no longer calls `ELECTRIC(BOV)` the main series, since the note reports the
+  sum of both battery-electric labels.
+- **One unsourced superlative removed.** The note said the 23,567 increase would be the fastest
+  build-out the network had seen. The repository holds no series to support that comparison, so the
+  sentence now states the increase and the period without the superlative.
+- **Mandate stated as written.** The note and README said the Delhi policy ends petrol and CNG
+  three-wheeler registrations. Clause 8.1.1 allows only electric three-wheelers, so both now say
+  that, and the note heading no longer narrows the change to petrol.
 - **Re-pulls no longer double-count.** The cleaner keeps one row per state, month, category and
   fuel, preferring the newest access date, and logs how many rows a later pull superseded. Two
   files dated the same day that disagree stop the build, because that is what an EV-filtered export

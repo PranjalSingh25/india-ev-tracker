@@ -5,8 +5,8 @@ cleaning_log.csv           every issue found during cleaning, including retained
 fuel_labels_observed.csv   the fuel labels that actually appeared in the pull, and whether the map covers them
 
 These three are committed, not gitignored, because the note's figures have to be checkable without
-running Python. A rebuild overwrites them, and `cleaning_log.csv` carries the date of the run, so a
-diff against a later run means the data or the rules changed.
+running Python. A rebuild overwrites them, and `cleaning_log.csv` carries the date of the pull, not
+the date of the run, so a rebuild on another day reproduces it byte for byte.
 
 `registrations.csv` currently holds the 2 December 2026 pull: 1,190 rows, 34 fuel labels, 35 months,
 one combined `DL+KA+MH` series with `vehicle_category = ALL`. December 2026 is absent because the

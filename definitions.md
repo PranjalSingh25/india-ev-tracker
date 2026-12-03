@@ -40,8 +40,8 @@ and what it caught.
 
 | VAHAN fuel label (as printed) | Class | Note |
 |---|---|---|
-| `ELECTRIC(BOV)` | EV | Battery-operated vehicle. The main series. |
-| `PURE EV` | EV | Treated as BEV. Check for double counting against `ELECTRIC(BOV)` in the same month. |
+| `ELECTRIC(BOV)` | EV | Battery-operated vehicle. Counted with `PURE EV` in the summed BEV series. |
+| `PURE EV` | EV | Treated as BEV. Counted with `ELECTRIC(BOV)`; the overlap is unresolved (QA-018). |
 | `PLUG-IN HYBRID EV` | Not EV | PHEV. Excluded; counted in `fuel_other`. |
 | `STRONG HYBRID EV` | Not EV | The label contains "EV". It is not one. Excluded. |
 | `FUEL CELL HYDROGEN` | Not EV | Excluded; counted in `fuel_other`. |

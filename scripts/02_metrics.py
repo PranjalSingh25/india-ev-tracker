@@ -266,7 +266,7 @@ def chart_timeline(df: pd.DataFrame) -> Path:
                     "shown as open markers.")
     fig.text(0.01, 0.005, caption, fontsize=7, color=MUTED)
     fig.tight_layout()
-    out = CHARTS / "chart1_policy_timeline.png"
+    out = CHARTS / "chart1_registrations.png"
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
     return out

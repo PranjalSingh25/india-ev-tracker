@@ -244,7 +244,7 @@ def build_uptake_values(up: pd.DataFrame, pol: pd.DataFrame) -> dict:
     f2_body = (
         f"Delhi notified its policy on {fmt_long(notified)} and it took effect on "
         f"{fmt_long(effective)}. "
-        f"Clause 8.1.1 ends new petrol and CNG three-wheeler registrations on "
+        f"Clause 8.1.1 allows only electric three-wheeler registrations from "
         f"{fmt_long(mandate_3w)}. Clause 8.1.2 applies the same date to N1 goods vehicles. With "
         f"the three-wheeler deadline came a Rs {fmt_inr(cap_3w)} purchase incentive.\n\n"
         f"By {fmt_long(as_of)}, {fmt_inr(two_w)} two-wheeler buyers had claimed a purchase incentive. "
@@ -272,7 +272,7 @@ def build_uptake_values(up: pd.DataFrame, pol: pd.DataFrame) -> dict:
     )
 
     return {
-        "F2_HEAD": "Delhi banned new petrol three-wheelers and nobody claimed the subsidy",
+        "F2_HEAD": "Delhi set a 2027 deadline and nobody claimed the subsidy",
         "F2_BODY": f2_body,
         "F2_EVIDENCE": f2_evidence,
     }
@@ -306,8 +306,8 @@ def build_charging_values(chg: pd.DataFrame) -> dict:
         f"{fmt_inr(pts)} in {month_label(aug_date)} counts charging points, which is a different "
         "unit and cannot be compared with either.\n\n"
         "The station and point distinction explains the third figure. It does not explain the "
-        "first two. That increase would be the fastest build-out the network has seen, in a "
-        "period when the flagship central scheme installed no chargers at all. A wider definition "
+        "first two. That increase would be 23,567 stations in seven months, during a period when "
+        "the flagship central scheme installed no chargers at all. A wider definition "
         "is the likelier explanation. No published document says which, so this tracker does not "
         "compute a growth rate across the gap (QA-004)."
     )
@@ -642,7 +642,7 @@ def main() -> int:
             "the end of this note. Every figure below is generated from the repository by script."
         ),
         "CHART_1": ("![Monthly electric vehicle registrations, three states combined]"
-                    "(../charts/chart1_policy_timeline.png)"),
+                    "(../charts/chart1_registrations.png)"),
         "CHART_2": "![Policy instruments by state](../charts/chart2_policy_instruments.png)",
         "CHART_3": "![Charging counts by unit](../charts/chart3_charging_count.png)",
         "CHART_4": "![Incentive applications by segment](../charts/chart4_incentive_uptake.png)",

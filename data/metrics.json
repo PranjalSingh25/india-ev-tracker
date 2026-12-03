@@ -297,7 +297,7 @@
         "as_of": "2025-02-28",
         "source_id": "S004",
         "verified": true,
-        "note": "Stated in the Karnataka policy press note as a Feb 2025 baseline."
+        "note": "Stated in the Karnataka policy press note as a Feb 2025 baseline. Day shown as month-end; the source states the month."
       },
       {
         "state": "Karnataka",
@@ -342,7 +342,7 @@
         "as_of": "2025-12-31",
         "source_id": "S005",
         "verified": false,
-        "note": "Ministry data cited in an industry note of 2 September 2026; reported by S005. See QA-004."
+        "note": "Ministry data cited in an industry note of 2 September 2026; reported by S005. See QA-004. Day shown as month-end; the source states December 2025."
       },
       {
         "state": "India",
@@ -369,7 +369,7 @@
         "as_of": "2026-08-31",
         "source_id": "S005",
         "verified": false,
-        "note": "Different unit. Never plot on the same axis as station counts. Reported by S005."
+        "note": "Different unit. Never plot on the same axis as station counts. Reported by S005. Day shown as month-end; the source states August 2026."
       }
     ],
     "conflict": {
@@ -516,7 +516,7 @@
     "source_id": "S015"
   },
   "charts": [
-    "charts/chart1_policy_timeline.png",
+    "charts/chart1_registrations.png",
     "charts/chart2_policy_instruments.png",
     "charts/chart3_charging_count.png",
     "charts/chart4_incentive_uptake.png"

@@ -10,7 +10,7 @@ unverified with an `[UNVERIFIED]` marker.
 | `policy_seed.csv` | 23 policy measures across 3 states. Delhi's rows carry clause numbers; the Maharashtra and Karnataka rows cite the source document. | Delhi verified against S013. Karnataka figures are reported from S004 because the S003 PDF was not retrieved. |
 | `tco_inputs.csv` | 5-year TCO inputs for e-3W vs CNG 3W | Mixed: each row carries `basis` = `primary` or `assumption`. 14 are assumptions. |
 | `charging_seed.csv` | 11 charging observations across 4 counting units | 1 of 11 verified. State-level and swapping rows are flagged in QA-015. |
-| `registrations_seed.csv` | 4 Delhi months, Apr to Jul 2026 | 1 of 4 verified |
+| `registrations_seed.csv` | 4 Delhi months, Apr to Jul 2026 | 0 of 4 verified. All four are reported by S008, a secondary source whose pure EV definition and vehicle scope are unnamed. |
 | `uptake_seed.csv` | 6 incentive-application counts by segment, as of 26 Nov 2026 | 0 of 6 verified |
 
 ## Replacing seed data

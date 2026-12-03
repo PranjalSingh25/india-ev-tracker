@@ -38,9 +38,9 @@ A purchase incentive lowers the price of a vehicle this year. A registration man
 
 ---
 
-## Finding 2: Delhi banned new petrol three-wheelers and nobody claimed the subsidy
+## Finding 2: Delhi set a 2027 deadline and nobody claimed the subsidy
 
-Delhi notified its policy on 30 June 2026 and it took effect on 1 July 2026. Clause 8.1.1 ends new petrol and CNG three-wheeler registrations on 1 January 2027. Clause 8.1.2 applies the same date to N1 goods vehicles. With the three-wheeler deadline came a Rs 50,000 purchase incentive.
+Delhi notified its policy on 30 June 2026 and it took effect on 1 July 2026. Clause 8.1.1 allows only electric three-wheeler registrations from 1 January 2027. Clause 8.1.2 applies the same date to N1 goods vehicles. With the three-wheeler deadline came a Rs 50,000 purchase incentive.
 
 By 26 November 2026, 12,584 two-wheeler buyers had claimed a purchase incentive. Three-wheeler buyers had claimed none. Goods vehicle operators had claimed 37. Scrappage claims against a conventional three-wheeler: none.
 
@@ -62,7 +62,7 @@ This tracker holds 11 charging observations across 4 counting units. One of them
 
 India's public charging network is reported as 29,151 stations in December 2025 and 52,718 stations in July 2026. Both carry the station label, seven months apart, an increase of 23,567. A third figure of 67,657 in August 2026 counts charging points, which is a different unit and cannot be compared with either.
 
-The station and point distinction explains the third figure. It does not explain the first two. That increase would be the fastest build-out the network has seen, in a period when the flagship central scheme installed no chargers at all. A wider definition is the likelier explanation. No published document says which, so this tracker does not compute a growth rate across the gap (QA-004).
+The station and point distinction explains the third figure. It does not explain the first two. That increase would be 23,567 stations in seven months, during a period when the flagship central scheme installed no chargers at all. A wider definition is the likelier explanation. No published document says which, so this tracker does not compute a growth rate across the gap (QA-004).
 
 | Figure | Unit | As of | Source |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Remove the Delhi purchase incentive and it is still cheaper, saving about Rs 80,
 
 ## Charts
 
-![Monthly electric vehicle registrations, three states combined](../charts/chart1_policy_timeline.png)
+![Monthly electric vehicle registrations, three states combined](../charts/chart1_registrations.png)
 
 ![Policy instruments by state](../charts/chart2_policy_instruments.png)
 
@@ -119,7 +119,7 @@ For Delhi, the constraint on three-wheelers is finance and charging time rather 
 - **QA-010**: Maharashtra policy outlay reported as Rs 1,993 crore and Rs 1,995 crore. OPEN - obtain the GR PDF.
 - **QA-014**: Zero e-auto purchase subsidy applications five months after a Rs 50,000 incentive opened, against 12,584 e-2W claims. OPEN - locate the Transport Department incentive dashboard.
 - **QA-015**: State-level charger and battery-swapping counts are logged under S005, but the S005 page reports national totals only. OPEN - retrieve the state-wise charging and swapping reply.
-- **QA-017**: The first live pull reports 9,178 battery-electric registrations for July 2026 and is titled for Delhi, Karnataka and Maharashtra. OPEN - pull each state separately with an all-fuel export, and establish the S008 definition.
+- **QA-017**: The first live pull reports 9,178 battery-electric registrations for July 2026 and is scoped to Delhi, Karnataka and Maharashtra. OPEN - pull each state separately with an all-fuel export, and establish the S008 definition.
 - **QA-018**: VAHAN reports two battery-electric labels, ELECTRIC(BOV) and PURE EV, and both carry a count in 33 of the 35 months in the live pull. OPEN - establish whether the two labels overlap.
 - **Incentive uptake**: all 6 application counts are reported figures. The Transport Department dashboard behind them has not been located.
 

@@ -4,10 +4,10 @@
 
 **Start here:** [the note](note/EV_Note_v1.md) · [the 9-slide deck](deck/EV_Deck_Consulting_v1.pptx) (built at v0.6.2; `deck/README.md` lists what has moved since) · [the QA log](qa_log.csv) · [sources](sources.csv)
 
-Delhi notified an EV policy in June 2026 that ends new petrol and CNG three-wheeler registrations
-on 1 January 2027, attached a Rs 50,000 incentive to it, and reported zero three-wheeler applicants
-five months later. This repository is the evidence behind that sentence and the record of what
-cannot be confirmed.
+Delhi notified an EV policy in June 2026 that allows only electric three-wheelers to be registered
+from 1 January 2027. It attached a Rs 50,000 incentive to the switch and reported zero three-wheeler
+applicants five months later. This repository is the evidence behind that sentence and the record of
+what cannot be confirmed.
 
 It tracks electric-vehicle policy, registrations and charging infrastructure in **Delhi, Maharashtra
 and Karnataka**, built from primary government documents. Every figure in the published note is
@@ -27,7 +27,7 @@ The three states use three different instruments:
 
 They publish in different formats, on different dates, under different definitions. This tracker
 asks whether policy intensity, measured consistently, tracks registrations, and records where the
-published data cannot answer the question. At v0.7 it can describe the policy instruments, expose
+published data cannot answer the question. At v0.7.1 it can describe the policy instruments, expose
 the charging conflict, and plot 35 months of real VAHAN registrations. It cannot yet measure a
 registration response, because the pull covers three states in one table and carries no state
 dimension.
@@ -165,7 +165,7 @@ claim more, in the order they unlock the most.
 |---|---|---|---|
 | 1 | Per-state VAHAN pulls, `Type` left at All | A manual CAPTCHA export per state | Per-state series, the Delhi reconciliation in QA-008, policy dates that can be drawn on a chart |
 | 2 | A second export with the fuel filter at All | The same manual step | The denominator, and therefore EV share |
-| 3 | Establish what S008 counts | A primary figure for Delhi EV registrations | Closing or confirming QA-017 |
+| 3 | Establish what S008 counts | A primary figure for Delhi EV registrations | Closing QA-008 and narrowing QA-017 |
 | 4 | Field check of 20 public chargers in Delhi | Travel | The charging section moves from reported counts to observation |
 | 5 | Maharashtra GR PDF, Karnataka notification PDF | Retrieval | Closing QA-010 and citing S003 directly |
 
