@@ -10,8 +10,9 @@ applicants five months later. This repository is the evidence behind that senten
 what cannot be confirmed.
 
 It tracks electric-vehicle policy, registrations and charging infrastructure in **Delhi, Maharashtra
-and Karnataka**, built from primary government documents. Every figure in the published note is
-generated from the data in this repository by `scripts/04_build_note.py`.
+and Karnataka**, built from government documents and the VAHAN dashboard, with secondary reporting
+named wherever the primary record is missing. Every figure in the published note is generated from
+the data in this repository by `scripts/04_build_note.py`.
 
 ---
 
@@ -89,7 +90,8 @@ Hierarchy used throughout:
 
 1. Gazette notification, Government Resolution or policy document
 2. Parliament reply, PIB release or ministry dashboard, with the as-of date recorded
-3. Reputable secondary reporting, used to locate the primary or to record a conflict
+3. Reputable secondary reporting, used to locate the primary, to record a conflict, or as a marked
+   stand-in where the primary record has not been retrieved
 4. Nothing else
 
 **VAHAN access:** the legacy `vahan4dashboard` report viewer was discontinued after 15 August 2026.

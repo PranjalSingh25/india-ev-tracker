@@ -71,6 +71,13 @@ what the documents actually say.
 
 ### Changed
 - Version strings to 0.7.1. The log stands at 18 issues, 10 closed and 8 open.
+- **Source framing matches the evidence.** The README and the note called this a primary-document
+  tracker, and the source hierarchy said secondary reporting was used only to locate the primary or
+  record a conflict. The charging and uptake counts come from secondary reporting, so the hierarchy
+  now allows a marked stand-in and the note subtitle drops the primary-document claim.
+- **The ecosystem map stands on its own.** It opened by saying the job description named four
+  workstreams, which made a public research repository read like an application artifact. The same
+  four gaps are now introduced as a scope boundary.
 - `deck/README.md` and README section 6 record the deck decision: it stays at v0.6.2, final, and the
   lag is named on disk instead of carried as an open question. README section 6 is now five items.
   `deck/README.md` also records the one slide number the note does not carry: the 81 percent

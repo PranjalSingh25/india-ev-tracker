@@ -1,10 +1,9 @@
 # Ecosystem map: who owns which lever
 
-The job description names four workstreams this tracker does not cover quantitatively:
-zero-emission trucks, battery circularity, public transport electrification, and state- and
-city-level technical assistance. They are absent because the monthly data does not exist at usable
-quality, not because they are unimportant. Leaving them out silently would hide the tracker's
-boundary.
+Four workstreams sit outside this tracker's quantitative scope: zero-emission trucks, battery
+circularity, public transport electrification, and state- and city-level technical assistance. They
+are absent because the monthly data does not exist at usable quality, not because they are
+unimportant. Leaving them out silently would hide the tracker's boundary.
 
 **Status: qualitative. Nothing here is a data finding.** Departmental ownership below the nodal
 department is general knowledge and is marked **needs confirmation**, because that is the kind of

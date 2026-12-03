@@ -1,6 +1,6 @@
 # Delhi is closing the three-wheeler market and nobody has claimed the subsidy
 
-**A primary-document tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.7.1.**
+**A tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.7.1.**
 
 23 policy measures in three states, read from the gazette notification, Government Resolution or policy document. Delhi's rows carry clause numbers; the other two states cite the source document. 11 charging observations. 6 incentive-uptake rows. Battery electric vehicles only.
 

@@ -626,8 +626,8 @@ def main() -> int:
     values: dict[str, str] = {
         "TITLE_CLAIM": "Delhi is closing the three-wheeler market and nobody has claimed the subsidy",
         "SUBTITLE": (
-            "A primary-document tracker of EV policy, registrations and charging in Delhi, "
-            "Maharashtra and Karnataka. Version 0.7.1."
+            "A tracker of EV policy, registrations and charging in Delhi, Maharashtra and "
+            "Karnataka. Version 0.7.1."
         ),
         "SCOPE_LINE": (
             f"{len(pol)} policy measures in three states, read from the gazette notification, "
