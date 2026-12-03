@@ -83,6 +83,8 @@ what the documents actually say.
   four gaps are now introduced as a scope boundary.
 - **Deck README count corrected.** It said two version strings would need to change on a rebuild.
   The deck carries v0.6.2 on slides 3, 7 and 9.
+- **Pipeline diagram names both TCO outputs.** `03_tco.py` writes `tco_results.csv` and
+  `tco_results.json`, and the note reads the JSON. The diagram and reproduce block now show both.
 - `deck/README.md` and README section 6 record the deck decision: it stays at v0.6.2, final, and the
   lag is named on disk instead of carried as an open question. README section 6 is now five items.
   `deck/README.md` also records the one slide number the note does not carry: the 81 percent

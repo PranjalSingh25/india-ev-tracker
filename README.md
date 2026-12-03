@@ -104,7 +104,7 @@ Pulls come from `analytics.parivahan.gov.in`. Guides that still name the old vie
 ```
 data/raw/ --01_clean_vahan.py--> data/clean/ --02_metrics.py--> data/metrics.json + charts/
                                                     |
-                                      03_tco.py --> data/tco_results.csv
+                                      03_tco.py --> data/tco_results.csv + .json
                                                     |
                                     04_build_note.py --> note/EV_Note_v1.md
 ```
@@ -211,7 +211,7 @@ or the four steps separately:
 ```bash
 python scripts/01_clean_vahan.py     # data/raw -> data/clean
 python scripts/02_metrics.py         # data/clean -> metrics.json + charts/
-python scripts/03_tco.py             # TCO model -> data/tco_results.csv
+python scripts/03_tco.py             # TCO model -> data/tco_results.csv + .json
 python scripts/04_build_note.py      # metrics + tco -> note/EV_Note_v1.md
 ```
 
