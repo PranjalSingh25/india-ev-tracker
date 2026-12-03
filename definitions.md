@@ -13,7 +13,7 @@ corresponding QA-log row if the change affects a published figure.
 - Plug-in hybrid electric vehicles (PHEV)
 - Strong hybrid electric vehicles (SHEV)
 - Mild hybrid
-- Fuel cell electric vehicles (FCEV), counted separately in `fuel_other`
+- Fuel cell electric vehicles (FCEV), carried as `fuel_class = OTHER` rather than counted as EVs
 
 **Rationale:** the policy question is about vehicles that draw all their tractive energy from the
 grid. A PHEV's emissions depend on its driver's charging behaviour, which VAHAN does not record.
@@ -42,11 +42,11 @@ and what it caught.
 |---|---|---|
 | `ELECTRIC(BOV)` | EV | Battery-operated vehicle. Counted with `PURE EV` in the summed BEV series. |
 | `PURE EV` | EV | Treated as BEV. Counted with `ELECTRIC(BOV)`; the overlap is unresolved (QA-018). |
-| `PLUG-IN HYBRID EV` | Not EV | PHEV. Excluded; counted in `fuel_other`. |
+| `PLUG-IN HYBRID EV` | Not EV | PHEV. Excluded; carried as `fuel_class = OTHER`. |
 | `STRONG HYBRID EV` | Not EV | The label contains "EV". It is not one. Excluded. |
-| `FUEL CELL HYDROGEN` | Not EV | Excluded; counted in `fuel_other`. |
-| `SOLAR` | Not EV | Excluded; counted in `fuel_other`. |
-| `PETROL/HYBRID`, `DIESEL/HYBRID`, `PETROL(E20)/HYBRID`, `PETROL/HYBRID/CNG`, `PETROL(E20)/HYBRID/CNG` | Not EV | Hybrids. Excluded; counted in `fuel_other`. |
+| `FUEL CELL HYDROGEN` | Not EV | Excluded; carried as `fuel_class = OTHER`. |
+| `SOLAR` | Not EV | Excluded; carried as `fuel_class = OTHER`. |
+| `PETROL/HYBRID`, `DIESEL/HYBRID`, `PETROL(E20)/HYBRID`, `PETROL/HYBRID/CNG`, `PETROL(E20)/HYBRID/CNG` | Not EV | Hybrids. Excluded; carried as `fuel_class = OTHER`. |
 | `PETROL`, `PETROL(E20)`, `DIESEL`, `CNG ONLY`, `LPG ONLY`, `PETROL/CNG`, `PETROL(E20)/CNG`, `PETROL/LPG`, `PETROL(E20)/LPG`, `DUAL DIESEL/CNG`, `DUAL DIESEL/LNG`, `DUAL DIESEL/BIO CNG` | Comparator | Denominator only. |
 | `BIO-CNG/BIO-GAS`, `DI-METHYL ETHER`, `ETHANOL(E100)`, `FLEX-FUEL(BIO-DIESEL)`, `FLEX-FUEL(ETHANOL)`, `HCNG`, `HYDROGEN(ICE)`, `LNG`, `METHANOL`, `PETROL/METHANOL` | Not EV | Alternative fuel. Excluded from both series. |
 | `NOT APPLICABLE` | Not a fuel | No fuel record, usually trailers. Reported separately, never as residue. |

@@ -2,4 +2,5 @@ date_found,file,issue,rows,action,examples
 2026-12-02,vahan_dl-ka-mh_20261202.csv,portal grid (Fuel x Month) melted to long; portal Total row and column dropped,1224,portal Total excluded because it counts strong hybrids,
 2026-12-02,vahan_dl-ka-mh_20261202.csv,"report title: Type (Transport), scope DL, KA, MH, 2024-2026",0,"scope recorded, not adjusted; a Type filter is a subset of all registrations",
 2026-12-02,vahan_dl-ka-mh_20261202.csv,partial month 2026-12 dropped (pull taken 2026-12-02),34,"dropped, not extrapolated",
+2026-12-02,vahan_dl-ka-mh_20261202.csv,NOT APPLICABLE fuel rows (trailers and similar) - RETAINED,35,kept with fuel_class NOT_A_FUEL; excluded from every EV and comparator total,
 2026-12-02,clean,both ELECTRIC(BOV) and PURE EV non-zero in the same cell,33,summed and flagged as potentially double-counted,"('DL+KA+MH', '2024-03', 'ALL'); ('DL+KA+MH', '2024-04', 'ALL'); ('DL+KA+MH', '2024-05', 'ALL'); ('DL+KA+MH', '2024-06', 'ALL'); ('DL+KA+MH', '2024-07', 'ALL')"

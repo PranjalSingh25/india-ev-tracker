@@ -40,8 +40,8 @@ Written before any data was pulled, and changed only with a dated `CHANGELOG.md`
 
 ### 2.1 What counts as an EV
 **Battery electric only.** Plug-in hybrids, strong hybrids and fuel-cell vehicles are excluded from
-every EV count and share. Fuel-cell vehicles are counted separately in `fuel_other` so the
-exclusion is visible.
+every EV count and share. Fuel-cell vehicles are carried as `fuel_class = OTHER` so the exclusion is
+visible.
 
 VAHAN's fuel filter carries more electric-adjacent labels than the three everyone assumes. The live
 list was enumerated on 2 December 2026 and holds 34 labels, of which 2 are battery electric. The
@@ -50,8 +50,10 @@ actually appear in a pull are written to `data/clean/fuel_labels_observed.csv`. 
 not cover stops the build instead of being dropped. See `definitions.md` §2 and QA-016.
 
 ### 2.2 Vehicle categories
-Six buckets: `2W`, `3W_passenger`, `3W_goods`, `4W_car`, `4W_goods`, `bus`. The mapping from raw
-VAHAN strings is in `definitions.md` and is applied by `scripts/01_clean_vahan.py`.
+Six headline buckets: `2W`, `3W_passenger`, `3W_goods`, `4W_car`, `4W_goods`, `bus`. Low-speed
+e-2Ws sit in a separate `2W_lowspeed` row (§2.3), and a Fuel x Month export carries `ALL` because
+it has no category dimension. The mapping from raw VAHAN strings is in `definitions.md` and is
+applied by `scripts/01_clean_vahan.py`.
 
 ### 2.3 Low-speed two-wheelers
 Low-speed e-2Ws (≤25 km/h, ≤250 W) are excluded from the headline EV share, because VAHAN's public
@@ -80,8 +82,8 @@ compared without checking whether the definition moved. See QA-004.
 ## 3. Sources
 
 `sources.csv` holds every source with publisher, document date and access date. `data/raw/` holds
-the untouched download, with the access date in the filename. Nothing in `data/clean/` exists
-without a raw file and a `source_id`.
+the untouched download, with the access date in the filename. Every registration row in
+`data/clean/` traces to a raw file and a `source_id`.
 
 Hierarchy used throughout:
 

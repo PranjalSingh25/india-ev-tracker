@@ -363,6 +363,15 @@ def normalise(path: Path) -> tuple[pd.DataFrame, list[dict]]:
             "examples": "; ".join(sorted(df.loc[unclassified, "fuel"].unique())[:5]),
         })
 
+    not_a_fuel = df["fuel_class"].eq("NOT_A_FUEL")
+    if not_a_fuel.any():
+        log.append({
+            "date_found": found, "file": path.name,
+            "issue": "NOT APPLICABLE fuel rows (trailers and similar) - RETAINED",
+            "rows": int(not_a_fuel.sum()),
+            "action": "kept with fuel_class NOT_A_FUEL; excluded from every EV and comparator total",
+        })
+
     before = len(df)
     key = ["state", "month", "category_bucket", "fuel"]
     dup = df[df.duplicated(key, keep=False)]

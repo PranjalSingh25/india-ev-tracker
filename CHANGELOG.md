@@ -51,6 +51,12 @@ what the documents actually say.
   fuel in the pull is zero. `STRONG HYBRID EV` carries 2,783 registrations and is not electric, so
   the claim was wrong. They now say every fossil fuel is zero and strong hybrid is the only
   non-electric label with a count.
+- **Field names and the manifest match the data.** The README and `definitions.md` referred to a
+  `fuel_other` field that does not exist; non-EV fuels are carried as `fuel_class = OTHER`. The
+  category section now names the low-speed and `ALL` buckets instead of implying six is the full
+  set. The manifest gains a row for `fuel_filter_labels.csv`, which the cleaner reads.
+- **The cleaning log records the trailer rows.** The 35 `NOT APPLICABLE` rows were counted on the
+  console but missing from the committed log, so one retained class had no record.
 - **Re-pulls no longer double-count.** The cleaner keeps one row per state, month, category and
   fuel, preferring the newest access date, and logs how many rows a later pull superseded. Two
   files dated the same day that disagree stop the build, because that is what an EV-filtered export
