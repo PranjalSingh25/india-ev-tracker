@@ -43,9 +43,9 @@ The deck is final and is not regenerated. Its wording and citations stay as buil
 the repository by design. The note is the source of truth; where the two differ, the note is right.
 Anyone reading the deck should read this file with it.
 
-If it is ever rebuilt, those three figures and the two version strings are the only numbers that
-need to change, and slide 9's "Next" line should say per-state pulls rather than "3 states, 24
-months", which 35 combined months have partly overtaken.
+If it is ever rebuilt, those three figures and the version strings on slides 3, 7 and 9 are the only
+numbers that need to change, and slide 9's "Next" line should say per-state pulls rather than
+"3 states, 24 months", which 35 combined months have partly overtaken.
 
 Slides 5 and 6 name publications that `sources.csv` does not hold: Business Today (25 Nov 2026),
 Autocar Pro, The Pioneer (2 Jul 2026), WRI India, and Business Standard (4 Aug 2026). The figures

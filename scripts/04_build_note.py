@@ -182,7 +182,7 @@ def build_policy_values(pol: pd.DataFrame) -> dict:
     n_states = pol["state"].nunique()
     f1_body = (
         f"The {num_words(n_states)} states have written {len(pol)} measures between them and the "
-        f"instruments barely overlap. Delhi has {delhi_m} registration mandates and {delhi_p} "
+        f"mixes differ sharply. Delhi has {delhi_m} registration mandates and {delhi_p} "
         f"purchase incentives. Maharashtra has {mh_p} purchase incentives and {mh_m} mandates. "
         f"Karnataka has {ka_p} purchase incentives and {ka_s} manufacturing incentives.\n\n"
         "A purchase incentive lowers the price of a vehicle this year. A registration mandate "

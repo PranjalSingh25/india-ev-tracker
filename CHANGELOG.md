@@ -57,6 +57,9 @@ what the documents actually say.
   set. The manifest gains a row for `fuel_filter_labels.csv`, which the cleaner reads.
 - **The cleaning log records the trailer rows.** The 35 `NOT APPLICABLE` rows were counted on the
   console but missing from the committed log, so one retained class had no record.
+- **"Barely overlap" replaced.** Delhi and Maharashtra both run purchase incentives, so the claim
+  that the three states' instruments barely overlap was too strong. The note now says the mixes
+  differ sharply, which the table supports.
 - **Re-pulls no longer double-count.** The cleaner keeps one row per state, month, category and
   fuel, preferring the newest access date, and logs how many rows a later pull superseded. Two
   files dated the same day that disagree stop the build, because that is what an EV-filtered export
@@ -78,6 +81,8 @@ what the documents actually say.
 - **The ecosystem map stands on its own.** It opened by saying the job description named four
   workstreams, which made a public research repository read like an application artifact. The same
   four gaps are now introduced as a scope boundary.
+- **Deck README count corrected.** It said two version strings would need to change on a rebuild.
+  The deck carries v0.6.2 on slides 3, 7 and 9.
 - `deck/README.md` and README section 6 record the deck decision: it stays at v0.6.2, final, and the
   lag is named on disk instead of carried as an open question. README section 6 is now five items.
   `deck/README.md` also records the one slide number the note does not carry: the 81 percent

@@ -24,7 +24,7 @@ VAHAN keeps accepting late registrations, so the most recent months in any pull 
 
 ## Finding 1: Only one of the three states is using a mandate
 
-The three states have written 23 measures between them and the instruments barely overlap. Delhi has 3 registration mandates and 3 purchase incentives. Maharashtra has 4 purchase incentives and 0 mandates. Karnataka has 0 purchase incentives and 2 manufacturing incentives.
+The three states have written 23 measures between them and the mixes differ sharply. Delhi has 3 registration mandates and 3 purchase incentives. Maharashtra has 4 purchase incentives and 0 mandates. Karnataka has 0 purchase incentives and 2 manufacturing incentives.
 
 A purchase incentive lowers the price of a vehicle this year. A registration mandate removes the alternative. A manufacturing subsidy reduces the cost of building the vehicle. Each instrument needs different data to evaluate, and each fails for a different reason.
 
