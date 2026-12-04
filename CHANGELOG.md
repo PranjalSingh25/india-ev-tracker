@@ -4,6 +4,31 @@ All notable changes to the tracker. Format follows Keep a Changelog.
 Every data refresh gets an entry here even when nothing else changes, because the commit history is
 the evidence that the tracker is maintained.
 
+## [0.7.2]: 2026-12-04
+
+No new registration data. The Karnataka Government Order was retrieved and read, so the
+three Karnataka rows now rest on the instrument rather than on a press note about it.
+
+### Fixed
+- **S003 retrieved.** The order at the registered URL is Government Order CI 117 SPI 2024(e) of
+  11 February 2025, with the policy annexure. It came back on 4 December 2026 after an earlier
+  attempt failed on the site's certificate chain. `sources.csv` now records the retrieval, the
+  access date and what the order contains.
+- **The capex row matches the order.** It said "up to 25 percent", which is the press note's
+  summary. The order sets a table by zone and enterprise size, from 20 percent to 35 percent of
+  fixed assets, with Bengaluru Urban and Rural in Zone 3. The row now says that and keeps the press
+  note's summary in its note field. The note's prose does not quote the rate, so the change is in
+  the seed and the source register.
+- **The investment target is no longer counted as an incentive.** The Rs 50,000 crore row was typed
+  `manufacturing`, so Finding 1 counted a target as a manufacturing incentive and reported two for
+  Karnataka. It is now typed `target`. Karnataka has one manufacturing incentive and two other
+  instruments, and the table still sums to three.
+- **The charging row carries the order's terms.** Capital subsidy of 25 percent up to Rs 10 lakh per
+  fast charging station for 500 stations, plus the battery-swapping rates. The 2,600-station figure
+  in the press note is 2,500 under PPP and 100 through ESCOMs in the order.
+- **S004 is secondary.** It remains in the register for the cluster descriptions and the February
+  2025 baseline counts. It is no longer the source of any policy-matrix row.
+
 ## [0.7.1]: 2026-12-04
 
 No new data. A bookkeeping and provenance pass, so the log, the source register and the cleaner say

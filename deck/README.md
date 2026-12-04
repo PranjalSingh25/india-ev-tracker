@@ -34,7 +34,7 @@ which are registered as S013 and S014.
 ## Outstanding on the deck
 
 **Version lag, and it is deliberate.** The deck was built at v0.6.2 and says so on slides 3, 7 and
-9. Slide 3 also states 16 issues logged, 9 closed and 7 open. The repository is at v0.7.1 with 18
+9. Slide 3 also states 16 issues logged, 9 closed and 7 open. The repository is at v0.7.2 with 18
 issues, 10 closed and 8 open: QA-017 was opened by the first live VAHAN pull, QA-018 by the
 `ELECTRIC(BOV)` / `PURE EV` overlap, and QA-013 was closed against clause 3.1 and 4.7.1 of the
 gazette.
@@ -42,6 +42,11 @@ gazette.
 The deck is final and is not regenerated. Its wording and citations stay as built, so its counts lag
 the repository by design. The note is the source of truth; where the two differ, the note is right.
 Anyone reading the deck should read this file with it.
+
+**Slide 4 uses the older framing of the Delhi mandate.** It says new petrol and CNG three-wheelers
+end on 1 January 2027. Clause 8.1.1 is written as a permission rule: only electric three-wheelers
+may be registered from that date. The effect is the same, and the note states the clause as written.
+The slide is left as built.
 
 If it is ever rebuilt, those three figures and the version strings on slides 3, 7 and 9 are the only
 numbers that need to change, and slide 9's "Next" line should say per-state pulls rather than

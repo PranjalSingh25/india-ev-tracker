@@ -1,6 +1,6 @@
 # india-ev-tracker
 
-**Status (v0.7.1): policy matrix complete for three states, first live VAHAN pull loaded, registrations real but combined across the three states.**
+**Status (v0.7.2): policy matrix complete for three states, first live VAHAN pull loaded, registrations real but combined across the three states.**
 
 **Start here:** [the note](note/EV_Note_v1.md) · [the 9-slide deck](deck/EV_Deck_Consulting_v1.pptx) (built at v0.6.2; `deck/README.md` lists what has moved since) · [the QA log](qa_log.csv) · [sources](sources.csv)
 
@@ -29,7 +29,7 @@ The three states use three different instruments:
 
 They publish in different formats, on different dates, under different definitions. This tracker
 asks whether policy intensity, measured consistently, tracks registrations, and records where the
-published data cannot answer the question. At v0.7.1 it can describe the policy instruments, expose
+published data cannot answer the question. At v0.7.2 it can describe the policy instruments, expose
 the charging conflict, and plot 35 months of real VAHAN registrations. It cannot yet measure a
 registration response, because the pull covers three states in one table and carries no state
 dimension.
@@ -45,11 +45,11 @@ Written before any data was pulled, and changed only with a dated `CHANGELOG.md`
 every EV count and share. Fuel-cell vehicles are carried as `fuel_class = OTHER` so the exclusion is
 visible.
 
-VAHAN's fuel filter carries more electric-adjacent labels than the three everyone assumes. The live
-list was enumerated on 2 December 2026 and holds 34 labels, of which 2 are battery electric. The
-register is `data/raw/fuel_filter_labels.csv`, the map is `scripts/fuel_map.py`, and the labels that
-actually appear in a pull are written to `data/clean/fuel_labels_observed.csv`. A label the map does
-not cover stops the build instead of being dropped. See `definitions.md` §2 and QA-016.
+VAHAN's fuel filter carries 34 labels, of which 2 are battery electric. The live list was
+enumerated on 2 December 2026. The register is `data/raw/fuel_filter_labels.csv`, the map is
+`scripts/fuel_map.py`, and the labels that actually appear in a pull are written to
+`data/clean/fuel_labels_observed.csv`. A label the map does not cover stops the build instead of
+being dropped. See `definitions.md` §2 and QA-016.
 
 ### 2.2 Vehicle categories
 Six headline buckets: `2W`, `3W_passenger`, `3W_goods`, `4W_car`, `4W_goods`, `bus`. Low-speed
@@ -163,7 +163,7 @@ CNG 3W. Incentive applications by segment for Delhi.
 
 ## 6. What remains
 
-The repository is complete at v0.7.1 for what it claims. These are the upgrades that would let it
+The repository is complete at v0.7.2 for what it claims. These are the upgrades that would let it
 claim more, in the order they unlock the most.
 
 | # | Work | Blocked on | Unlocks |
@@ -172,9 +172,9 @@ claim more, in the order they unlock the most.
 | 2 | A second export with the fuel filter at All | The same manual step | The denominator, and therefore EV share |
 | 3 | Establish what S008 counts | A primary figure for Delhi EV registrations | Closing QA-008 and narrowing QA-017 |
 | 4 | Field check of 20 public chargers in Delhi | Travel | The charging section moves from reported counts to observation |
-| 5 | Maharashtra GR PDF, Karnataka notification PDF | Retrieval | Closing QA-010 and citing S003 directly |
+| 5 | Maharashtra GR PDF | Retrieval | Closing QA-010 and quoting clause numbers |
 
-None of the work on that list has been done, and nothing in the note depends on it. The note
+None of the remaining work on that list has been done, and nothing in the note depends on it. The note
 describes what the current data supports and names what it does not.
 
 The deck is not on that list because the decision has been taken: it stays at v0.6.2. It is final
@@ -188,6 +188,7 @@ source of truth wherever the two differ.
 
 | Version | Date | Change |
 |---|---|---|
+| v0.7.2 | 2026-12-04 | Karnataka Government Order retrieved and read; all three Karnataka rows now cite S003, the capex row records the order's 20 to 35 percent zone table rather than the press note's 25 percent summary, and the Rs 50,000 crore investment target is classified as a target rather than a manufacturing incentive |
 | v0.7.1 | 2026-12-04 | QA-013 closed on clause 3.1 and 4.7.1; QA-018 opened for the `ELECTRIC(BOV)` / `PURE EV` overlap and the note's cross-reference corrected; QA-003 re-read against the full gazette; S008 read in full, its date corrected and its scope recorded; cleaning log dated to the pull so reruns are reproducible; deck decision recorded instead of left open |
 | v0.7.0 | 2026-12-03 | First live VAHAN pull loaded (taken 2 Dec): portal Fuel x Month grid parsed directly, 34 fuel labels matched against the register, 35 months of BEV registrations, `Type (Transport)` scope recorded, label crossover reported, QA-017 opened |
 | v0.6.2 | 2026-12-02 | Fuel map rebuilt from the live VAHAN filter (34 labels); 8 phantom labels removed, 22 real ones added; map shared between cleaning and metrics; register-coverage build gate; pull procedure documented |

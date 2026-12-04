@@ -192,7 +192,8 @@ def build_policy_values(pol: pd.DataFrame) -> dict:
         f"The {num_words(n_states)} states have written {len(pol)} measures between them and the "
         f"mixes differ sharply. Delhi has {delhi_m} registration mandates and {delhi_p} "
         f"purchase incentives. Maharashtra has {mh_p} purchase incentives and {mh_m} mandates. "
-        f"Karnataka has {ka_p} purchase incentives and {ka_s} manufacturing incentives.\n\n"
+        f"Karnataka has {ka_p} purchase incentives and {ka_s} manufacturing "
+        f"{'incentive' if ka_s == 1 else 'incentives'}.\n\n"
         "A purchase incentive lowers the price of a vehicle this year. A registration mandate "
         "removes the alternative. A manufacturing subsidy reduces the cost of building the "
         "vehicle. Each instrument needs different data to evaluate, and each fails for a "
@@ -209,8 +210,9 @@ def build_policy_values(pol: pd.DataFrame) -> dict:
         "scrapping incentives, charging provisions and headline targets. Each row sums to its "
         "measure count.\n\n"
         "*Source: `data/seed/policy_seed.csv`. Delhi's rows carry clause references to S013. The "
-        "Maharashtra and Karnataka rows cite S002, S003 and S004; the S003 PDF was not retrieved "
-        "and Karnataka's figures are reported from S004.*"
+        "Maharashtra rows cite S002. All three Karnataka rows cite S003, the Government Order of "
+        "11 February 2025, which was retrieved and read. S004, a press note on the same "
+        "policy, is retained as a secondary source.*"
     )
 
     return {
@@ -637,13 +639,13 @@ def main() -> int:
         "TITLE_CLAIM": "Delhi is closing the three-wheeler market and nobody has claimed the subsidy",
         "SUBTITLE": (
             "A tracker of EV policy, registrations and charging in Delhi, Maharashtra and "
-            "Karnataka. Version 0.7.1."
+            "Karnataka. Version 0.7.2."
         ),
         "SCOPE_LINE": (
             f"{len(pol)} policy measures in three states, read from the gazette notification, "
-            "Government Resolution or policy document. Delhi's rows carry clause references; "
-            "Maharashtra and Karnataka cite their source documents, and Karnataka's figures come "
-            "from the state's press note because the notification PDF was not retrieved. "
+            "Government Resolution, Government Order or policy document. Delhi's rows carry "
+            "clause references; the Maharashtra rows cite S002 and the Karnataka rows cite the "
+            "Government Order of 11 February 2025. "
             f"{len(chg)} charging observations. "
             f"{len(up)} incentive-uptake rows. Battery electric vehicles only."
         ),

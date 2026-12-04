@@ -1,8 +1,8 @@
 # Delhi is closing the three-wheeler market and nobody has claimed the subsidy
 
-**A tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.7.1.**
+**A tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.7.2.**
 
-23 policy measures in three states, read from the gazette notification, Government Resolution or policy document. Delhi's rows carry clause references; Maharashtra and Karnataka cite their source documents, and Karnataka's figures come from the state's press note because the notification PDF was not retrieved. 11 charging observations. 6 incentive-uptake rows. Battery electric vehicles only.
+23 policy measures in three states, read from the gazette notification, Government Resolution, Government Order or policy document. Delhi's rows carry clause references; the Maharashtra rows cite S002 and the Karnataka rows cite the Government Order of 11 February 2025. 11 charging observations. 6 incentive-uptake rows. Battery electric vehicles only.
 
 Definitions were fixed before any data was pulled. 18 data, mapping and policy issues are logged in `qa_log.csv`, and 8 of them are still open and named at the end of this note. Figures below are generated from the repository by script unless the sentence names a source.
 
@@ -24,7 +24,7 @@ VAHAN keeps accepting late registrations, so the most recent months in any pull 
 
 ## Finding 1: Only one of the three states is using a mandate
 
-The three states have written 23 measures between them and the mixes differ sharply. Delhi has 3 registration mandates and 3 purchase incentives. Maharashtra has 4 purchase incentives and 0 mandates. Karnataka has 0 purchase incentives and 2 manufacturing incentives.
+The three states have written 23 measures between them and the mixes differ sharply. Delhi has 3 registration mandates and 3 purchase incentives. Maharashtra has 4 purchase incentives and 0 mandates. Karnataka has 0 purchase incentives and 1 manufacturing incentive.
 
 A purchase incentive lowers the price of a vehicle this year. A registration mandate removes the alternative. A manufacturing subsidy reduces the cost of building the vehicle. Each instrument needs different data to evaluate, and each fails for a different reason.
 
@@ -32,11 +32,11 @@ A purchase incentive lowers the price of a vehicle this year. A registration man
 |---|---|---|---|---|---|
 | Delhi | 13 | 3 | 3 | 0 | 7 |
 | Maharashtra | 7 | 0 | 4 | 0 | 3 |
-| Karnataka | 3 | 0 | 0 | 2 | 1 |
+| Karnataka | 3 | 0 | 0 | 1 | 2 |
 
 Other instruments are eligibility rules, road-tax and registration-fee exemptions, scrapping incentives, charging provisions and headline targets. Each row sums to its measure count.
 
-*Source: `data/seed/policy_seed.csv`. Delhi's rows carry clause references to S013. The Maharashtra and Karnataka rows cite S002, S003 and S004; the S003 PDF was not retrieved and Karnataka's figures are reported from S004.*
+*Source: `data/seed/policy_seed.csv`. Delhi's rows carry clause references to S013. The Maharashtra rows cite S002. All three Karnataka rows cite S003, the Government Order of 11 February 2025, which was retrieved and read. S004, a press note on the same policy, is retained as a secondary source.*
 
 ---
 

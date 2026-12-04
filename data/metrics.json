@@ -293,10 +293,10 @@
         "state": "Karnataka",
         "count_type": "public_charging_stations",
         "count": 5403,
-        "as_of": "2025-02-28",
-        "source_id": "S004",
+        "as_of": "2025-02-11",
+        "source_id": "S003",
         "verified": true,
-        "note": "Stated in the Karnataka policy press note as a Feb 2025 baseline. Day shown as month-end; the source states the month."
+        "note": "The Government Order of 11 February 2025 states 5,403 stations installed at present. The as-of date is the order date; the source gives no separate count date. The 14 February press note repeats the figure."
       },
       {
         "state": "Karnataka",
@@ -420,11 +420,11 @@
         "charging": 1,
         "eligibility": 0,
         "mandate": 0,
-        "manufacturing": 2,
+        "manufacturing": 1,
         "purchase": 0,
         "road_tax": 0,
         "scrapping": 0,
-        "target": 0
+        "target": 1
       },
       "Maharashtra": {
         "charging": 1,
