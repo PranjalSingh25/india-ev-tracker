@@ -26,8 +26,8 @@ three Karnataka rows now rest on the instrument rather than on a press note abou
 - **The charging row carries the order's terms.** Capital subsidy of 25 percent up to Rs 10 lakh per
   fast charging station for 500 stations, plus the battery-swapping rates. The 2,600-station figure
   in the press note is 2,500 under PPP and 100 through ESCOMs in the order.
-- **S004 is secondary.** It remains in the register for the cluster descriptions and the February
-  2025 baseline counts. It is no longer the source of any policy-matrix row.
+- **S004 is secondary.** It remains in the register for the cluster descriptions and as a cross-check
+  on the February 2025 baseline counts. It is no longer the source of any policy-matrix row.
 
 ## [0.7.1]: 2026-12-04
 
