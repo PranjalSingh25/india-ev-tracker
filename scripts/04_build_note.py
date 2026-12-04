@@ -514,11 +514,10 @@ def build_recommendation(pol: pd.DataFrame) -> str:
         "an incentive nobody claims looks the same as no incentive, and it took a news report to "
         "establish that. A monthly table of applications received, approved and paid by segment "
         "would have exposed the three-wheeler problem while the deadline was still months away.\n\n"
-        "For Delhi, the constraint on three-wheelers is finance and charging time rather than the "
-        f"price of the vehicle. Operators lose a shift to charging, and a Rs {fmt_inr(cap_3w)} "
-        "rebate does not help them fund the rest of the vehicle. With the mandate fixed at "
-        f"{fmt_long(mandate_3w)}, the interventions that matter are depot charging at the stands "
-        "where autos wait, and a lending product that treats the "
+        "The costs that sit outside the sticker price are the finance on the rest of the vehicle and "
+        f"the shift lost to charging. A Rs {fmt_inr(cap_3w)} rebate helps with neither on its own. "
+        f"With the mandate fixed at {fmt_long(mandate_3w)}, the interventions worth testing are "
+        "depot charging at the stands where autos wait, and a lending product that treats the "
         f"Rs {fmt_inr(cap_3w)} as a down payment."
     )
 

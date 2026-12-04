@@ -109,7 +109,7 @@ Remove the Delhi purchase incentive and it is still cheaper, saving about Rs 80,
 
 **Publish the disbursal count next to the incentive, every month.** Delhi has shown that an incentive nobody claims looks the same as no incentive, and it took a news report to establish that. A monthly table of applications received, approved and paid by segment would have exposed the three-wheeler problem while the deadline was still months away.
 
-For Delhi, the constraint on three-wheelers is finance and charging time rather than the price of the vehicle. Operators lose a shift to charging, and a Rs 50,000 rebate does not help them fund the rest of the vehicle. With the mandate fixed at 1 January 2027, the interventions that matter are depot charging at the stands where autos wait, and a lending product that treats the Rs 50,000 as a down payment.
+The costs that sit outside the sticker price are the finance on the rest of the vehicle and the shift lost to charging. A Rs 50,000 rebate helps with neither on its own. With the mandate fixed at 1 January 2027, the interventions worth testing are depot charging at the stands where autos wait, and a lending product that treats the Rs 50,000 as a down payment.
 
 ---
 
