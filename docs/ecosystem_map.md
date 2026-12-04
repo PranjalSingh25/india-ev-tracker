@@ -37,7 +37,7 @@ as a trend would suggest a precision the data does not have.
 
 | | Delhi | Maharashtra | Karnataka |
 |---|---|---|---|
-| Policy hook | School bus fleet electrification target (S013, cl 8.3) | 40% of buses electric in six cities by 2030; e-bus subsidy up to Rs 20 lakh (S002) | Not in the clean mobility policy; sits with the transport corporations |
+| Policy hook | School bus fleet electrification target (S013, cl 8.3) | 40% of buses electric in six cities by 2030; e-bus subsidy up to Rs 20 lakh (S002) | No purchase incentive or fleet target; the order commits to examining a flexible stage-carrier permit policy for clean mobility buses (S003) |
 | Central scheme | PM E-DRIVE e-bus allocation, **needs confirmation from the scheme guidelines** | Same | Same |
 | Data available | Parliament replies give sanctioned, delivered and operating counts by state, each with its own as-of date | Same | Same |
 | Why it is not in the tracker yet | The tracker holds no bus series. The replies are inconsistent about what they report. | | |
