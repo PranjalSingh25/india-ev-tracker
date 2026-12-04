@@ -21,7 +21,7 @@ that cannot be cited later.
 `fuel_filter_labels.csv` is filled before the export, not after. Copy every label from the live
 VAHAN fuel dropdown into it. `scripts/01_clean_vahan.py` then writes the labels that actually
 appeared in the pull to `data/clean/fuel_labels_observed.csv` and flags any that the mapping does
-not recognise. The three labels people assume exist are not the whole list.
+not recognise.
 
 ## Manifest
 

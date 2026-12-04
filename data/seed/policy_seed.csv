@@ -1,4 +1,4 @@
-﻿state,policy_name,issuing_department,notification_date,effective_date,expiry,status,vehicle_category,incentive_type,amount,cap,page_or_clause,source_id,note
+state,policy_name,issuing_department,notification_date,effective_date,expiry,status,vehicle_category,incentive_type,amount,cap,page_or_clause,source_id,note
 Delhi,Delhi Electric Vehicles Policy 2026,Transport Department GNCTD,2026-06-30,2026-07-01,2030-03-31,active,2W,eligibility,"Ex-showroom price must not exceed Rs 2.25 lakh",,cl 4.2.1,S013,"Eligibility gate, not an incentive. Excludes most premium e-2Ws."
 Delhi,Delhi Electric Vehicles Policy 2026,Transport Department GNCTD,2026-06-30,2026-07-01,2030-03-31,active,2W,purchase,"Rs 10000 per kWh in year 1",30000,cl 4.2.2,S013,"Year 2 is Rs 6600/kWh capped at Rs 20000. Applies to plug-in and battery-swapping models."
 Delhi,Delhi Electric Vehicles Policy 2026,Transport Department GNCTD,2026-06-30,2026-07-01,2030-03-31,active,3W_passenger,purchase,"Rs 50000 in year 1",50000,cl 4.3,S013,"Year 2 is Rs 40000 and year 3 is Rs 30000. No incentive below 4 kWh battery capacity."
