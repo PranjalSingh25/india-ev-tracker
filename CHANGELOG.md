@@ -106,9 +106,8 @@ what the documents actually say.
   tracker, and the source hierarchy said secondary reporting was used only to locate the primary or
   record a conflict. The charging and uptake counts come from secondary reporting, so the hierarchy
   now allows a marked stand-in and the note subtitle drops the primary-document claim.
-- **The ecosystem map stands on its own.** It opened by saying the job description named four
-  workstreams, which made a public research repository read like an application artifact. The same
-  four gaps are now introduced as a scope boundary.
+- **The ecosystem map stands on its own.** It opened by listing four workstreams as gaps without
+  explaining why they sit outside the tracker. It now introduces them as a scope boundary first.
 - **Deck README count corrected.** It said two version strings would need to change on a rebuild.
   The deck carries v0.6.2 on slides 3, 7 and 9.
 - **Pipeline diagram names both TCO outputs.** `03_tco.py` writes `tco_results.csv` and

@@ -229,4 +229,5 @@ does not top one up; if both are present the live file wins and the note says so
 ## 9. Author
 
 Pranjal Singh, B.Tech Chemical Engineering, Delhi Technological University (2027). Independent
-research project. Not affiliated with RMI, any state government, or any charge point operator.
+research project. Not affiliated with any state government, charge point operator or research
+organisation.
