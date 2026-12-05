@@ -36,7 +36,7 @@ POLICY = ROOT / "data" / "seed" / "policy_seed.csv"
 CHARGING = ROOT / "data" / "seed" / "charging_seed.csv"
 UPTAKE = ROOT / "data" / "seed" / "uptake_seed.csv"
 
-ACCESS_DATE = "2 December 2026"
+ACCESS_DATE = "4 December 2026"
 REPO = "github.com/PranjalSingh25/india-ev-tracker"
 PLACEHOLDER = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
 
@@ -332,7 +332,9 @@ def build_charging_values(chg: pd.DataFrame) -> dict:
         f"| {fmt_inr(jul)} | public charging stations | {jul_date} | {jul_src} |\n"
         f"| {fmt_inr(fast)} | stations with a car fast charger | {jul_date} | {fast_src} |\n"
         f"| {fmt_inr(pts)} | charging points | {aug_date} | {pts_src} |\n\n"
-        "*Station counts and charging point counts are never summed or plotted on one axis.*"
+        "*Station counts and charging point counts are never summed or plotted on one axis.* "
+        f"[UNVERIFIED] {n_rows - n_verified} of the {n_rows} charging rows are reported figures, "
+        "not counts traced to a primary reply."
     )
     return {
         "F3_HEAD": "The charging numbers do not reconcile",
@@ -505,6 +507,13 @@ def build_unverified_list(qa: pd.DataFrame, reg: dict, chg: pd.DataFrame, up: pd
             f"- **Incentive uptake**: all {n_unver_up} application counts are reported figures. "
             "The Transport Department dashboard behind them has not been located."
         )
+    n_unver_chg = int((~chg["verified"].astype(str).str.upper().eq("TRUE")).sum())
+    if n_unver_chg:
+        items.append(
+            f"- **Charging**: {n_unver_chg} of {len(chg)} charging rows are reported figures. "
+            "The originating Parliament replies have not been retrieved, so the station and point "
+            "counts cannot be traced."
+        )
     return "\n".join(items)
 
 
@@ -528,57 +537,106 @@ def build_reg_series(reg: dict) -> str:
     """Describe the loaded series on a like-for-like basis, or say nothing if there is no series."""
     months = reg["months_covered"]
     series = reg.get("monthly_series") or []
+    shares = reg.get("ev_share") or []
     if not series or len(months) < 24:
         return ""
-
-    by_month: dict[str, int] = {}
-    for row in series:
-        m = str(row["month"])
-        by_month[m] = by_month.get(m, 0) + int(row["count"])
 
     final = str(months[-1])
     last_year, last_month = int(final[:4]), int(final[5:7])
     prev_year = last_year - 1
+    span = f"January to {MONTHS_LONG[last_month - 1]}"
+    states = sorted({str(r["state"]) for r in series})
 
     def window(year: int) -> list[str]:
         return [f"{year}-{m:02d}" for m in range(1, last_month + 1)
-                if f"{year}-{m:02d}" in by_month]
+                if f"{year}-{m:02d}" in months]
 
     cur_keys, prev_keys = window(last_year), window(prev_year)
     if len(cur_keys) != last_month or len(prev_keys) != last_month:
         return ""
-    cur = sum(by_month[k] for k in cur_keys)
-    prev = sum(by_month[k] for k in prev_keys)
-    if prev <= 0:
+
+    by_key = {(str(r["state"]), str(r["month"])): int(r["count"]) for r in series}
+    share_key = {(str(r["state"]), str(r["month"])): r for r in shares}
+
+    def share_window(state: str, keys: list[str]) -> float | None:
+        num = sum(float(share_key[(state, m)]["numerator"]) for m in keys
+                  if (state, m) in share_key)
+        den = sum(float(share_key[(state, m)]["denominator"]) for m in keys
+                  if (state, m) in share_key)
+        return num / den if den else None
+
+    if combined_states(states):
+        by_month: dict[str, int] = {}
+        for row in series:
+            m = str(row["month"])
+            by_month[m] = by_month.get(m, 0) + int(row["count"])
+        cur = sum(by_month.get(k, 0) for k in cur_keys)
+        prev = sum(by_month.get(k, 0) for k in prev_keys)
+        if prev <= 0:
+            return ""
+        change = (cur - prev) / prev * 100
+        direction = "higher" if change > 0 else "lower"
+        peak_month = max(by_month, key=by_month.get)
+        peak = by_month[peak_month]
+        return (
+            "## What the registrations show\n\n"
+            f"Across the states in this pull together, {fmt_num(cur)} battery-electric vehicles "
+            f"were registered in {span} {last_year} against {fmt_num(prev)} in the same months of "
+            f"{prev_year}, {abs(change):.1f} percent {direction}. The busiest month in the series "
+            f"is {MONTHS_LONG[int(peak_month[5:7]) - 1]} {peak_month[:4]} at {fmt_num(peak)}.\n\n"
+            "The export carries no state dimension, so no state can be separated from this "
+            "series and no state policy date can be read against it."
+        )
+
+    rows = []
+    for state in states:
+        cur = sum(by_key.get((state, m), 0) for m in cur_keys)
+        prev = sum(by_key.get((state, m), 0) for m in prev_keys)
+        if prev <= 0:
+            continue
+        rows.append({
+            "state": state, "cur": cur, "prev": prev,
+            "change": (cur - prev) / prev * 100,
+            "s25": share_window(state, prev_keys),
+            "s26": share_window(state, cur_keys),
+        })
+    if not rows:
         return ""
 
-    change = (cur - prev) / prev * 100
-    direction = "higher" if change > 0 else "lower"
-    span = f"January to {MONTHS_LONG[last_month - 1]}"
+    def share_cell(value: float | None) -> str:
+        return "n/a" if value is None else f"{value * 100:.1f}%"
 
-    peak_month = max(by_month, key=by_month.get)
-    peak = by_month[peak_month]
+    table = "\n".join(
+        f"| {r['state']} | {fmt_inr(r['prev'])} | {fmt_inr(r['cur'])} | "
+        f"{r['change']:+.1f}% | {share_cell(r['s25'])} | {share_cell(r['s26'])} |"
+        for r in rows
+    )
 
-    yearly: dict[str, int] = {}
-    for m, v in by_month.items():
-        if int(m[5:7]) <= last_month:
-            yearly[m[:4]] = yearly.get(m[:4], 0) + v
-    complete = [y for y in sorted(yearly) if len(window(int(y))) == last_month]
-    rows = "\n".join(f"| {y} | {fmt_num(yearly[y])} |" for y in complete)
-    win_label = f"Jan-{MONTHS_SHORT[last_month - 1]}"
+    prose = []
+    for r in sorted(rows, key=lambda x: x["change"], reverse=True):
+        direction = "more" if r["change"] >= 0 else "fewer"
+        line = (
+            f"{r['state']} registered {fmt_inr(r['cur'])} electric vehicles in {span} {last_year}, "
+            f"{abs(r['change']):.1f} percent {direction} than the same months of {prev_year}"
+        )
+        if r["s25"] is not None and r["s26"] is not None:
+            line += (f", with its EV share moving from {r['s25'] * 100:.1f} to "
+                     f"{r['s26'] * 100:.1f} percent")
+        prose.append(line + ".")
 
     return (
         "## What the registrations show\n\n"
-        f"Across the three states together, {fmt_num(cur)} electric transport vehicles were "
-        f"registered in {span} {last_year} against {fmt_num(prev)} in the same months of "
-        f"{prev_year}, {abs(change):.1f} percent {direction}. The busiest month in the series is "
-        f"{MONTHS_LONG[int(peak_month[5:7]) - 1]} {peak_month[:4]} at {fmt_num(peak)}.\n\n"
-        f"| Year | {win_label} registrations |\n|---|---|\n{rows}\n\n"
-        "VAHAN keeps accepting late registrations, so the most recent months in any pull are the "
-        "least settled and the newest figure will rise. This pull was taken on 2 December 2026, "
-        "which leaves November short of its final count. How much it will be revised is not "
-        "published. The count is also transport-only and carries no state dimension, so it cannot "
-        "be attributed to any one state or to any one policy."
+        "Each state now has its own series, so the comparison is like for like. "
+        f"{' '.join(prose)}\n\n"
+        f"| State | EV registrations {prev_year} | EV registrations {last_year} | Change | "
+        f"EV share {prev_year} | EV share {last_year} |\n"
+        "|---|---|---|---|---|---|\n"
+        f"{table}\n\n"
+        f"VAHAN keeps accepting late registrations, so the most recent months in any pull are "
+        f"the least settled and the newest figure will rise. This pull was taken on {ACCESS_DATE}, "
+        f"which leaves {MONTHS_LONG[last_month - 1]} short of its final count. How much it will be "
+        "revised is not published. A policy date can now be read against its own state's line, "
+        "but a movement after a date is not evidence that the instrument caused it."
     )
 
 
@@ -612,7 +670,7 @@ def build_limits(reg: dict, pol: pd.DataFrame) -> str:
         "Registration is not sale and is not vehicle on road. VAHAN records the registering "
         "RTO rather than the operating jurisdiction, so a vehicle registered in Delhi may "
         "operate in Haryana. Where the portal reports an RTO coverage line it is recorded with "
-        "the pull and reported with the figure; this export does not carry one."
+        "the pull and reported with the figure; these exports do not carry one."
     )
 
 
@@ -639,7 +697,7 @@ def main() -> int:
         "TITLE_CLAIM": "Delhi is closing the three-wheeler market and nobody has claimed the subsidy",
         "SUBTITLE": (
             "A tracker of EV policy, registrations and charging in Delhi, Maharashtra and "
-            "Karnataka. Version 0.7.2."
+            "Karnataka. Version 0.8.0."
         ),
         "SCOPE_LINE": (
             f"{len(pol)} policy measures in three states, read from the gazette notification, "
@@ -655,7 +713,7 @@ def main() -> int:
             "the end of this note. Figures below are generated from the repository by script unless "
             "the sentence names a source."
         ),
-        "CHART_1": ("![Monthly electric vehicle registrations, three states combined]"
+        "CHART_1": ("![Monthly electric vehicle registrations, three states]"
                     "(../charts/chart1_registrations.png)"),
         "CHART_2": "![Policy instruments by state](../charts/chart2_policy_instruments.png)",
         "CHART_3": "![Charging counts by unit](../charts/chart3_charging_count.png)",
@@ -688,8 +746,10 @@ def main() -> int:
     if dangling:
         raise BuildError(f"note cites source ids not in sources.csv: {sorted(dangling)}")
 
-    unverified_inputs = reg["unverified_rows"] or int(
-        (~up["verified"].astype(str).str.upper().eq("TRUE")).sum()
+    unverified_inputs = (
+        reg["unverified_rows"]
+        or int((~up["verified"].astype(str).str.upper().eq("TRUE")).sum())
+        or int((~chg["verified"].astype(str).str.upper().eq("TRUE")).sum())
     )
     if unverified_inputs and "[UNVERIFIED]" not in text:
         raise BuildError(

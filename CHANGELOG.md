@@ -4,6 +4,52 @@ All notable changes to the tracker. Format follows Keep a Changelog.
 Every data refresh gets an entry here even when nothing else changes, because the commit history is
 the evidence that the tracker is maintained.
 
+## [0.8.0]: 2026-12-04
+
+The registrations are now per state and carry a denominator, so the tracker can compute an EV
+share. That is the change this version exists for.
+
+### Added
+- **Three single-state all-fuel pulls.** Delhi, Karnataka and Maharashtra were each exported
+  separately on 4 December 2026 with Status = All, Fuel and EV Type blank and Type blank. Each
+  carries 34 fuel labels for 2024-01 to 2026-12. December 2026 is four days long and is dropped as
+  a partial month, leaving 2024-01 to 2026-11.
+- **`denominator_all_fuel`.** The cleaner writes the state-month total across every fuelled row
+  except `NOT APPLICABLE`, which is trailer registrations. Hybrids and PHEVs stay in the
+  denominator. `02_metrics.py` computes EV share only where this column is present, producing 105
+  state-month shares.
+- **A Fuel x Vehicle Class diagnostic for Delhi.** It has no month axis and is not read by the
+  pipeline. It exists to test whether the two battery-electric labels split by vehicle class, which
+  they do not. See QA-018.
+
+### Changed
+- **The cleaner accepts either grid orientation.** The 4 December pulls came back with months down
+  and fuels across, the transpose of the 2 December file. `01_clean_vahan.py` detects the
+  orientation and normalises both to the same long table. It also parses `2024-Jan` and `2024-01`
+  month labels.
+- **The export title no longer names a Type.** The 4 December title format omits it, so the cleaner
+  records `type = "not stated"` and the scope is read from the data rather than the title.
+- **The note reports each state separately.** Jan-Nov 2026 registrations and EV share are given per
+  state. The chart caption names three states rather than one combined series. Policy dates are
+  still not drawn, and the subtitle now says that a movement after a date is not evidence that the
+  instrument caused it.
+
+### Fixed
+- **QA-008 closed.** The Delhi all-fuel pull gives 10,724 PURE EV registrations for July 2026
+  against S008's 10,719. The label and the vehicle scope both match, so S008 is the VAHAN PURE EV
+  label on an all-vehicle Delhi base. The outlet's filter is still inferred rather than published.
+- **QA-017 closed.** The state dimension is recovered from the filename, the fuel filter is off and
+  a share is computed per state and month. The combined transport-only pull of 2 December 2026
+  moves to `data/raw/superseded/` and is kept as the record of the first pull.
+- **QA-018 narrowed.** The diagnostic shows ELECTRIC(BOV) and PURE EV across the same vehicle
+  classes, so the split is not by class. Whether the labels overlap remains unproven, so the summed
+  series is still the one reported.
+
+### Superseded
+- `data/raw/vahan_dl-ka-mh_20261202.csv` is no longer read. It combined three states, was scoped to
+  transport vehicles and was filtered to electric fuel types, so it supported no per-state figure
+  and no share.
+
 ## [0.7.2]: 2026-12-04
 
 No new registration data. The Karnataka Government Order was retrieved and read, so the

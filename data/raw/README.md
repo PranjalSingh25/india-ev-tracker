@@ -6,12 +6,17 @@ Untouched downloads. Nothing in this folder is edited by hand or by script.
 
 ```
 vahan_<state>_<YYYYMMDD>.csv          e.g. vahan_delhi_20261130.csv
-vahan_<state>_<YYYYMMDD>_allfuel.csv  the same pull with the fuel filter left at All, for the denominator
+vahan_<state>_<YYYYMMDD>_allfuel.csv  the same pull with the fuel filter left blank, for the denominator
+vahan_<state>_<YYYYMMDD>_byclass.csv  Fuel x Vehicle Class diagnostic, not a monthly series
 vahan_<state>_<YYYYMMDD>_coverage.png screenshot of the RTO coverage line at pull time
 morth_reply_<YYYYMMDD>.pdf            Parliament reply, dated by the reply date
 <state>_<instrument>_<YYYYMMDD>.pdf   gazette notification, GR or policy document
 fuel_filter_labels.csv                every label in the live VAHAN fuel dropdown, one per row
 ```
+
+A pull that has been replaced stays on disk. Put it in `superseded/`, which the cleaner does not
+read, and say in `MANIFEST.csv` what replaced it. Diagnostics that are not monthly series go in
+`diagnostics/`.
 
 The access date is in the filename because a source that does not carry its own date is a source
 that cannot be cited later.
@@ -62,35 +67,50 @@ columns, and the export is that grid, not a flat table. The axes offered are:
 | X-Axis | Total Consolidated, Vehicle Category, Vehicle Class, Vehicle Type, Norms, Fuel, Owner Type, Vehicle Category Group |
 | Y-Axis | Vehicle Category, Vehicle Category Group, Vehicle Class, Vehicle Type, Norms, Fuel, Maker, State Wise, Manufacturing Year, Financial Year, Calendar Year, Month Wise |
 
-### The two exports to make
+### The export to make, once per state
 
-Set **X-Axis = Fuel** and **Y-Axis = Month Wise**. Everything else stays at All, except Status,
-which is Registered. One export per state. The state selector is the field that decides scope: if
-more than one state is selected the portal returns one table for all of them with no state column,
-and that table cannot be split afterwards.
+The form has two fuel filters, `Fuel` and `EV Type`. Both must be left blank. A pull with either
+one set returns only the electric labels and no denominator.
 
-Leave **Type** at All. The first pull came back titled `Type (Transport)`, which restricts it to
-transport-category vehicles and puts it outside an all-vehicle count without saying so anywhere
-except the title.
+| Field | Set to |
+|---|---|
+| State | one state |
+| Status | **All** |
+| Fuel | blank |
+| EV Type | blank |
+| Type | **blank** |
+| X-Axis | Month Wise |
+| Y-Axis | Fuel |
 
-That gives a Fuel x Month grid: 34 fuel rows, one column per month, plus a Total column and a Total
-row. `01_clean_vahan.py` reads this shape directly, including the metadata block the portal
-prepends.
+`Status` has no `Registered` option. The live list is All, Active and a set of terminal states.
+`All` is used because the tracker counts registrations in the month they happened, and `Active`
+would shrink the historical months every time a vehicle is scrapped.
 
-A second export with **X-Axis = Fuel, Y-Axis = Month Wise, and the fuel filter left at All** is
-what supplies the denominator for EV share. The first pull came back with every fossil fuel at
-zero, which means the EV Type filter was active on it, so there is no denominator and no share can
-be computed from it. If the portal does not offer an unfiltered fuel axis, note that in
-`MANIFEST.csv` and EV share stays unavailable rather than being estimated.
+`Type` has no `All` option. It offers Transport and Non-Transport, so blank is the only setting
+that covers both. When it is blank the export title does not name a Type at all, which is why the
+scope is recorded from the data and not from the title.
 
-Name each file `vahan_<state>_<YYYYMMDD>.csv`, or `vahan_<state>_<YYYYMMDD>_allfuel.csv` for the
-denominator export, and add a row to `MANIFEST.csv` with the access date.
+The axes can be set either way round. X-Axis = Month Wise with Y-Axis = Fuel produces months down
+and fuels across; the other way produces the transpose. `01_clean_vahan.py` accepts both and
+normalises them to the same long table.
+
+The state selector is the field that decides scope. If more than one state is selected the portal
+returns one table for all of them with no state column, and that table cannot be split afterwards.
+
+An all-fuel pull is the only one that can supply a denominator. If every fossil fuel comes back at
+zero, a fuel filter is still on, there is no denominator, and no share is computed. Name the file
+`vahan_<state>_<YYYYMMDD>_allfuel.csv` and add a row to `MANIFEST.csv` with the access date.
+
+To check a pull before saving it, the `PETROL` row must be non-zero and the `Total` row must be
+several times the size of an EV-only pull. A Vehicle Class grid is a separate diagnostic and is not
+a monthly series.
 
 ### Loading more than one pull
 
 `01_clean_vahan.py` keeps the most recent access date for any state, month, category and fuel key.
-A re-pull therefore replaces the older row, and the older file stays in this folder as the record of
-what the portal said on the earlier date. The cleaning log names how many rows were superseded.
+A re-pull therefore replaces the older row. The older file stays in this folder as the record of
+what the portal said on the earlier date, unless it has been retired to `superseded/`, which the
+cleaner does not read. The cleaning log names how many rows were superseded.
 
 Two files dated the same day that disagree stop the build. An EV-filtered export and an all-fuel
 export of one state share the fuel rows with different counts, and the cleaner has no basis for
@@ -101,8 +121,10 @@ denominator is not in the file.
 
 ### What the cleaner reads
 
-The portal grid is melted to five columns. A long table in this shape is also accepted, which is
-useful if a state's figures are transcribed from a PDF.
+The portal grid is melted to the five columns below. When the pull contains fossil fuels, a sixth
+column, `denominator_all_fuel`, carries the state-month total across every fuelled row except
+`NOT APPLICABLE`. A long table in this shape is also accepted, which is useful if a state's figures
+are transcribed from a PDF.
 
 | Column | Format | Note |
 |---|---|---|
@@ -111,6 +133,7 @@ useful if a state's figures are transcribed from a PDF.
 | `vehicle_category` | the report's vehicle-class text, or `ALL` | A Fuel x Month grid carries no category, so every row is `ALL` |
 | `fuel` | the report's fuel label | Must appear in `fuel_filter_labels.csv` |
 | `count` | integer | Registrations for that month and fuel |
+| `denominator_all_fuel` | integer | All fuelled registrations for the state and month, written only when the pull has fossil rows |
 
 The portal's Total row and Total column are dropped before anything is summed. The portal total
 counts strong hybrids, and this tracker does not, so its total is not the numerator. A month equal
@@ -124,26 +147,31 @@ seed to real data.
 ## What is here now
 
 `fuel_filter_labels.csv` is populated: 34 labels, enumerated from the live filter on 2 December
-2026.
+2026. The 4 December pulls returned the same 34 labels.
 
-`vahan_dl-ka-mh_20261202.csv` is the first real export: a Fuel x Month grid for 2024-01 to
-2026-12, 34 fuel rows, three states. It is stored exactly as the portal produced it, including the
-quoted metadata block the portal prepends and the literal `\n\n` characters it uses instead of a
-newline. `01_clean_vahan.py` reads that format directly.
+Three single-state all-fuel exports were taken on 4 December 2026, one for each state:
 
-Four things about that file decide how it is used:
+| File | State | Grid |
+|---|---|---|
+| `vahan_delhi_20261204_allfuel.csv` | Delhi | months down, fuels across |
+| `vahan_maharashtra_20261204_allfuel.csv` | Maharashtra | months down, fuels across |
+| `vahan_karnataka_20261204_allfuel.csv` | Karnataka | months down, fuels across |
 
-| Property | Consequence |
-|---|---|
-| The title reads `Type (Transport)` | The pull covers transport-category vehicles only. Private registrations are outside it, which is one reason its July 2026 count sits below a published all-Delhi figure |
-| Only `ELECTRIC(BOV)`, `PURE EV` and `STRONG HYBRID EV` are non-zero | The EV Type filter was active, so no all-fuel denominator is in the file and no EV share can be computed from it |
-| No state dimension | The three states are one combined series. No per-state figure can be taken from it. See QA-017 |
-| A `Total` row and a `Total` column | Both are dropped. The portal's total includes strong hybrids, which this tracker excludes |
-| December 2026 is two days long | Dropped as a partial month rather than plotted |
+Each covers 2024-01 to 2026-12 with 34 fuel labels. Every fossil fuel is non-zero, so each file
+supplies its own denominator. December 2026 is four days long and is dropped as a partial month.
+The portal Total row and column are dropped, and `denominator_all_fuel` is written per state and
+month.
 
-The metadata block also lists every option in every dropdown. That is the full domain, not the
-selection, so it cannot be read as a record of what was chosen. The title is the exception: it
-names the vehicle Type, and the cleaner logs it.
+The first pull, `vahan_dl-ka-mh_20261202.csv`, is in `superseded/`. It combined three states, was
+scoped to transport vehicles and was filtered to electric fuel types, so it supports no per-state
+figure and no share. It is kept as the record of what the portal returned on that date.
 
-The cleaner recovers the state from the filename, so a per-state pull is a matter of naming the
-file `vahan_delhi_20261202.csv` and re-running. Nothing else changes.
+`diagnostics/vahan_delhi_20261204_byclass_allfuel.csv` is a Fuel x Vehicle Class grid for Delhi.
+It has no month axis, is not read by the cleaner, and is used only to test whether the two
+battery-electric labels split by vehicle class (QA-018). They do not: both appear in e-rickshaws,
+two-wheelers, cars and buses.
+
+The metadata block can be truncated at the start, and the title format changed on 4 December 2026:
+it no longer names a vehicle Type. The scope and years are read from the end of the block, and the
+cleaner logs the title as stating no Type filter. The block still lists every option in every
+dropdown, which is the full domain rather than the selection.

@@ -1,6 +1,6 @@
 # india-ev-tracker
 
-**Status (v0.7.2): policy matrix complete for three states, first live VAHAN pull loaded, registrations real but combined across the three states.**
+**Status (v0.8.0): policy matrix complete for three states, three single-state all-fuel VAHAN pulls loaded, EV share computed per state and month.**
 
 **Start here:** [the note](note/EV_Note_v1.md) · [the 9-slide deck](deck/EV_Deck_Consulting_v1.pptx) (built at v0.6.2; `deck/README.md` lists what has moved since) · [the QA log](qa_log.csv) · [sources](sources.csv)
 
@@ -29,10 +29,9 @@ The three states use three different instruments:
 
 They publish in different formats, on different dates, under different definitions. This tracker
 asks whether policy intensity, measured consistently, tracks registrations, and records where the
-published data cannot answer the question. At v0.7.2 it can describe the policy instruments, expose
-the charging conflict, and plot 35 months of real VAHAN registrations. It cannot yet measure a
-registration response, because the pull covers three states in one table and carries no state
-dimension.
+published data cannot answer the question. At v0.8.0 it can describe the policy instruments, expose
+the charging conflict, and plot 35 months of real VAHAN registrations for each state with its own
+EV share. A movement after a policy date is still not evidence that the instrument caused it.
 
 ---
 
@@ -144,16 +143,16 @@ CNG 3W. Incentive applications by segment for Delhi.
 
 **Known limits:**
 
-- The live registration pull covers Delhi, Karnataka and Maharashtra as one table with no state
-  dimension, and is titled `Type (Transport)`, so it excludes private vehicles and cannot be split
-  by state. No per-state figure and no EV share is derived from it. See QA-017.
+- The registration series is per state, but the pulls were made in one sitting and VAHAN revises
+  backwards. A share is computed only where a state-month has an all-fuel denominator. See QA-017.
 - The two battery-electric fuel labels swap places across the series, so the summed total is the
-  only defensible series and the split is reported rather than explained. Whether the labels
-  overlap is unresolved. See QA-018.
-- The pull was taken on 2 December 2026, which leaves the most recent month short of its final
+  only defensible series and the split is reported rather than explained. The Delhi diagnostic shows
+  both labels across the same vehicle classes, which rules out a split by class but not an overlap.
+  See QA-018.
+- The pulls were taken on 4 December 2026, which leaves the most recent month short of its final
   count. VAHAN revises backwards and the size of that revision is not published.
 - VAHAN coverage is not universal. Where the portal reports an RTO coverage line it is recorded
-  per pull and reported with the registration figure; this export does not carry one.
+  per pull and reported with the registration figure; these exports do not carry one.
 - Registration is not sale and not vehicle on road. A vehicle registered in Delhi may operate in
   Haryana.
 - The Delhi incentive-uptake counts in `data/seed/uptake_seed.csv` come from a news report, not from
@@ -163,24 +162,24 @@ CNG 3W. Incentive applications by segment for Delhi.
 
 ## 6. What remains
 
-The repository is complete at v0.7.2 for what it claims. These are the upgrades that would let it
+The repository is complete at v0.8.0 for what it claims. These are the upgrades that would let it
 claim more, in the order they unlock the most.
 
 | # | Work | Blocked on | Unlocks |
 |---|---|---|---|
-| 1 | Per-state VAHAN pulls, `Type` left at All | A manual CAPTCHA export per state | Per-state series, the Delhi reconciliation in QA-008, policy dates that can be drawn on a chart |
-| 2 | A second export with the fuel filter at All | The same manual step | The denominator, and therefore EV share |
-| 3 | Establish what S008 counts | A primary figure for Delhi EV registrations | Closing QA-008 and narrowing QA-017 |
-| 4 | Field check of 20 public chargers in Delhi | Travel | The charging section moves from reported counts to observation |
-| 5 | Maharashtra GR PDF | Retrieval | Closing QA-010 and quoting clause numbers |
+| 1 | Maharashtra GR PDF | Retrieval | Closing QA-010 and quoting clause numbers |
+| 2 | The Lok Sabha replies behind the charging counts | Retrieval | Closing QA-004 and QA-015, and explaining the station gap |
+| 3 | Delhi Transport Department incentive dashboard | Location | Closing QA-014 and replacing reported uptake with an official count |
+| 4 | A field check of 20 public chargers in Delhi | Travel | The charging section moves from reported counts to observation |
+| 5 | A fresh pull after the revision window settles | Time | Final rather than provisional counts for the most recent months |
 
-None of the remaining work on that list has been done, and nothing in the note depends on it. The note
-describes what the current data supports and names what it does not.
+Per-state pulls and the all-fuel denominator came off this list at v0.8.0. The two battery-electric
+labels still cannot be separated with confidence, so the summed series is what the note reports.
 
 The deck is not on that list because the decision has been taken: it stays at v0.6.2. It is final
-by the author's decision, so its version strings and its three QA counts lag the repository.
-`deck/README.md` records exactly which numbers a future rebuild would move, and the note remains the
-source of truth wherever the two differ.
+by the author's decision, so its version strings, its combined-series framing and its three QA
+counts lag the repository. `deck/README.md` records exactly which numbers a future rebuild would
+move, and the note remains the source of truth wherever the two differ.
 
 ---
 
@@ -188,6 +187,7 @@ source of truth wherever the two differ.
 
 | Version | Date | Change |
 |---|---|---|
+| v0.8.0 | 2026-12-04 | Three single-state all-fuel VAHAN pulls loaded; EV share computed per state and month; combined transport-only pull superseded; cleaner accepts either grid orientation; QA-008 and QA-017 closed, QA-018 narrowed |
 | v0.7.2 | 2026-12-04 | Karnataka Government Order retrieved and read; all three Karnataka rows now cite S003, the capex row records the order's 20 to 35 percent zone table rather than the press note's 25 percent summary, and the Rs 50,000 crore investment target is classified as a target rather than a manufacturing incentive |
 | v0.7.1 | 2026-12-04 | QA-013 closed on clause 3.1 and 4.7.1; QA-018 opened for the `ELECTRIC(BOV)` / `PURE EV` overlap and the note's cross-reference corrected; QA-003 re-read against the full gazette; S008 read in full, its date corrected and its scope recorded; cleaning log dated to the pull so reruns are reproducible; deck decision recorded instead of left open |
 | v0.7.0 | 2026-12-03 | First live VAHAN pull loaded (taken 2 Dec): portal Fuel x Month grid parsed directly, 34 fuel labels matched against the register, 35 months of BEV registrations, `Type (Transport)` scope recorded, label crossover reported, QA-017 opened |

@@ -33,7 +33,9 @@ CLEAN = ROOT / "data" / "clean"
 # assumed map got wrong. Do not extend the map from memory: a guessed label changes the
 # EV numerator, and the filter is not stable between pulls.
 from fuel_map import (  # noqa: E402  (import after sys.path is set by the interpreter)
+    COMPARATOR_LABELS,
     DECLARED_LABELS,
+    NOT_A_FUEL_LABELS,
     OVERLAP_PRONE_EV_LABELS as OVERLAP_PRONE_LABELS,
     classify as classify_fuel,
 )
@@ -118,64 +120,106 @@ def log_date(path: Path | None) -> str:
     return date.today().isoformat()
 
 
-TITLE_RE = re.compile(
-    r"Type \((?P<type>[^)]*)\) Wise Fuel and Month Wise Data for (?P<scope>[^(]+)\((?P<years>[^)]*)\)"
-)
+SCOPE_RE = re.compile(r"Data for\s+(?P<scope>[^(]+)\((?P<years>[^)]*)\)\s*$")
+TYPE_RE = re.compile(r"Type \((?P<type>[^)]*)\)")
 
 
 def portal_title(path: Path) -> dict[str, str]:
     """Read the report title out of the metadata block, if there is one.
 
-    The block also lists every option in every dropdown, which is the full domain rather than the
-    selection. The title is the only part that states what was actually chosen, and it states the
-    vehicle Type. That matters: a Transport-only pull is a subset of all registrations, and the
-    difference is the first thing to check when a figure looks low against a published one.
+    The title is the only part of the block that states what was chosen. Two formats appear:
+    the older one names the vehicle Type before the axis pair, and the newer one drops it and
+    names only the two axes. The block is sometimes truncated at the start, so the scope and
+    years are read from the end of the block rather than anchored to its beginning.
     """
     text = path.read_text(encoding="utf-8-sig", errors="replace")
     if PORTAL_SEP not in text:
         return {}
     meta = text.split(PORTAL_SEP, 1)[0]
-    m = TITLE_RE.search(meta)
+    m = SCOPE_RE.search(meta)
     if not m:
         return {}
-    return {k: m.group(k).strip() for k in ("type", "scope", "years")}
+    t = TYPE_RE.search(meta)
+    return {
+        "type": t.group("type").strip() if t else "not stated",
+        "scope": m.group("scope").strip(),
+        "years": m.group("years").strip(),
+    }
+
+
+def grid_orientation(path: Path) -> str:
+    """Name which axis runs down the rows, from the first cell of the table header."""
+    text = path.read_text(encoding="utf-8-sig", errors="replace")
+    if PORTAL_SEP not in text:
+        return "unknown"
+    body = text.split(PORTAL_SEP, 1)[1]
+    first = body.split(",", 1)[0].strip().strip('"').lower()
+    if first in ("month", "month wise"):
+        return "months down, fuels across"
+    if first == "fuel":
+        return "fuels down, months across"
+    return f"unrecognised first column: {first}"
+
+
+def parse_month_label(value: object) -> str | None:
+    """Accept both month labels the portal emits: 2024-Jan and 2024-01."""
+    s = str(value).strip()
+    m = MONTH_LABEL_RE.match(s)
+    if m:
+        mon = m.group("mon").title()
+        if mon in MONTHS:
+            return f"{m.group('y')}-{MONTHS[mon]:02d}"
+        return None
+    m = MONTH_RE.match(s)
+    if m:
+        mm = int(m.group("m"))
+        if 1 <= mm <= 12:
+            return f"{m.group('y')}-{mm:02d}"
+    return None
 
 
 def read_portal_matrix(path: Path) -> pd.DataFrame | None:
     """Return the portal grid as a long frame, or None if this is not that format.
 
-    Output columns: state, month (YYYY-MM), vehicle_category, fuel, count.
-    The portal grid carries no category dimension, so every row is category ALL.
+    Output columns: state, month (YYYY-MM), vehicle_category, fuel, count, and
+    denominator_all_fuel when the pull contains fossil fuels.
+
+    Two orientations are accepted. The report lets the operator choose which axis runs down
+    the rows, so the same data arrives as Fuel x Month or Month x Fuel. Both are normalised
+    to fuels down, months across before melting. A Vehicle Class grid has no month axis and
+    is rejected here; it is a separate diagnostic, not a registration series.
     """
     text = path.read_text(encoding="utf-8-sig", errors="replace")
     if PORTAL_SEP not in text:
         return None
     _, _, body = text.partition(PORTAL_SEP)
-    if "Fuel," not in body[:40]:
-        return None
 
     grid = pd.read_csv(io.StringIO(body))
+    if grid.empty:
+        return None
     label_col = grid.columns[0]
-    if str(label_col).strip().lower() != "fuel":
+    label_name = str(label_col).strip().lower()
+
+    if label_name == "fuel":
+        wide = grid.set_index(label_col)
+    elif label_name in ("month", "month wise"):
+        wide = grid.set_index(label_col).T
+    else:
         return None
 
-    # Drop the portal's own totals before anything is summed.
-    grid = grid[grid[label_col].astype(str).str.strip().str.lower() != "total"]
-    month_cols = [c for c in grid.columns if c not in (label_col, "Total")]
-    grid = grid.set_index(label_col)[month_cols]
+    wide.index = wide.index.astype(str).str.strip()
+    wide.index.name = "fuel"
+    wide.columns = [str(c).strip() for c in wide.columns]
 
-    long = (
-        grid.reset_index()
-        .melt(id_vars=label_col, var_name="month_label", value_name="count")
-        .rename(columns={label_col: "fuel"})
-    )
+    # Drop the portal's own totals before anything is summed. The Total column counts
+    # STRONG HYBRID EV, which this tracker does not count as electric.
+    wide = wide.drop(columns=["Total"], errors="ignore")
+    wide = wide[wide.index.str.lower() != "total"]
 
-    parsed = long["month_label"].astype(str).str.strip().str.match(MONTH_LABEL_RE)
-    dropped = int((~parsed).sum())
-    long = long[parsed].copy()
-    parts = long["month_label"].str.strip().str.extract(MONTH_LABEL_RE)
-    long["month"] = parts["y"] + "-" + parts["mon"].str.title().map(
-        lambda m: f"{MONTHS[m]:02d}")
+    long = wide.reset_index().melt(id_vars="fuel", var_name="month_label", value_name="count")
+    long["month"] = long["month_label"].map(parse_month_label)
+    dropped = int(long["month"].isna().sum())
+    long = long.dropna(subset=["month"]).copy()
 
     long["count"] = pd.to_numeric(long["count"], errors="coerce")
     long = long.dropna(subset=["count"])
@@ -184,17 +228,30 @@ def read_portal_matrix(path: Path) -> pd.DataFrame | None:
     state, _ = state_from_filename(path)
     long["state"] = state
     long["vehicle_category"] = "ALL"
-    # A portal export is the primary record, so its counts are verified by definition. What is
-    # not verified is the scope: see the state slug in the filename and the QA row that records
-    # whether the pull covered one state or several.
     long["source_id"] = "S009"
     long["verified"] = "TRUE"
+
+    # An all-fuel pull is the only one that can supply a denominator. Detect it from the
+    # data rather than the title, because the newer title does not state the fuel filter.
+    # NOT APPLICABLE is excluded: a trailer is a registration without a fuel, and the
+    # denominator is defined as all fuelled vehicles. See definitions.md.
+    fuel_upper = long["fuel"].astype(str).str.upper()
+    has_fossil = bool(long.loc[fuel_upper.isin(COMPARATOR_LABELS), "count"].gt(0).any())
+    if has_fossil:
+        denom = (
+            long.loc[~fuel_upper.isin(NOT_A_FUEL_LABELS)]
+            .groupby(["state", "month"])["count"].sum()
+            .rename("denominator_all_fuel")
+        )
+        long = long.merge(denom, on=["state", "month"], how="left")
 
     if dropped:
         print(f"[01_clean_vahan] {path.name}: {dropped} non-month columns ignored")
 
-    return long[["state", "month", "vehicle_category", "fuel", "count",
-                 "source_id", "verified"]]
+    cols = ["state", "month", "vehicle_category", "fuel", "count", "source_id", "verified"]
+    if has_fossil:
+        cols.append("denominator_all_fuel")
+    return long[cols]
 
 
 def map_fuel(raw: str) -> tuple[str, str]:
@@ -299,10 +356,16 @@ def normalise(path: Path) -> tuple[pd.DataFrame, list[dict]]:
     wide = read_portal_matrix(path)
     if wide is not None:
         df = wide
+        has_den = "denominator_all_fuel" in df.columns
         log.append({
             "date_found": found, "file": path.name,
-            "issue": "portal grid (Fuel x Month) melted to long; portal Total row and column dropped",
-            "rows": int(len(df)), "action": "portal Total excluded because it counts strong hybrids",
+            "issue": (f"portal grid ({grid_orientation(path)}) melted to long; "
+                      "portal Total row and column dropped"),
+            "rows": int(len(df)),
+            "action": ("portal Total excluded because it counts strong hybrids; "
+                       + ("denominator_all_fuel written from the same pull"
+                          if has_den else
+                          "no fossil rows, so no denominator and no EV share")),
         })
         title = portal_title(path)
         if title:
@@ -311,7 +374,9 @@ def normalise(path: Path) -> tuple[pd.DataFrame, list[dict]]:
                 "issue": (f"report title: Type ({title['type']}), scope {title['scope']}, "
                           f"{title['years']}"),
                 "rows": 0,
-                "action": ("scope recorded, not adjusted; a Type filter is a subset of all "
+                "action": ("scope recorded, not adjusted; the title states no Type filter"
+                           if title["type"] == "not stated" else
+                           "scope recorded, not adjusted; a Type filter is a subset of all "
                            "registrations"),
             })
     else:
@@ -481,7 +546,8 @@ def main() -> int:
         print("  Expected: vahan_<state>_<YYYYMMDD>.csv")
         print("  Pipeline will fall back to data/seed/registrations_seed.csv in 02_metrics.py.")
         print("  The next step is the export itself: one state per file, X-Axis = Fuel,")
-        print("  Y-Axis = Month Wise, Type and EV Type at All, from analytics.parivahan.gov.in.")
+        print("  Y-Axis = Month Wise, Status = All, Fuel and EV Type blank, Type blank,")
+        print("  from analytics.parivahan.gov.in.")
         return 0
 
     frames, logs, skipped = [], [], []

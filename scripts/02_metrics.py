@@ -38,11 +38,10 @@ MUTED = "#8a8a8a"
 ACCENT = "#0b6e4f"
 WARN = "#b3261e"
 
-POLICY_EVENTS = [
-    ("Karnataka", "2025-02-11", "Karnataka policy\nin force"),
-    ("Maharashtra", "2025-04-01", "Maharashtra policy\neffective"),
-    ("Delhi", "2026-07-01", "Delhi policy\nnotified 30 Jun"),
-]
+# Policy markers are switched off. The Maharashtra effective date (2025-04-01) is reported,
+# not read from the GR (QA-010), and a vertical line on a chart invites a causal reading that
+# the data cannot support. The dates are kept here for when QA-010 closes.
+POLICY_EVENTS: list[tuple[str, str, str]] = []
 
 
 def load_registrations() -> tuple[pd.DataFrame, str]:
@@ -198,8 +197,8 @@ def chart_timeline(df: pd.DataFrame) -> Path:
         subtitle = ("Policy markers are the dates an instrument took effect, not the date an "
                     "effect was observed")
     else:
-        subtitle = ("Policy dates omitted: the export has no state dimension, so no instrument "
-                    "can be tied to a point on this line")
+        subtitle = ("Policy dates omitted: a movement after a date is not evidence that the "
+                    "instrument caused it")
     style(ax, title, subtitle)
 
     ymax = float(s["count"].max()) if len(s) else 1.0

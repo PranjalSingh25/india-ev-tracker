@@ -39,233 +39,1496 @@
       "2026-11"
     ],
     "states_covered": [
-      "DL+KA+MH"
+      "Delhi",
+      "Karnataka",
+      "Maharashtra"
     ],
-    "verified_rows": 1190,
+    "verified_rows": 3570,
     "unverified_rows": 0,
-    "ev_share": [],
+    "ev_share": [
+      {
+        "state": "Delhi",
+        "month": "2024-01",
+        "ev_share": 0.1131,
+        "numerator": 7601.0,
+        "denominator": 67196.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2024-02",
+        "ev_share": 0.1068,
+        "numerator": 5650.0,
+        "denominator": 52892.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2024-03",
+        "ev_share": 0.1986,
+        "numerator": 10876.0,
+        "denominator": 54757.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2024-04",
+        "ev_share": 0.0923,
+        "numerator": 5331.0,
+        "denominator": 57747.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2024-05",
+        "ev_share": 0.1062,
+        "numerator": 5739.0,
+        "denominator": 54041.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2024-06",
+        "ev_share": 0.1034,
+        "numerator": 5087.0,
+        "denominator": 49177.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2024-07",
+        "ev_share": 0.1352,
+        "numerator": 7922.0,
+        "denominator": 58602.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2024-08",
+        "ev_share": 0.1039,
+        "numerator": 5599.0,
+        "denominator": 53911.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2024-09",
+        "ev_share": 0.1179,
+        "numerator": 5395.0,
+        "denominator": 45760.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2024-10",
+        "ev_share": 0.0815,
+        "numerator": 7171.0,
+        "denominator": 87982.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2024-11",
+        "ev_share": 0.0851,
+        "numerator": 7097.0,
+        "denominator": 83386.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2024-12",
+        "ev_share": 0.1518,
+        "numerator": 6919.0,
+        "denominator": 45570.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-01",
+        "ev_share": 0.1142,
+        "numerator": 8570.0,
+        "denominator": 75044.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-02",
+        "ev_share": 0.1639,
+        "numerator": 8224.0,
+        "denominator": 50171.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-03",
+        "ev_share": 0.176,
+        "numerator": 10501.0,
+        "denominator": 59657.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-04",
+        "ev_share": 0.1479,
+        "numerator": 8702.0,
+        "denominator": 58856.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-05",
+        "ev_share": 0.1462,
+        "numerator": 10153.0,
+        "denominator": 69450.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-06",
+        "ev_share": 0.1446,
+        "numerator": 8439.0,
+        "denominator": 58371.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-07",
+        "ev_share": 0.1459,
+        "numerator": 9840.0,
+        "denominator": 67431.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-08",
+        "ev_share": 0.1767,
+        "numerator": 10891.0,
+        "denominator": 61632.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-09",
+        "ev_share": 0.1807,
+        "numerator": 10931.0,
+        "denominator": 60479.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-10",
+        "ev_share": 0.099,
+        "numerator": 11369.0,
+        "denominator": 114783.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-11",
+        "ev_share": 0.1002,
+        "numerator": 8907.0,
+        "denominator": 88934.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-12",
+        "ev_share": 0.1359,
+        "numerator": 7229.0,
+        "denominator": 53189.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-01",
+        "ev_share": 0.0879,
+        "numerator": 7501.0,
+        "denominator": 85342.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-02",
+        "ev_share": 0.0893,
+        "numerator": 5472.0,
+        "denominator": 61259.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-03",
+        "ev_share": 0.1162,
+        "numerator": 8213.0,
+        "denominator": 70698.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-04",
+        "ev_share": 0.1215,
+        "numerator": 8273.0,
+        "denominator": 68064.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-05",
+        "ev_share": 0.1373,
+        "numerator": 9583.0,
+        "denominator": 69801.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-06",
+        "ev_share": 0.1514,
+        "numerator": 10590.0,
+        "denominator": 69953.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-07",
+        "ev_share": 0.1508,
+        "numerator": 11370.0,
+        "denominator": 75373.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-08",
+        "ev_share": 0.1591,
+        "numerator": 11651.0,
+        "denominator": 73239.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-09",
+        "ev_share": 0.1786,
+        "numerator": 14989.0,
+        "denominator": 83905.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-10",
+        "ev_share": 0.1557,
+        "numerator": 14218.0,
+        "denominator": 91338.0,
+        "verified": true
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-11",
+        "ev_share": 0.0999,
+        "numerator": 11373.0,
+        "denominator": 113841.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-01",
+        "ev_share": 0.0866,
+        "numerator": 14458.0,
+        "denominator": 166925.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-02",
+        "ev_share": 0.0928,
+        "numerator": 14398.0,
+        "denominator": 155153.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-03",
+        "ev_share": 0.1518,
+        "numerator": 26086.0,
+        "denominator": 171807.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-04",
+        "ev_share": 0.0606,
+        "numerator": 8762.0,
+        "denominator": 144525.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-05",
+        "ev_share": 0.0737,
+        "numerator": 11431.0,
+        "denominator": 155039.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-06",
+        "ev_share": 0.0823,
+        "numerator": 12375.0,
+        "denominator": 150402.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-07",
+        "ev_share": 0.1071,
+        "numerator": 14759.0,
+        "denominator": 137833.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-08",
+        "ev_share": 0.0881,
+        "numerator": 14491.0,
+        "denominator": 164489.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-09",
+        "ev_share": 0.1074,
+        "numerator": 14557.0,
+        "denominator": 135523.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-10",
+        "ev_share": 0.1035,
+        "numerator": 20740.0,
+        "denominator": 200297.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-11",
+        "ev_share": 0.0887,
+        "numerator": 16083.0,
+        "denominator": 181393.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-12",
+        "ev_share": 0.0993,
+        "numerator": 11091.0,
+        "denominator": 111717.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-01",
+        "ev_share": 0.0989,
+        "numerator": 16893.0,
+        "denominator": 170744.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-02",
+        "ev_share": 0.0953,
+        "numerator": 12440.0,
+        "denominator": 130553.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-03",
+        "ev_share": 0.1296,
+        "numerator": 20385.0,
+        "denominator": 157349.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-04",
+        "ev_share": 0.0982,
+        "numerator": 14390.0,
+        "denominator": 146560.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-05",
+        "ev_share": 0.1059,
+        "numerator": 15820.0,
+        "denominator": 149354.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-06",
+        "ev_share": 0.1148,
+        "numerator": 16325.0,
+        "denominator": 142255.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-07",
+        "ev_share": 0.1173,
+        "numerator": 15799.0,
+        "denominator": 134665.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-08",
+        "ev_share": 0.1163,
+        "numerator": 18983.0,
+        "denominator": 163250.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-09",
+        "ev_share": 0.1299,
+        "numerator": 17939.0,
+        "denominator": 138064.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-10",
+        "ev_share": 0.0875,
+        "numerator": 22360.0,
+        "denominator": 255529.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-11",
+        "ev_share": 0.0975,
+        "numerator": 17568.0,
+        "denominator": 180183.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-12",
+        "ev_share": 0.1135,
+        "numerator": 14790.0,
+        "denominator": 130333.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-01",
+        "ev_share": 0.103,
+        "numerator": 20146.0,
+        "denominator": 195552.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-02",
+        "ev_share": 0.1057,
+        "numerator": 17796.0,
+        "denominator": 168315.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-03",
+        "ev_share": 0.1471,
+        "numerator": 29675.0,
+        "denominator": 201707.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-04",
+        "ev_share": 0.1376,
+        "numerator": 25376.0,
+        "denominator": 184400.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-05",
+        "ev_share": 0.1432,
+        "numerator": 24790.0,
+        "denominator": 173117.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-06",
+        "ev_share": 0.1513,
+        "numerator": 28417.0,
+        "denominator": 187844.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-07",
+        "ev_share": 0.1613,
+        "numerator": 29819.0,
+        "denominator": 184891.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-08",
+        "ev_share": 0.1462,
+        "numerator": 27417.0,
+        "denominator": 187561.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-09",
+        "ev_share": 0.1588,
+        "numerator": 29230.0,
+        "denominator": 184077.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-10",
+        "ev_share": 0.1317,
+        "numerator": 28578.0,
+        "denominator": 216959.0,
+        "verified": true
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-11",
+        "ev_share": 0.1209,
+        "numerator": 26836.0,
+        "denominator": 221895.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-01",
+        "ev_share": 0.0744,
+        "numerator": 18891.0,
+        "denominator": 253895.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-02",
+        "ev_share": 0.0846,
+        "numerator": 18025.0,
+        "denominator": 213100.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-03",
+        "ev_share": 0.1365,
+        "numerator": 29983.0,
+        "denominator": 219663.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-04",
+        "ev_share": 0.058,
+        "numerator": 14256.0,
+        "denominator": 245618.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-05",
+        "ev_share": 0.0684,
+        "numerator": 15317.0,
+        "denominator": 223938.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-06",
+        "ev_share": 0.0796,
+        "numerator": 15274.0,
+        "denominator": 191900.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-07",
+        "ev_share": 0.1017,
+        "numerator": 20887.0,
+        "denominator": 205304.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-08",
+        "ev_share": 0.0834,
+        "numerator": 16797.0,
+        "denominator": 201457.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-09",
+        "ev_share": 0.0925,
+        "numerator": 18175.0,
+        "denominator": 196541.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-10",
+        "ev_share": 0.0895,
+        "numerator": 32590.0,
+        "denominator": 363999.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-11",
+        "ev_share": 0.0716,
+        "numerator": 23736.0,
+        "denominator": 331470.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-12",
+        "ev_share": 0.0788,
+        "numerator": 17856.0,
+        "denominator": 226663.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-01",
+        "ev_share": 0.0772,
+        "numerator": 22236.0,
+        "denominator": 287951.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-02",
+        "ev_share": 0.0796,
+        "numerator": 15674.0,
+        "denominator": 196959.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-03",
+        "ev_share": 0.1261,
+        "numerator": 33477.0,
+        "denominator": 265477.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-04",
+        "ev_share": 0.0712,
+        "numerator": 19652.0,
+        "denominator": 275905.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-05",
+        "ev_share": 0.0862,
+        "numerator": 19703.0,
+        "denominator": 228621.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-06",
+        "ev_share": 0.0932,
+        "numerator": 20275.0,
+        "denominator": 217512.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-07",
+        "ev_share": 0.0891,
+        "numerator": 20573.0,
+        "denominator": 231008.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-08",
+        "ev_share": 0.0947,
+        "numerator": 22578.0,
+        "denominator": 238445.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-09",
+        "ev_share": 0.0952,
+        "numerator": 19924.0,
+        "denominator": 209246.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-10",
+        "ev_share": 0.0683,
+        "numerator": 30501.0,
+        "denominator": 446629.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-11",
+        "ev_share": 0.0561,
+        "numerator": 22739.0,
+        "denominator": 405637.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-12",
+        "ev_share": 0.0725,
+        "numerator": 19218.0,
+        "denominator": 264909.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-01",
+        "ev_share": 0.074,
+        "numerator": 25176.0,
+        "denominator": 340310.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-02",
+        "ev_share": 0.0752,
+        "numerator": 20247.0,
+        "denominator": 269320.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-03",
+        "ev_share": 0.1159,
+        "numerator": 38391.0,
+        "denominator": 331196.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-04",
+        "ev_share": 0.0998,
+        "numerator": 30023.0,
+        "denominator": 300893.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-05",
+        "ev_share": 0.1143,
+        "numerator": 28810.0,
+        "denominator": 252060.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-06",
+        "ev_share": 0.1346,
+        "numerator": 35188.0,
+        "denominator": 261367.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-07",
+        "ev_share": 0.1336,
+        "numerator": 36868.0,
+        "denominator": 275878.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-08",
+        "ev_share": 0.1198,
+        "numerator": 32000.0,
+        "denominator": 267054.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-09",
+        "ev_share": 0.1302,
+        "numerator": 39274.0,
+        "denominator": 301698.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-10",
+        "ev_share": 0.1142,
+        "numerator": 42396.0,
+        "denominator": 371342.0,
+        "verified": true
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-11",
+        "ev_share": 0.105,
+        "numerator": 42840.0,
+        "denominator": 408188.0,
+        "verified": true
+      }
+    ],
     "monthly_series": [
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2024-01",
-        "count": 6135,
+        "count": 7601,
         "mom_growth": null
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2024-02",
-        "count": 5214,
-        "mom_growth": -0.1501
+        "count": 5650,
+        "mom_growth": -0.2567
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2024-03",
-        "count": 9428,
-        "mom_growth": 0.8082
+        "count": 10876,
+        "mom_growth": 0.925
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2024-04",
-        "count": 3490,
-        "mom_growth": -0.6298
+        "count": 5331,
+        "mom_growth": -0.5098
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2024-05",
-        "count": 4919,
-        "mom_growth": 0.4095
+        "count": 5739,
+        "mom_growth": 0.0765
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2024-06",
-        "count": 4631,
-        "mom_growth": -0.0585
+        "count": 5087,
+        "mom_growth": -0.1136
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2024-07",
-        "count": 5754,
-        "mom_growth": 0.2425
+        "count": 7922,
+        "mom_growth": 0.5573
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2024-08",
-        "count": 5486,
-        "mom_growth": -0.0466
+        "count": 5599,
+        "mom_growth": -0.2932
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2024-09",
-        "count": 7724,
-        "mom_growth": 0.4079
+        "count": 5395,
+        "mom_growth": -0.0364
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2024-10",
-        "count": 9561,
-        "mom_growth": 0.2378
+        "count": 7171,
+        "mom_growth": 0.3292
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2024-11",
-        "count": 7800,
-        "mom_growth": -0.1842
+        "count": 7097,
+        "mom_growth": -0.0103
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2024-12",
-        "count": 8779,
-        "mom_growth": 0.1255
+        "count": 6919,
+        "mom_growth": -0.0251
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2025-01",
-        "count": 9940,
-        "mom_growth": 0.1322
+        "count": 8570,
+        "mom_growth": 0.2386
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2025-02",
-        "count": 8679,
-        "mom_growth": -0.1269
+        "count": 8224,
+        "mom_growth": -0.0404
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2025-03",
-        "count": 9955,
-        "mom_growth": 0.147
+        "count": 10501,
+        "mom_growth": 0.2769
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2025-04",
-        "count": 7881,
-        "mom_growth": -0.2083
+        "count": 8702,
+        "mom_growth": -0.1713
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2025-05",
-        "count": 8795,
-        "mom_growth": 0.116
+        "count": 10153,
+        "mom_growth": 0.1667
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2025-06",
-        "count": 8004,
-        "mom_growth": -0.0899
+        "count": 8439,
+        "mom_growth": -0.1688
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2025-07",
-        "count": 8206,
-        "mom_growth": 0.0252
+        "count": 9840,
+        "mom_growth": 0.166
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2025-08",
-        "count": 8811,
+        "count": 10891,
+        "mom_growth": 0.1068
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-09",
+        "count": 10931,
+        "mom_growth": 0.0037
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-10",
+        "count": 11369,
+        "mom_growth": 0.0401
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-11",
+        "count": 8907,
+        "mom_growth": -0.2166
+      },
+      {
+        "state": "Delhi",
+        "month": "2025-12",
+        "count": 7229,
+        "mom_growth": -0.1884
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-01",
+        "count": 7501,
+        "mom_growth": 0.0376
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-02",
+        "count": 5472,
+        "mom_growth": -0.2705
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-03",
+        "count": 8213,
+        "mom_growth": 0.5009
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-04",
+        "count": 8273,
+        "mom_growth": 0.0073
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-05",
+        "count": 9583,
+        "mom_growth": 0.1583
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-06",
+        "count": 10590,
+        "mom_growth": 0.1051
+      },
+      {
+        "state": "Delhi",
+        "month": "2026-07",
+        "count": 11370,
         "mom_growth": 0.0737
       },
       {
-        "state": "DL+KA+MH",
-        "month": "2025-09",
-        "count": 9212,
-        "mom_growth": 0.0455
-      },
-      {
-        "state": "DL+KA+MH",
-        "month": "2025-10",
-        "count": 9162,
-        "mom_growth": -0.0054
-      },
-      {
-        "state": "DL+KA+MH",
-        "month": "2025-11",
-        "count": 8289,
-        "mom_growth": -0.0953
-      },
-      {
-        "state": "DL+KA+MH",
-        "month": "2025-12",
-        "count": 6794,
-        "mom_growth": -0.1804
-      },
-      {
-        "state": "DL+KA+MH",
-        "month": "2026-01",
-        "count": 5541,
-        "mom_growth": -0.1844
-      },
-      {
-        "state": "DL+KA+MH",
-        "month": "2026-02",
-        "count": 4885,
-        "mom_growth": -0.1184
-      },
-      {
-        "state": "DL+KA+MH",
-        "month": "2026-03",
-        "count": 5385,
-        "mom_growth": 0.1024
-      },
-      {
-        "state": "DL+KA+MH",
-        "month": "2026-04",
-        "count": 6360,
-        "mom_growth": 0.1811
-      },
-      {
-        "state": "DL+KA+MH",
-        "month": "2026-05",
-        "count": 6647,
-        "mom_growth": 0.0451
-      },
-      {
-        "state": "DL+KA+MH",
-        "month": "2026-06",
-        "count": 7866,
-        "mom_growth": 0.1834
-      },
-      {
-        "state": "DL+KA+MH",
-        "month": "2026-07",
-        "count": 9178,
-        "mom_growth": 0.1668
-      },
-      {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2026-08",
-        "count": 9940,
-        "mom_growth": 0.083
+        "count": 11651,
+        "mom_growth": 0.0247
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2026-09",
-        "count": 12198,
-        "mom_growth": 0.2272
+        "count": 14989,
+        "mom_growth": 0.2865
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2026-10",
-        "count": 10694,
-        "mom_growth": -0.1233
+        "count": 14218,
+        "mom_growth": -0.0514
       },
       {
-        "state": "DL+KA+MH",
+        "state": "Delhi",
         "month": "2026-11",
-        "count": 8002,
-        "mom_growth": -0.2517
+        "count": 11373,
+        "mom_growth": -0.2001
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-01",
+        "count": 14458,
+        "mom_growth": null
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-02",
+        "count": 14398,
+        "mom_growth": -0.0041
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-03",
+        "count": 26086,
+        "mom_growth": 0.8118
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-04",
+        "count": 8762,
+        "mom_growth": -0.6641
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-05",
+        "count": 11431,
+        "mom_growth": 0.3046
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-06",
+        "count": 12375,
+        "mom_growth": 0.0826
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-07",
+        "count": 14759,
+        "mom_growth": 0.1926
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-08",
+        "count": 14491,
+        "mom_growth": -0.0182
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-09",
+        "count": 14557,
+        "mom_growth": 0.0046
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-10",
+        "count": 20740,
+        "mom_growth": 0.4247
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-11",
+        "count": 16083,
+        "mom_growth": -0.2245
+      },
+      {
+        "state": "Karnataka",
+        "month": "2024-12",
+        "count": 11091,
+        "mom_growth": -0.3104
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-01",
+        "count": 16893,
+        "mom_growth": 0.5231
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-02",
+        "count": 12440,
+        "mom_growth": -0.2636
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-03",
+        "count": 20385,
+        "mom_growth": 0.6387
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-04",
+        "count": 14390,
+        "mom_growth": -0.2941
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-05",
+        "count": 15820,
+        "mom_growth": 0.0994
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-06",
+        "count": 16325,
+        "mom_growth": 0.0319
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-07",
+        "count": 15799,
+        "mom_growth": -0.0322
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-08",
+        "count": 18983,
+        "mom_growth": 0.2015
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-09",
+        "count": 17939,
+        "mom_growth": -0.055
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-10",
+        "count": 22360,
+        "mom_growth": 0.2464
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-11",
+        "count": 17568,
+        "mom_growth": -0.2143
+      },
+      {
+        "state": "Karnataka",
+        "month": "2025-12",
+        "count": 14790,
+        "mom_growth": -0.1581
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-01",
+        "count": 20146,
+        "mom_growth": 0.3621
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-02",
+        "count": 17796,
+        "mom_growth": -0.1166
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-03",
+        "count": 29675,
+        "mom_growth": 0.6675
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-04",
+        "count": 25376,
+        "mom_growth": -0.1449
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-05",
+        "count": 24790,
+        "mom_growth": -0.0231
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-06",
+        "count": 28417,
+        "mom_growth": 0.1463
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-07",
+        "count": 29819,
+        "mom_growth": 0.0493
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-08",
+        "count": 27417,
+        "mom_growth": -0.0806
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-09",
+        "count": 29230,
+        "mom_growth": 0.0661
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-10",
+        "count": 28578,
+        "mom_growth": -0.0223
+      },
+      {
+        "state": "Karnataka",
+        "month": "2026-11",
+        "count": 26836,
+        "mom_growth": -0.061
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-01",
+        "count": 18891,
+        "mom_growth": null
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-02",
+        "count": 18025,
+        "mom_growth": -0.0458
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-03",
+        "count": 29983,
+        "mom_growth": 0.6634
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-04",
+        "count": 14256,
+        "mom_growth": -0.5245
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-05",
+        "count": 15317,
+        "mom_growth": 0.0744
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-06",
+        "count": 15274,
+        "mom_growth": -0.0028
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-07",
+        "count": 20887,
+        "mom_growth": 0.3675
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-08",
+        "count": 16797,
+        "mom_growth": -0.1958
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-09",
+        "count": 18175,
+        "mom_growth": 0.082
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-10",
+        "count": 32590,
+        "mom_growth": 0.7931
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-11",
+        "count": 23736,
+        "mom_growth": -0.2717
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2024-12",
+        "count": 17856,
+        "mom_growth": -0.2477
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-01",
+        "count": 22236,
+        "mom_growth": 0.2453
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-02",
+        "count": 15674,
+        "mom_growth": -0.2951
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-03",
+        "count": 33477,
+        "mom_growth": 1.1358
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-04",
+        "count": 19652,
+        "mom_growth": -0.413
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-05",
+        "count": 19703,
+        "mom_growth": 0.0026
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-06",
+        "count": 20275,
+        "mom_growth": 0.029
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-07",
+        "count": 20573,
+        "mom_growth": 0.0147
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-08",
+        "count": 22578,
+        "mom_growth": 0.0975
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-09",
+        "count": 19924,
+        "mom_growth": -0.1175
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-10",
+        "count": 30501,
+        "mom_growth": 0.5309
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-11",
+        "count": 22739,
+        "mom_growth": -0.2545
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2025-12",
+        "count": 19218,
+        "mom_growth": -0.1548
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-01",
+        "count": 25176,
+        "mom_growth": 0.31
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-02",
+        "count": 20247,
+        "mom_growth": -0.1958
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-03",
+        "count": 38391,
+        "mom_growth": 0.8961
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-04",
+        "count": 30023,
+        "mom_growth": -0.218
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-05",
+        "count": 28810,
+        "mom_growth": -0.0404
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-06",
+        "count": 35188,
+        "mom_growth": 0.2214
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-07",
+        "count": 36868,
+        "mom_growth": 0.0477
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-08",
+        "count": 32000,
+        "mom_growth": -0.132
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-09",
+        "count": 39274,
+        "mom_growth": 0.2273
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-10",
+        "count": 42396,
+        "mom_growth": 0.0795
+      },
+      {
+        "state": "Maharashtra",
+        "month": "2026-11",
+        "count": 42840,
+        "mom_growth": 0.0105
       }
     ],
     "ev_by_fuel_year": {
       "ELECTRIC(BOV)": {
-        "2024": 70075,
-        "2025": 51582,
-        "2026": 9840
+        "2024": 351375,
+        "2025": 123578,
+        "2026": 59599
       },
       "PURE EV": {
-        "2024": 8846,
-        "2025": 52146,
-        "2026": 76856
+        "2024": 150030,
+        "2025": 460420,
+        "2026": 712927
       }
     }
   },

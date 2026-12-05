@@ -24,6 +24,11 @@ data/raw/*.xls
 # the day of the pull. They are committed so that every figure in the note can be re-derived.
 !data/raw/vahan_*.csv
 
+# Working copies of portal exports the user downloaded by hand. The versions that the
+# pipeline reads live in data/raw/ with manifest rows; these are duplicates and are kept
+# on disk only.
+data/Req data/
+
 # Rendered artefacts: regenerate from source rather than committing binaries.
 # The deck is authored in PowerPoint, so that binary is the source and is committed;
 # only its PDF render is ignored.

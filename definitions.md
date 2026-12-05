@@ -77,8 +77,9 @@ mapped to `3W_goods` and the choice is flagged in the QA log, because it changes
 passenger-3W series materially.
 
 A `Fuel` x `Month Wise` export from the public report form has exactly one row per fuel and one
-column per month, so there is no category to map. Those rows are `ALL`, and `EV share` is
-unavailable from that export because it has no all-fuel denominator either.
+column per month, so there is no category to map. Those rows are `ALL`. EV share is available only
+when the pull was made with the fuel filters blank, because that is the only pull that carries a
+denominator.
 
 ---
 
@@ -104,12 +105,16 @@ misleading in the other direction. `04_build_note.py` enforces this.
 
 | Metric | Numerator | Denominator |
 |---|---|---|
-| EV share of new registrations | BEV registrations | All-fuel registrations, same state × month × category |
+| EV share of new registrations | BEV registrations | All fuelled registrations, same state x month x category. `NOT APPLICABLE` is excluded; hybrids stay in. |
 | Public chargers per 100 EVs | Cumulative public charging **stations** | Cumulative BEV registrations (stock basis) |
-| Monthly growth | BEV registrations, month *m* | BEV registrations, month *m−1* |
+| Monthly growth | BEV registrations, month *m* | BEV registrations, month *m-1* |
 
-A per-capita rate is not defined. The pull carries no state dimension, and a flow series cannot be
-turned into a stock without a complete registration history.
+The pulls are made with Status = All, so a vehicle counts in its registration month even if its RC
+was later cancelled, scrapped or de-registered. Active would make the historical series shrink every
+time a vehicle left the fleet, which is not a flow measure.
+
+A per-capita rate is not defined. A flow series cannot be turned into a stock without a complete
+registration history, and the pull gives registrations, not vehicles on road.
 
 ---
 
