@@ -1,7 +1,7 @@
 parameter,unit,ev_value,cng_value,source_id,basis,note
 ex_showroom_price,INR,350000,265000,,assumption,L5M passenger e-3W vs CNG 3W. Replace with OEM list price before publishing. Verify on the OEM site.
 state_purchase_incentive_delhi,INR,50000,0,S013,primary,"Clause 4.3.1, year 1 of the Delhi policy. Steps down to 40000 in year 2 and 30000 in year 3."
-state_purchase_incentive_maharashtra,INR,30000,0,S002,primary,"Up to Rs 30,000 for e-3W passenger under the Maharashtra 2025 policy."
+state_purchase_incentive_maharashtra,INR,30000,0,S016,primary,"Up to Rs 30,000 for L5M e-3W passenger under the Maharashtra 2025 policy, clause 4.1 Table 2."
 road_tax,INR,0,3500,S013,primary,Delhi clause 4.7.1 grants 100% road tax exemption to EVs. CNG value is an assumption.
 registration_fee,INR,0,600,S013,primary,Delhi clause 4.7.1. CNG value is an assumption.
 insurance_annual,INR,14000,12000,,assumption,Third-party plus own damage. Varies by operator and claim history.

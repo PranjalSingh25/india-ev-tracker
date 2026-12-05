@@ -1,10 +1,10 @@
 # Delhi is closing the three-wheeler market and nobody has claimed the subsidy
 
-**A tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.8.0.**
+**A tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.8.1.**
 
-23 policy measures in three states, read from the gazette notification, Government Resolution, Government Order or policy document. Delhi's rows carry clause references; the Maharashtra rows cite S002 and the Karnataka rows cite the Government Order of 11 February 2025. 11 charging observations. 6 incentive-uptake rows. Battery electric vehicles only.
+23 policy measures in three states, read from the gazette notification, Government Resolution, Government Order or policy document. Delhi's rows carry clause references; the Maharashtra rows cite S016 and the Karnataka rows cite the Government Order of 11 February 2025. 11 charging observations. 6 incentive-uptake rows. Battery electric vehicles only.
 
-Definitions were fixed before any data was pulled. 18 data, mapping and policy issues are logged in `qa_log.csv`, and 6 of them are still open and named at the end of this note. Figures below are generated from the repository by script unless the sentence names a source.
+Definitions were fixed before any data was pulled. 18 data, mapping and policy issues are logged in `qa_log.csv`, and 5 of them are still open and named at the end of this note. Figures below are generated from the repository by script unless the sentence names a source.
 
 **Registrations:** 3,570 rows, 2024-01 to 2026-11. 35 months of registration data from three states. Every row traces to the raw export. 3 states over 35 months supports a within-state before-and-after comparison but not a controlled one. The two battery-electric labels swap over the series: ELECTRIC(BOV) ran 3,51,375 in 2024 and 59,599 in 2026 to November, while PURE EV ran 1,50,030 and 7,12,927. Either label alone would show a collapse or a boom that belongs to the label, so both are counted and the overlap is QA-018.
 
@@ -36,7 +36,7 @@ A purchase incentive lowers the price of a vehicle this year. A registration man
 
 Other instruments are eligibility rules, road-tax and registration-fee exemptions, scrapping incentives, charging provisions and headline targets. Each row sums to its measure count.
 
-*Source: `data/seed/policy_seed.csv`. Delhi's rows carry clause references to S013. The Maharashtra rows cite S002. All three Karnataka rows cite S003, the Government Order of 11 February 2025, which was retrieved and read. S004, a press note on the same policy, is retained as a secondary source.*
+*Source: `data/seed/policy_seed.csv`. Delhi's rows carry clause references to S013. The Maharashtra rows cite S016, the Government Resolution of 23 May 2025, which was retrieved and read on 5 December 2026. All three Karnataka rows cite S003, the Government Order of 11 February 2025, which was retrieved and read. S004, a press note on the same policy, is retained as a secondary source.*
 
 ---
 
@@ -117,7 +117,6 @@ The costs that sit outside the sticker price are the finance on the rest of the 
 
 - **QA-004**: National public charging infrastructure is reported as 29,151 stations in December 2025, 52,718 stations in July 2026 and 67,657 charging points in August 2026. OPEN - seek both replies and compare their footnotes.
 - **QA-005**: Karnataka public charging stations reported as 5,403 in February 2025 and 6,805 on 31 March 2026. OPEN.
-- **QA-010**: Maharashtra policy outlay reported as Rs 1,993 crore and Rs 1,995 crore. OPEN - obtain the GR PDF.
 - **QA-014**: Zero e-auto purchase subsidy applications five months after a Rs 50,000 incentive opened, against 12,584 e-2W claims. OPEN - locate the Transport Department incentive dashboard.
 - **QA-015**: State-level charger and battery-swapping counts are logged under S005, but the S005 page reports national totals only. OPEN - retrieve the state-wise charging and swapping reply.
 - **QA-018**: VAHAN reports two battery-electric labels, ELECTRIC(BOV) and PURE EV, and both carry a count in 33 of the 35 months in the live pull. OPEN - establish whether the two labels overlap.

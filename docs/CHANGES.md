@@ -1,0 +1,338 @@
+# Detailed change record
+
+This file is the engineering record for the changes that took the tracker from v0.7.2 to v0.8.1.
+`CHANGELOG.md` holds the short, dated entries. This file holds the detail that would otherwise sit
+in commit messages and chat: what was pulled, what the parser does, which figures moved, and what
+was checked before the changes were pushed.
+
+It covers two releases.
+
+| Release | Date | Main change |
+|---|---|---|
+| v0.8.0 | 2026-12-04 | Three single-state all-fuel VAHAN pulls, a real per-state EV share, and the parser work that made them load |
+| v0.8.1 | 2026-12-05 | The Maharashtra Government Resolution retrieved and read, closing the last unread instrument in the policy matrix |
+
+The deck did not change. It stays at v0.6.2 by the author's decision.
+
+---
+
+## v0.8.1: the Maharashtra Government Resolution
+
+### What was retrieved
+
+The Transport Department site lists three documents under the 2025 EV policy. The one that matters
+for the policy matrix is the Government Resolution itself:
+
+| Field | Value |
+|---|---|
+| Source ID | S016 |
+| Title | Maharashtra Electric Vehicle Policy-2025, Government Resolution No. MVR-0125/C.R.13/Tra-2 |
+| Publisher | Home Department, Government of Maharashtra |
+| Document date | 23 May 2025 |
+| Access date | 5 December 2026 |
+| File | `data/raw/maharashtra_ev_policy_20250523.pdf` |
+| URL | https://transport.maharashtra.gov.in/Site/Upload/GR/EV%20Policy%202025%20dated%2023-05-2025.pdf |
+
+The PDF is 25 pages, with Marathi and English versions of the same resolution. The English text
+was extracted and read in full.
+
+### What the GR settles
+
+| Question | The GR says | Consequence |
+|---|---|---|
+| Policy period | 1 April 2025 to 31 March 2030 | The 1 April 2025 effective date is in the instrument, so it is retrospective on purpose rather than by inference |
+| Notification date | 23 May 2025 | Unchanged from the date already recorded |
+| Total outlay | No total is stated | Neither Rs 1,993 crore nor Rs 1,995 crore appears in the document |
+| Demand incentives | Table 2 under clause 4.1 | Amounts and caps can now be quoted with a clause |
+| Tax treatment | Motor vehicle tax exemption and registration fee exemption under 4.1(2) and (3) | The row can cite the operative paragraphs |
+| Toll waiver | 4.2(1), naming the Mumbai-Pune Expressway, Samruddhi Mahamarg and Atal Setu | The row now names the roads rather than saying "key expressways" |
+| Charging support | 4.3(1) and (2) with Table 3 | VGF rates and caps can be stated precisely |
+| Targets | Table 1 under clause 3 | Segment targets can replace the headline number |
+
+### What changed in the policy matrix
+
+All seven Maharashtra rows moved from S002, a MahaPreit summary, to S016, the GR. Each row now
+carries a clause reference. Three rows also changed their content.
+
+| Row | Before | After |
+|---|---|---|
+| 2W purchase | Up to Rs 10,000, no clause | S016, 4.1 Table 2, with the 10 percent rate, 1 lakh vehicle cap and Rs 10,000 cap |
+| 3W passenger purchase | Up to Rs 30,000, no clause | S016, 4.1 Table 2, with the 10 percent rate and 15,000 vehicle cap |
+| 4W car purchase | "Rs 1.5 lakh to Rs 2 lakh", note said "bands by price" | S016, 4.1 Table 2. Rs 1.5 lakh for non-transport cars at 10 percent and Rs 2 lakh for transport cars at 15 percent |
+| Bus purchase | Up to Rs 20 lakh, no clause | S016, 4.1 Table 2, with the STU and non-STU split |
+| Road tax | 100 percent exemption, no clause | S016, 4.1(2) and (3) for tax and registration fee, 4.2(1) for toll |
+| Target | 30 percent headline, no clause | S016, 3 and Table 1, with the segment targets |
+| Charging | 25 km interval and "VGF up to 15 percent", no clause | S016, 4.3(1) and (2) with Table 3, including the Rs 5 lakh and Rs 10 lakh caps and the station counts |
+
+The 4W correction matters because the old note attached the two amounts to a price band. The GR
+attaches them to the transport category. A reader using the old row would have applied the wrong
+incentive to a private car.
+
+### QA-010
+
+The issue had two parts.
+
+1. An outlay reported as Rs 1,993 crore in one outlet and Rs 1,995 crore in another.
+2. An effective date of 1 April 2025, seven weeks before the 23 May 2025 GR.
+
+The GR closes the second part directly: it states the period as 1 April 2025 to 31 March 2030. For
+the first part, a full-text search finds no total outlay, no crore figure and no budget line. The
+two outlay figures are secondary reports of the April 2025 cabinet decision, and the instrument is
+silent on them.
+
+QA-010 is closed as "record as not stated". That is the same treatment QA-003 received when the
+Delhi gazette was found to contain no total. Choosing one of the two secondary figures would
+attribute a number to a document that does not contain it.
+
+### Related updates
+
+- S002 is now typed secondary and is used only as a cross-check. Its notes point to S016.
+- `data/seed/tco_inputs.csv` cites S016 for the Maharashtra 3W purchase incentive.
+- `docs/ecosystem_map.md` cites S016 for every Maharashtra policy hook.
+- `data/raw/MANIFEST.csv` has a row for the PDF, with the source ID, document date and access date.
+- The note builder prints S016 in the policy section and records the 5 December 2026 access in the
+  source sentence.
+
+---
+
+## v0.8.0: per-state VAHAN pulls and EV share
+
+### Why the old data could not support a share
+
+The first live pull, taken 2 December 2026, had three defects that no parser could fix:
+
+1. It combined Delhi, Karnataka and Maharashtra in one table with no state column.
+2. It was titled Type (Transport), so private vehicles were outside it.
+3. Every fossil fuel was zero, so it contained no denominator.
+
+The old note could plot 35 months of registrations, but it could not say what share of new
+vehicles were electric in any state. A share computed from that file would have divided electric
+rows by electric rows and produced a meaningless number.
+
+### What was pulled
+
+Three single-state exports were taken on 4 December 2026, one per state, with the filters set as
+follows.
+
+| Field | Setting |
+|---|---|
+| State | one state per export |
+| Status | All |
+| Fuel | blank |
+| EV Type | blank |
+| Type | blank |
+| X-Axis | Month Wise |
+| Y-Axis | Fuel |
+
+The three files are:
+
+| File | State | Rows after cleaning |
+|---|---|---|
+| `data/raw/vahan_delhi_20261204_allfuel.csv` | Delhi | part of 3,570 |
+| `data/raw/vahan_karnataka_20261204_allfuel.csv` | Karnataka | part of 3,570 |
+| `data/raw/vahan_maharashtra_20261204_allfuel.csv` | Maharashtra | part of 3,570 |
+
+Each file carries 34 fuel labels for 2024-01 to 2026-12. Every fossil fuel is non-zero. December
+2026 is four days long and is dropped as a partial month, leaving 35 months.
+
+Two filters in the portal do not offer the obvious option. Status has no "Registered" value, so
+All is used: a vehicle then counts in its registration month instead of shrinking the history
+when it is scrapped. Type has no "All" value, so it is left blank to cover Transport and
+Non-Transport.
+
+### A fourth file, for one question
+
+`data/raw/diagnostics/vahan_delhi_20261204_byclass_allfuel.csv` is a Fuel x Vehicle Class grid
+for Delhi. It has no month axis, so the cleaner does not read it. It exists to test whether
+ELECTRIC(BOV) and PURE EV divide by vehicle class. They do not. Both labels appear in e-rickshaws,
+two-wheelers, cars and buses.
+
+That rules out a class partition. It does not prove the two labels are additive, so the tracker
+still sums them and keeps QA-018 open.
+
+### What moved out of the way
+
+The 2 December combined pull is now at `data/raw/superseded/vahan_dl-ka-mh_20261202.csv`. The
+cleaner does not read that folder. The manifest records what replaced it and why.
+
+The earlier EV-only per-state files in `data/Req data/` are duplicates of the all-fuel pulls. They
+are kept on disk and excluded from git through `.gitignore`. No pipeline reads them.
+
+### Parser changes
+
+`scripts/01_clean_vahan.py` needed four changes.
+
+| Change | Reason |
+|---|---|
+| Detect both grid orientations | The 4 December pulls came back with months down and fuels across, the transpose of the 2 December file |
+| Parse both month labels | The portal emitted `2024-Jan` in one pull and `2024-01` in another |
+| Treat a missing Type as "not stated" | The new export title no longer names a Type, so the cleaner cannot read the scope from the title |
+| Write `denominator_all_fuel` | The all-fuel pulls now carry fossil rows, so a state-month denominator can be computed |
+
+The denominator is the sum of every fuelled row for the state and month, excluding
+`NOT APPLICABLE`, which is trailer registrations. Strong hybrids and plug-in hybrids stay in the
+denominator because they are fuelled vehicles. They remain outside the EV numerator.
+
+The cleaner also keeps its earlier behaviour: it matches labels against
+`fuel_filter_labels.csv`, flags cells where both battery-electric labels are non-zero, drops the
+portal Total row and column, and dates the cleaning log to the pull rather than the run.
+
+### Metrics and note
+
+`scripts/02_metrics.py` now reads `denominator_all_fuel` when it is present and leaves the share
+blank when it is not. The result is 105 state-month share records, one for each of the three
+states across 35 months.
+
+The note gained a per-state table and prose. The 35-month combined total is no longer reported as
+a single series. Policy dates stay off the chart, and the subtitle says that a movement after a
+date is not evidence that the instrument caused it.
+
+### Registration figures
+
+These are electric registrations, not all registrations. The share column is electric
+registrations divided by all fuelled registrations for the same state and months.
+
+| State | Jan to Nov 2025 | Jan to Nov 2026 | Change | EV share 2025 | EV share 2026 |
+|---|---|---|---|---|---|
+| Delhi | 1,06,527 | 1,13,233 | +6.3% | 13.9% | 13.1% |
+| Karnataka | 1,88,902 | 2,88,080 | +52.5% | 10.7% | 13.7% |
+| Maharashtra | 2,47,332 | 3,71,213 | +50.1% | 8.2% | 11.0% |
+
+Across the three states, January to November 2026 is 7,72,526 electric registrations. The busiest
+month in the series is October 2026 at 85,192.
+
+### QA changes
+
+| Issue | Before v0.8.0 | After v0.8.0 |
+|---|---|---|
+| QA-008 | Open: S008's pure EV definition and vehicle scope unnamed | Closed: the Delhi all-fuel pull gives 10,724 PURE EV for July 2026 against S008's 10,719, so the label and vehicle scope match. The outlet's filter is inferred from the count, not read from the page |
+| QA-017 | Open: one combined transport-only pull | Closed: three single-state all-fuel pulls, state recovered from the filename, petrol and diesel non-zero, share computed per state and month |
+| QA-018 | Open: two labels may overlap | Narrowed: the Delhi vehicle-class diagnostic rules out a split by class. Additivity is still unproven, so the sum stands |
+
+The QA log moved from 18 issues, 10 closed and 8 open at v0.7.2 to 18 issues, 12 closed and 6
+open at v0.8.0, then to 18 issues, 13 closed and 5 open at v0.8.1.
+
+---
+
+## Validation
+
+The following were checked before each push.
+
+### Data shape
+
+| Check | Result |
+|---|---|
+| Clean rows | 3,570 |
+| Fuel labels | 34 |
+| Months | 35, from 2024-01 to 2026-11 |
+| States | Delhi, Karnataka, Maharashtra |
+| Unclassified fuels | 0 |
+| `NOT APPLICABLE` rows | 105, retained and excluded from every total |
+| Overlap-flagged cells | 99 |
+| EV share records | 105 |
+| `denominator_all_fuel` consistency | For every row, the field equals the sum of that state-month's fuelled rows excluding `NOT APPLICABLE`. Zero mismatches |
+
+### Provenance
+
+| Check | Result |
+|---|---|
+| Fossil fuels present in every all-fuel pull | Yes, so each state-month has a denominator |
+| EV-only pull rows match all-fuel rows for shared months | Yes, for example Delhi PURE EV and ELECTRIC(BOV) match exactly, confirming the filter was the only change |
+| S008 match | Delhi PURE EV July 2026 is 10,724 against 10,719 |
+| Manifest coverage | Every raw VAHAN file and the Maharashtra PDF has a row |
+| Superseded file | Moved, not deleted, and excluded from the cleaner's input |
+
+### Gates and audit
+
+| Check | Result |
+|---|---|
+| `python run_all.py` | All four stages pass |
+| Note source gate | Every cited S ID resolves in `sources.csv` |
+| Note verification gate | No unverified row appears without a marker |
+| Repo audit | 22 checks, 0 failures after the v0.8.1 changes |
+| Em and en dashes | 0 files |
+| Relative links | 0 broken |
+
+The audit was updated alongside the data. Its v0.7.2 expectations (1,190 rows, 18 issues with 10
+closed, the old combined totals) would have failed on the new data for the right reason.
+
+---
+
+## Inferences and limits
+
+These are recorded so a later reader does not mistake them for direct observations.
+
+1. **The all-vehicle scope is inferred.** The 4 December export title does not name a Type. The
+   inference rests on the S008 count match and on non-transport fuels being present. The QA log
+   says so.
+2. **The two battery-electric labels are summed.** The Delhi diagnostic shows they are not split
+   by vehicle class. It does not show they are disjoint. Dropping either label would undercount,
+   so the sum is used and the flag stays visible.
+3. **The outlay is not stated.** The Maharashtra GR carries no total. The two secondary figures
+   remain in conflict and no figure is attributed to the GR.
+4. **The newest months are provisional.** VAHAN revises backwards. November 2026 is short of its
+   final count and the size of the revision is not published.
+5. **Registration is not sale and not vehicle on road.** A vehicle registered in Delhi may
+   operate in Haryana. The pull carries no RTO coverage line.
+6. **Policy dates are not causal.** A movement after a date is not evidence that the instrument
+   caused the movement. The note says this where the chart is introduced.
+
+---
+
+## Files changed in these two releases
+
+### Added
+
+- `data/raw/vahan_delhi_20261204_allfuel.csv`
+- `data/raw/vahan_karnataka_20261204_allfuel.csv`
+- `data/raw/vahan_maharashtra_20261204_allfuel.csv`
+- `data/raw/diagnostics/vahan_delhi_20261204_byclass_allfuel.csv`
+- `data/raw/maharashtra_ev_policy_20250523.pdf`
+- `docs/CHANGES.md`, this file
+
+### Moved
+
+- `data/raw/vahan_dl-ka-mh_20261202.csv` to `data/raw/superseded/vahan_dl-ka-mh_20261202.csv`
+
+### Changed
+
+- `scripts/01_clean_vahan.py`
+- `scripts/02_metrics.py`
+- `scripts/04_build_note.py`
+- `data/clean/registrations.csv`
+- `data/clean/cleaning_log.csv`
+- `data/clean/fuel_labels_observed.csv`
+- `data/metrics.json`
+- `data/seed/policy_seed.csv`
+- `data/seed/tco_inputs.csv`
+- `data/raw/MANIFEST.csv`
+- `data/raw/README.md`
+- `sources.csv`
+- `qa_log.csv`
+- `definitions.md`
+- `README.md`
+- `CHANGELOG.md`
+- `deck/README.md`
+- `docs/ecosystem_map.md`
+- `charts/chart1_registrations.png`
+- `note/EV_Note_v1.md`
+- `.gitignore`
+
+The deck binary is unchanged.
+
+---
+
+## What remains
+
+Five QA issues stay open after v0.8.1.
+
+| Issue | Subject | Blocked on |
+|---|---|---|
+| QA-004 | National charging stations and charging points do not reconcile | The originating Parliament replies |
+| QA-005 | Karnataka charging counts reported at two levels | The same replies |
+| QA-014 | Delhi incentive uptake reported as zero | The Transport Department dashboard |
+| QA-015 | State-level charger and swapping counts sit under a national source | The state-wise reply |
+| QA-018 | Additivity of the two battery-electric labels | A VAHAN definition or a vehicle-level extract |
+
+The next action in the README is the Parliament replies behind the charging counts. A field check
+of public chargers in Delhi and a fresh pull after the revision window settles are the other two.

@@ -210,9 +210,10 @@ def build_policy_values(pol: pd.DataFrame) -> dict:
         "scrapping incentives, charging provisions and headline targets. Each row sums to its "
         "measure count.\n\n"
         "*Source: `data/seed/policy_seed.csv`. Delhi's rows carry clause references to S013. The "
-        "Maharashtra rows cite S002. All three Karnataka rows cite S003, the Government Order of "
-        "11 February 2025, which was retrieved and read. S004, a press note on the same "
-        "policy, is retained as a secondary source.*"
+        "Maharashtra rows cite S016, the Government Resolution of 23 May 2025, which was "
+        "retrieved and read on 5 December 2026. All three Karnataka rows cite S003, the "
+        "Government Order of 11 February 2025, which was retrieved and read. S004, a press note "
+        "on the same policy, is retained as a secondary source.*"
     )
 
     return {
@@ -697,12 +698,12 @@ def main() -> int:
         "TITLE_CLAIM": "Delhi is closing the three-wheeler market and nobody has claimed the subsidy",
         "SUBTITLE": (
             "A tracker of EV policy, registrations and charging in Delhi, Maharashtra and "
-            "Karnataka. Version 0.8.0."
+            "Karnataka. Version 0.8.1."
         ),
         "SCOPE_LINE": (
             f"{len(pol)} policy measures in three states, read from the gazette notification, "
             "Government Resolution, Government Order or policy document. Delhi's rows carry "
-            "clause references; the Maharashtra rows cite S002 and the Karnataka rows cite the "
+            "clause references; the Maharashtra rows cite S016 and the Karnataka rows cite the "
             "Government Order of 11 February 2025. "
             f"{len(chg)} charging observations. "
             f"{len(up)} incentive-uptake rows. Battery electric vehicles only."

@@ -34,10 +34,11 @@ which are registered as S013 and S014.
 ## Outstanding on the deck
 
 **Version lag, and it is deliberate.** The deck was built at v0.6.2 and says so on slides 3, 7 and
-9. Slide 3 also states 16 issues logged, 9 closed and 7 open. The repository is at v0.8.0 with 18
-issues, 12 closed and 6 open. Since the deck was built, QA-008 and QA-017 were closed by the
-per-state all-fuel pulls, QA-013 was closed against clause 3.1 and 4.7.1 of the gazette, and QA-018
-was narrowed by the Delhi vehicle-class diagnostic.
+9. Slide 3 also states 16 issues logged, 9 closed and 7 open. The repository is at v0.8.1 with 18
+issues, 13 closed and 5 open. Since the deck was built, QA-008 and QA-017 were closed by the
+per-state all-fuel pulls, QA-010 was closed by the Maharashtra GR, QA-013 was closed against
+clause 3.1 and 4.7.1 of the gazette, and QA-018 was narrowed by the Delhi vehicle-class
+diagnostic.
 
 The deck is final and is not regenerated. Its wording and citations stay as built, so its counts lag
 the repository by design. The note is the source of truth; where the two differ, the note is right.
@@ -50,7 +51,8 @@ The slide is left as built.
 
 If it is ever rebuilt, those three figures and the version strings on slides 3, 7 and 9 are the only
 numbers that need to change. Slide 9's "Next" line should say per-state EV share, since the
-per-state pulls landed at v0.8.0 and "3 states, 24 months" is overtaken.
+per-state pulls landed at v0.8.0 and "3 states, 24 months" is overtaken. The Maharashtra GR landed
+at v0.8.1, so the deck's policy summary also lags the clause-level matrix.
 
 Slides 5 and 6 name publications that `sources.csv` does not hold: Business Today (25 Nov 2026),
 Autocar Pro, The Pioneer (2 Jul 2026), WRI India, and Business Standard (4 Aug 2026). The figures

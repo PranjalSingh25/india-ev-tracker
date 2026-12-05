@@ -4,6 +4,38 @@ All notable changes to the tracker. Format follows Keep a Changelog.
 Every data refresh gets an entry here even when nothing else changes, because the commit history is
 the evidence that the tracker is maintained.
 
+## [0.8.1]: 2026-12-05
+
+The Maharashtra policy rows now rest on the Government Resolution rather than on a summary of
+it. That was the last instrument in the policy matrix that had not been read.
+
+### Added
+- **S016, the Maharashtra GR.** Government Resolution No. MVR-0125/C.R.13/Tra-2 of 23 May 2025,
+  retrieved from the Transport Department site and read on 5 December 2026. It is 25 pages,
+  Marathi and English, and sets the policy period as 1 April 2025 to 31 March 2030.
+- **Clause references for every Maharashtra row.** Demand incentives at 4.1 and Table 2, motor
+  vehicle tax and registration fee at 4.1(2) and (3), toll at 4.2(1), charging VGF at 4.3(1) and
+  (2) with Table 3, and targets at 3 with Table 1. The rows previously carried no clause number.
+- **`data/raw/maharashtra_ev_policy_20250523.pdf`**, with a manifest row, so the instrument is in
+  the repository rather than only on the department's site.
+
+### Fixed
+- **The 4W row no longer calls the bands a price split.** The GR sets Rs 1.5 lakh for
+  non-transport cars at 10 percent of ex-factory cost and Rs 2 lakh for transport cars at 15
+  percent. The row said "Rs 1.5 lakh to Rs 2 lakh" and the note said "bands by price", which is
+  the wrong variable.
+- **The charging row carries the VGF terms.** Up to 15 percent, capped at Rs 5 lakh for 50 to
+  250 kW stations and Rs 10 lakh for high-power stations, for 1,000 and 500 stations.
+- **The target row matches Table 1.** The row now lists the segment targets rather than a
+  general 30 percent headline.
+- **S002 is secondary.** The MahaPreit summary remains as a cross-check. No row cites it.
+
+### Closed
+- **QA-010.** The GR states the retrospective effective date in terms, so that question is
+  settled. It states no total outlay: neither Rs 1,993 crore nor Rs 1,995 crore appears in it.
+  The two figures come from secondary reports of the April 2025 cabinet decision, so the issue
+  closes as "record as not stated" rather than by choosing one.
+
 ## [0.8.0]: 2026-12-04
 
 The registrations are now per state and carry a denominator, so the tracker can compute an EV

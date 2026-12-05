@@ -171,6 +171,11 @@ It has no month axis, is not read by the cleaner, and is used only to test wheth
 battery-electric labels split by vehicle class (QA-018). They do not: both appear in e-rickshaws,
 two-wheelers, cars and buses.
 
+`maharashtra_ev_policy_20250523.pdf` is the Government Resolution behind the Maharashtra policy
+rows. It is source S016, dated 23 May 2025, and states a policy period of 1 April 2025 to 31 March
+2030. It carries no total outlay, so the Rs 1,993 crore and Rs 1,995 crore figures stay as
+secondary reports (QA-010).
+
 The metadata block can be truncated at the start, and the title format changed on 4 December 2026:
 it no longer names a vehicle Type. The scope and years are read from the end of the block, and the
 cleaner logs the title as stating no Type filter. The block still lists every option in every
