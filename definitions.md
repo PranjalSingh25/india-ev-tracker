@@ -143,6 +143,7 @@ QA-006 are closed on that basis.
 |---|---|
 | Public charging station (PCS) | A charging facility accessible to the public, as counted by the reporting ministry. |
 | Charging point | A single charge outlet. One station may hold several points. |
+| EV charger | The unit the 11 August 2026 reply uses for 67,657. It includes 1,139 chargers at battery swapping stations, so it is wider than a public station count. |
 | Fast charger | A DC outlet. "Fast charger suitable for cars" is a narrower count than "fast charger". |
 | Swapping station | A battery-swap point. Not a charger. Never summed with chargers. |
 

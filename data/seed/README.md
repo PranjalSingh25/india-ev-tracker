@@ -7,16 +7,17 @@ unverified with an `[UNVERIFIED]` marker.
 
 | File | What it is | Verification state |
 |---|---|---|
-| `policy_seed.csv` | 23 policy measures across 3 states. Delhi's rows carry clause numbers; the Maharashtra and Karnataka rows cite the source document. | Delhi verified against S013. Karnataka figures are reported from S004 because the S003 PDF was not retrieved. |
+| `policy_seed.csv` | 23 policy measures across 3 states. Delhi's rows carry clause numbers; the Maharashtra and Karnataka rows cite the source document. | All three instruments were retrieved and read: S013, S016 and S003. |
 | `tco_inputs.csv` | 5-year TCO inputs for e-3W vs CNG 3W | Mixed: each row carries `basis` = `primary` or `assumption`. 14 are assumptions. |
-| `charging_seed.csv` | 11 charging observations across 4 counting units | 1 of 11 verified. State-level and swapping rows are flagged in QA-015. |
+| `charging_seed.csv` | 14 charging observations across 4 counting units | 11 of 14 verified against S017, S018, S019 and S021. The three swapping rows stay flagged (QA-015). |
 | `registrations_seed.csv` | 4 Delhi months, Apr to Jul 2026 | 0 of 4 verified. All four are reported by S008, a secondary source whose pure EV definition and vehicle scope are unnamed. |
 | `uptake_seed.csv` | 6 incentive-application counts by segment, as of 26 Nov 2026 | 0 of 6 verified |
 
 ## Replacing seed data
 
 1. `policy_seed.csv` is replaced only by a `data/clean/policy.csv` built from the same primary
-   documents. The Delhi notification is in hand; the Maharashtra GR is still outstanding.
+   documents. All three instruments are in hand: the Delhi gazette, the Maharashtra GR and the
+   Karnataka order.
 2. `tco_inputs.csv` is replaced input by input as each figure is sourced. An input moves from
    `assumption` to `primary` only when a `source_id` is attached.
 3. `charging_seed.csv` and `registrations_seed.csv` are superseded the moment `data/raw/` has a

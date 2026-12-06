@@ -1,18 +1,86 @@
 # Detailed change record
 
-This file is the engineering record for the changes that took the tracker from v0.7.2 to v0.8.1.
+This file is the engineering record for the changes that took the tracker from v0.7.2 to v0.8.2.
 `CHANGELOG.md` holds the short, dated entries. This file holds the detail that would otherwise sit
 in commit messages and chat: what was pulled, what the parser does, which figures moved, and what
 was checked before the changes were pushed.
 
-It covers two releases.
+It covers three releases.
 
 | Release | Date | Main change |
 |---|---|---|
 | v0.8.0 | 2026-12-04 | Three single-state all-fuel VAHAN pulls, a real per-state EV share, and the parser work that made them load |
 | v0.8.1 | 2026-12-05 | The Maharashtra Government Resolution retrieved and read, closing the last unread instrument in the policy matrix |
+| v0.8.2 | 2026-12-05 | The Parliament replies behind the charging counts retrieved and read, with the state rows corrected and two QA issues closed |
 
 The deck did not change. It stays at v0.6.2 by the author's decision.
+
+---
+
+## v0.8.2: the Parliament replies
+
+### What was retrieved
+
+Four Parliament replies, all answered by the Minister of State for Heavy Industries. The PDFs are in
+`data/raw/parliament/`, and each has a register row.
+
+| Source | House | Question | Answered | What it carries |
+|---|---|---|---|---|
+| S017 | Lok Sabha | 2567 | 16 Dec 2025 | 29,151 stations, 8,805 fast and 20,346 slow, with a state annexure |
+| S018 | Lok Sabha | 453 | 21 Jul 2026 | 52,718 stations and 16,561 with a car fast charger, attributed to the BHEL portal |
+| S019 | Lok Sabha | 3760 | 11 Aug 2026 | 67,657 EV chargers as of 7 Aug 2026, including 1,139 at battery swapping stations |
+| S021 | Rajya Sabha | 2333 | 7 Aug 2026 | 52,718 stations as of 29 Jul 2026, per BHEL, with a state annexure |
+
+A fifth source, S020, is the PIB release of 1 August 2025. It gives 29,277 stations on Ministry of
+Power inputs and a state annexure of its own. It is kept because it explains a discrepancy rather
+than adding a series.
+
+### What the replies establish
+
+| Question | Answer |
+|---|---|
+| Are the counts traceable? | Yes. Every national station and charger figure now cites the reply that carries it. |
+| Do 29,151 and 52,718 form a series? | No. The December reply counts installations over five years and names no source. The July reply points at a live BHEL portal and dates its figure to 29 July 2026. Neither defines a station, and the two rest on different collection systems. |
+| Is the jump evidence of construction? | No. The national count also fell from 29,277 in August 2025 to 29,151 in December 2025. The figure moves with the instrument, so a growth rate across the gap would attribute buildings to a change of source. |
+| Is 67,657 stations? | No. The reply calls the unit EV chargers and says 1,139 are at battery swapping stations. It stays in its own unit. |
+
+### State rows corrected
+
+The seed had three state figures dated 2025-12-16 in name only. In fact they mixed two releases.
+
+| State | Old row | Dec 2025 (S017) | Jul 2026 (S021) |
+|---|---|---|---|
+| Delhi | 1,967, undated | 1,957 | 2,370 |
+| Maharashtra | 4,155, undated | 4,166 | 6,985 |
+| Karnataka | 6,805 dated 2026-03-31 | 6,096 | 6,805 |
+
+The old Delhi and Maharashtra values came from the PIB annexure of 1 August 2025. The old Karnataka
+date was wrong: the 6,805 figure is from the 7 August 2026 reply, as on 29 July 2026.
+
+Each state now has two dated station counts, one from the December 2025 annexure and one from the
+July 2026 annexure. The 6,805 row is verified against S021 and no longer carries a flag. The seed
+does not compute a growth rate between the two annexures, because the December reply names no
+source while the July reply says BHEL.
+
+### QA changes
+
+| Issue | Before | After |
+|---|---|---|
+| QA-004 | Open, both station replies unretrieved | Closed. All replies retrieved, different collection systems, no growth rate computed |
+| QA-005 | Open, 5,403 against a misdated 6,805 | Closed. Three dated Karnataka counts traced: 5,403 in February 2025, 6,096 in December 2025 and 6,805 on 29 July 2026 |
+| QA-015 | Open, state charger and swapping rows both untraced | Narrowed. Charger rows verified against S017 and S021; the three swapping rows still have no reply |
+
+The log moves from 18 issues, 13 closed and 5 open to 18 issues, 15 closed and 3 open.
+
+### Note and chart
+
+The charging finding no longer says the difference is unexplained. It says what the two replies
+establish and why they are not a series. The third figure is described as EV chargers rather than
+charging points, because that is the word the reply uses. The chart uses the real as-of dates and
+its annotation names the BHEL portal.
+
+The verification sentence in the note changed from one of eleven rows to eleven of fourteen. The
+remaining three are the battery-swapping counts.
 
 ---
 
@@ -276,10 +344,14 @@ These are recorded so a later reader does not mistake them for direct observatio
    operate in Haryana. The pull carries no RTO coverage line.
 6. **Policy dates are not causal.** A movement after a date is not evidence that the instrument
    caused the movement. The note says this where the chart is introduced.
+7. **The charging counts are not a time series.** The December 2025 and July 2026 station figures
+   come from replies that rest on different collection systems and define neither their unit nor
+   their scope. The July reply dates its figure to 29 July 2026; the December reply gives no count
+   date. The tracker keeps both dates and refuses the growth rate.
 
 ---
 
-## Files changed in these two releases
+## Files changed in these three releases
 
 ### Added
 
@@ -288,6 +360,10 @@ These are recorded so a later reader does not mistake them for direct observatio
 - `data/raw/vahan_maharashtra_20261204_allfuel.csv`
 - `data/raw/diagnostics/vahan_delhi_20261204_byclass_allfuel.csv`
 - `data/raw/maharashtra_ev_policy_20250523.pdf`
+- `data/raw/parliament/lsauq_2567_20251216.pdf`
+- `data/raw/parliament/lsauq_453_20260721.pdf`
+- `data/raw/parliament/lsauq_3760_20260811.pdf`
+- `data/raw/parliament/rsauq_2333_20260807.pdf`
 - `docs/CHANGES.md`, this file
 
 ### Moved
@@ -304,7 +380,9 @@ These are recorded so a later reader does not mistake them for direct observatio
 - `data/clean/fuel_labels_observed.csv`
 - `data/metrics.json`
 - `data/seed/policy_seed.csv`
+- `data/seed/charging_seed.csv`
 - `data/seed/tco_inputs.csv`
+- `data/seed/README.md`
 - `data/raw/MANIFEST.csv`
 - `data/raw/README.md`
 - `sources.csv`
@@ -324,15 +402,13 @@ The deck binary is unchanged.
 
 ## What remains
 
-Five QA issues stay open after v0.8.1.
+Three QA issues stay open after v0.8.2.
 
 | Issue | Subject | Blocked on |
 |---|---|---|
-| QA-004 | National charging stations and charging points do not reconcile | The originating Parliament replies |
-| QA-005 | Karnataka charging counts reported at two levels | The same replies |
 | QA-014 | Delhi incentive uptake reported as zero | The Transport Department dashboard |
-| QA-015 | State-level charger and swapping counts sit under a national source | The state-wise reply |
+| QA-015 | The three state battery-swapping counts have no primary reply | The state-wise swapping reply |
 | QA-018 | Additivity of the two battery-electric labels | A VAHAN definition or a vehicle-level extract |
 
-The next action in the README is the Parliament replies behind the charging counts. A field check
-of public chargers in Delhi and a fresh pull after the revision window settles are the other two.
+The next action in the README is the state-wise swapping reply. A field check of public chargers in
+Delhi and a fresh pull after the revision window settles are the other two.

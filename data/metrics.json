@@ -1537,20 +1537,20 @@
       {
         "state": "Delhi",
         "count_type": "public_charging_stations",
-        "count": 1967,
-        "as_of": null,
-        "source_id": "S005",
-        "verified": false,
-        "note": "As-of date not stated in the source used. Cannot be plotted against other states until dated. Not on the S005 page; originating reply not retrieved (QA-015)."
+        "count": 1957,
+        "as_of": "2025-12-16",
+        "source_id": "S017",
+        "verified": true,
+        "note": "399 fast and 1,558 slow. Annexure to Lok Sabha Unstarred Question 2567."
       },
       {
         "state": "Maharashtra",
         "count_type": "public_charging_stations",
-        "count": 4155,
-        "as_of": null,
-        "source_id": "S005",
-        "verified": false,
-        "note": "As-of date not stated. Same pull as Delhi. Not on the S005 page; originating reply not retrieved (QA-015)."
+        "count": 4166,
+        "as_of": "2025-12-16",
+        "source_id": "S017",
+        "verified": true,
+        "note": "1,205 fast and 2,961 slow. Same annexure."
       },
       {
         "state": "Karnataka",
@@ -1564,11 +1564,38 @@
       {
         "state": "Karnataka",
         "count_type": "public_charging_stations",
+        "count": 6096,
+        "as_of": "2025-12-16",
+        "source_id": "S017",
+        "verified": true,
+        "note": "751 fast and 5,345 slow. Same annexure as the other states. The Government Order of February 2025 gives 5,403."
+      },
+      {
+        "state": "Delhi",
+        "count_type": "public_charging_stations",
+        "count": 2370,
+        "as_of": "2026-07-29",
+        "source_id": "S021",
+        "verified": true,
+        "note": "Annexure to Rajya Sabha Unstarred Question 2333, as on 29.07.2026, per BHEL."
+      },
+      {
+        "state": "Karnataka",
+        "count_type": "public_charging_stations",
         "count": 6805,
-        "as_of": "2026-03-31",
-        "source_id": "S005",
-        "verified": false,
-        "note": "Parliament reply figure. Definition not confirmed against the 5,403 baseline. See QA-005. Not on the S005 page; originating reply not retrieved (QA-015)."
+        "as_of": "2026-07-29",
+        "source_id": "S021",
+        "verified": true,
+        "note": "Same annexure. The December 2025 annexure gives 6,096; the two replies name different sources."
+      },
+      {
+        "state": "Maharashtra",
+        "count_type": "public_charging_stations",
+        "count": 6985,
+        "as_of": "2026-07-29",
+        "source_id": "S021",
+        "verified": true,
+        "note": "Same annexure."
       },
       {
         "state": "Delhi",
@@ -1601,43 +1628,43 @@
         "state": "India",
         "count_type": "public_charging_stations",
         "count": 29151,
-        "as_of": "2025-12-31",
-        "source_id": "S005",
-        "verified": false,
-        "note": "Ministry data cited in an industry note of 2 September 2026; reported by S005. See QA-004. Day shown as month-end; the source states December 2025."
+        "as_of": "2025-12-16",
+        "source_id": "S017",
+        "verified": true,
+        "note": "8,805 fast and 20,346 slow. Lok Sabha Unstarred Question 2567, answered 16 December 2025."
       },
       {
         "state": "India",
         "count_type": "public_charging_stations",
         "count": 52718,
-        "as_of": "2026-07-21",
-        "source_id": "S005",
-        "verified": false,
-        "note": "Lok Sabha written reply. See QA-004."
+        "as_of": "2026-07-29",
+        "source_id": "S021",
+        "verified": true,
+        "note": "Rajya Sabha Unstarred Question 2333, as on 29.07.2026, per BHEL. Lok Sabha Question 453 of 21 July 2026 gives the same total without a count date."
       },
       {
         "state": "India",
         "count_type": "public_charging_stations_with_car_fast_charger",
         "count": 16561,
         "as_of": "2026-07-21",
-        "source_id": "S005",
-        "verified": false,
-        "note": "Narrower count than total stations. Not comparable with the 52,718 row."
+        "source_id": "S018",
+        "verified": true,
+        "note": "Stations equipped with a fast charger for cars, from Lok Sabha Unstarred Question 453. Narrower count, not comparable with the 52,718 total, and dated by the reply."
       },
       {
         "state": "India",
-        "count_type": "charging_points",
+        "count_type": "ev_chargers",
         "count": 67657,
-        "as_of": "2026-08-31",
-        "source_id": "S005",
-        "verified": false,
-        "note": "Different unit. Never plot on the same axis as station counts. Reported by S005. Day shown as month-end; the source states August 2026."
+        "as_of": "2026-08-07",
+        "source_id": "S019",
+        "verified": true,
+        "note": "Lok Sabha Unstarred Question 3760. The reply calls these EV chargers and says the total includes 1,139 battery swapping station chargers."
       }
     ],
     "conflict": {
       "units_present": [
         "battery_swapping_stations",
-        "charging_points",
+        "ev_chargers",
         "public_charging_stations",
         "public_charging_stations_with_car_fast_charger"
       ],
@@ -1646,15 +1673,15 @@
         {
           "from": {
             "count": 29151,
-            "as_of": "2025-12-31"
+            "as_of": "2025-12-16"
           },
           "to": {
             "count": 52718,
-            "as_of": "2026-07-21"
+            "as_of": "2026-07-29"
           },
           "delta": 23567,
           "days": null,
-          "why_unresolved": "Same unit, seven months apart. No published note explains the definition change."
+          "why_unresolved": "Same unit, seven months apart. The July reply attributes its figure to the BHEL portal and the December reply names no source, so the pair is not a like-for-like series."
         }
       ]
     }

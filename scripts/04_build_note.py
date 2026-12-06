@@ -40,12 +40,6 @@ ACCESS_DATE = "4 December 2026"
 REPO = "github.com/PranjalSingh25/india-ev-tracker"
 PLACEHOLDER = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
 
-# PM E-DRIVE scheme status, quoted from S005 (Lok Sabha reply of August 2026). It is a scheme
-# status, not a charger count for the network, so it is not a charging observation.
-PM_EDRIVE_SANCTIONED = 6562
-PM_EDRIVE_INSTALLED = 0
-
-
 class BuildError(RuntimeError):
     pass
 
@@ -166,6 +160,16 @@ def charging_value(chg: pd.DataFrame, count_type: str, as_of: str) -> tuple[int,
         raise BuildError(f"no charging row for {count_type} at {as_of}")
     row = hit.iloc[0]
     return int(row["count"]), str(row["source_id"])
+
+
+def state_charging_value(chg: pd.DataFrame, state: str, as_of: str) -> int:
+    """Read one state station figure at a given date. Fails rather than guessing."""
+    hit = chg[(chg["state"] == state)
+              & (chg["count_type"] == "public_charging_stations")
+              & (chg["as_of"].astype(str) == as_of)]
+    if not len(hit):
+        raise BuildError(f"no station row for {state} at {as_of}")
+    return int(hit.iloc[0]["count"])
 
 
 def build_policy_values(pol: pd.DataFrame) -> dict:
@@ -298,42 +302,48 @@ def build_charging_values(chg: pd.DataFrame) -> dict:
     n_verified = int(chg["verified"].astype(str).str.upper().eq("TRUE").sum())
 
     # As-of dates are lookup keys into charging_seed.csv; the printed figures come from the file.
-    dec_date = "2025-12-31"
-    jul_date = "2026-07-21"
-    aug_date = "2026-08-31"
+    dec_date = "2025-12-16"
+    jul_date = "2026-07-29"
+    fast_date = "2026-07-21"
+    aug_date = "2026-08-07"
     dec, dec_src = charging_value(chg, "public_charging_stations", dec_date)
     jul, jul_src = charging_value(chg, "public_charging_stations", jul_date)
-    fast, fast_src = charging_value(chg, "public_charging_stations_with_car_fast_charger", jul_date)
-    pts, pts_src = charging_value(chg, "charging_points", aug_date)
+    fast, fast_src = charging_value(chg, "public_charging_stations_with_car_fast_charger", fast_date)
+    pts, pts_src = charging_value(chg, "ev_chargers", aug_date)
+    dl_jul = state_charging_value(chg, "Delhi", jul_date)
+    ka_jul = state_charging_value(chg, "Karnataka", jul_date)
+    mh_jul = state_charging_value(chg, "Maharashtra", jul_date)
     delta = fmt_inr(jul - dec)
-    gap = months_between(dec_date, jul_date)
 
     f3_body = (
         f"This tracker holds {n_rows} charging observations across {len(units)} counting units. "
         f"{num_words(n_verified).capitalize()} of them "
-        f"{'is' if n_verified == 1 else 'are'} verified. The gap sits in what "
-        "gets published rather than in what was collected.\n\n"
+        f"{'is' if n_verified == 1 else 'are'} verified. The gap sits in the published "
+        "record.\n\n"
         f"India's public charging network is reported as {fmt_inr(dec)} stations in "
-        f"{month_label(dec_date)} and {fmt_inr(jul)} stations in {month_label(jul_date)}. Both "
-        f"carry the station label and sit {num_words(gap)} months apart. A third "
-        f"figure of "
-        f"{fmt_inr(pts)} in {month_label(aug_date)} counts charging points, which is a different "
-        "unit and cannot be compared with either.\n\n"
-        f"The station and point distinction explains the third figure. It does not explain the "
-        f"first two: the gap is {delta}. By August 2026 PM E-DRIVE had sanctioned "
-        f"{PM_EDRIVE_SANCTIONED:,} chargers and installed "
-        f"{'none' if PM_EDRIVE_INSTALLED == 0 else format(PM_EDRIVE_INSTALLED, ',')} (S005), so either "
-        "the July count uses a broader definition or one of the two is measuring something else. "
-        "No published document says which, and this tracker does not compute a growth rate across "
-        "the gap (QA-004)."
+        f"{month_label(dec_date)} and {fmt_inr(jul)} stations in {month_label(jul_date)}. The "
+        f"first figure comes from Lok Sabha Unstarred Question 2567, which lists installations by "
+        "state over five years and splits them into 8,805 fast and 20,346 slow. The second comes "
+        "from Rajya Sabha Unstarred Question 2333, which dates it to 29 July 2026 and attributes "
+        f"it to BHEL. The gap between them is {delta}.\n\n"
+        "Both figures are now traced to the reply that carries them, and they still do not form a "
+        "series. One counts installations over a five year window, the other points at a live "
+        "portal, and neither defines what a station is. The count also moved in the other direction "
+        "earlier: a PIB release of 1 August 2025 (S020) put the total at 29,277 on Ministry of "
+        "Power inputs. This tracker does not compute a growth rate across these figures (QA-004). "
+        f"The July reply also gives the state split: Maharashtra {fmt_inr(mh_jul)}, Karnataka "
+        f"{fmt_inr(ka_jul)} and Delhi {fmt_inr(dl_jul)}.\n\n"
+        f"A third figure of {fmt_inr(pts)} in {month_label(aug_date)} counts EV chargers, "
+        "including 1,139 at battery swapping stations. That is a different unit and cannot be "
+        "compared with any station count."
     )
     f3_evidence = (
         "| Figure | Unit | As of | Source |\n|---|---|---|---|\n"
         f"| {fmt_inr(dec)} | public charging stations | {dec_date} | {dec_src} |\n"
         f"| {fmt_inr(jul)} | public charging stations | {jul_date} | {jul_src} |\n"
-        f"| {fmt_inr(fast)} | stations with a car fast charger | {jul_date} | {fast_src} |\n"
-        f"| {fmt_inr(pts)} | charging points | {aug_date} | {pts_src} |\n\n"
-        "*Station counts and charging point counts are never summed or plotted on one axis.* "
+        f"| {fmt_inr(fast)} | stations with a car fast charger | {fast_date} | {fast_src} |\n"
+        f"| {fmt_inr(pts)} | EV chargers, including swapping station chargers | {aug_date} | {pts_src} |\n\n"
+        "*Station counts and charger counts are never summed or plotted on one axis.* "
         f"[UNVERIFIED] {n_rows - n_verified} of the {n_rows} charging rows are reported figures, "
         "not counts traced to a primary reply."
     )
@@ -510,10 +520,18 @@ def build_unverified_list(qa: pd.DataFrame, reg: dict, chg: pd.DataFrame, up: pd
         )
     n_unver_chg = int((~chg["verified"].astype(str).str.upper().eq("TRUE")).sum())
     if n_unver_chg:
+        unver = chg[~chg["verified"].astype(str).str.upper().eq("TRUE")]
+        swap = int((unver["count_type"] == "battery_swapping_stations").sum())
+        station = n_unver_chg - swap
+        parts = []
+        if station:
+            parts.append(f"{station} station row{'s' if station != 1 else ''}")
+        if swap:
+            parts.append(f"{swap} battery-swapping row{'s' if swap != 1 else ''}")
         items.append(
             f"- **Charging**: {n_unver_chg} of {len(chg)} charging rows are reported figures. "
-            "The originating Parliament replies have not been retrieved, so the station and point "
-            "counts cannot be traced."
+            f"The {' and '.join(parts)} are not traced to a reply; the national station and "
+            "charger rows cite S017, S018, S019 and S021."
         )
     return "\n".join(items)
 
@@ -698,7 +716,7 @@ def main() -> int:
         "TITLE_CLAIM": "Delhi is closing the three-wheeler market and nobody has claimed the subsidy",
         "SUBTITLE": (
             "A tracker of EV policy, registrations and charging in Delhi, Maharashtra and "
-            "Karnataka. Version 0.8.1."
+            "Karnataka. Version 0.8.2."
         ),
         "SCOPE_LINE": (
             f"{len(pol)} policy measures in three states, read from the gazette notification, "

@@ -34,11 +34,12 @@ which are registered as S013 and S014.
 ## Outstanding on the deck
 
 **Version lag, and it is deliberate.** The deck was built at v0.6.2 and says so on slides 3, 7 and
-9. Slide 3 also states 16 issues logged, 9 closed and 7 open. The repository is at v0.8.1 with 18
-issues, 13 closed and 5 open. Since the deck was built, QA-008 and QA-017 were closed by the
+9. Slide 3 also states 16 issues logged, 9 closed and 7 open. The repository is at v0.8.2 with 18
+issues, 15 closed and 3 open. Since the deck was built, QA-008 and QA-017 were closed by the
 per-state all-fuel pulls, QA-010 was closed by the Maharashtra GR, QA-013 was closed against
-clause 3.1 and 4.7.1 of the gazette, and QA-018 was narrowed by the Delhi vehicle-class
-diagnostic.
+clause 3.1 and 4.7.1 of the gazette, QA-004 and QA-005 were closed by the Parliament replies, and
+QA-018 was narrowed by the Delhi vehicle-class diagnostic. Slide 6 is also overtaken on provenance:
+the note now cites the replies themselves rather than a news report about them.
 
 The deck is final and is not regenerated. Its wording and citations stay as built, so its counts lag
 the repository by design. The note is the source of truth; where the two differ, the note is right.

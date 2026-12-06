@@ -9,7 +9,7 @@ vahan_<state>_<YYYYMMDD>.csv          e.g. vahan_delhi_20261130.csv
 vahan_<state>_<YYYYMMDD>_allfuel.csv  the same pull with the fuel filter left blank, for the denominator
 vahan_<state>_<YYYYMMDD>_byclass.csv  Fuel x Vehicle Class diagnostic, not a monthly series
 vahan_<state>_<YYYYMMDD>_coverage.png screenshot of the RTO coverage line at pull time
-morth_reply_<YYYYMMDD>.pdf            Parliament reply, dated by the reply date
+parliament/<house>_<qtype>_<number>_<YYYYMMDD>.pdf   Parliament reply, e.g. lsauq_2567_20251216.pdf
 <state>_<instrument>_<YYYYMMDD>.pdf   gazette notification, GR or policy document
 fuel_filter_labels.csv                every label in the live VAHAN fuel dropdown, one per row
 ```
@@ -175,6 +175,15 @@ two-wheelers, cars and buses.
 rows. It is source S016, dated 23 May 2025, and states a policy period of 1 April 2025 to 31 March
 2030. It carries no total outlay, so the Rs 1,993 crore and Rs 1,995 crore figures stay as
 secondary reports (QA-010).
+
+`parliament/` holds the four replies behind the charging counts. S017 is Lok Sabha Unstarred
+Question 2567 of 16 December 2025, which gives 29,151 stations with a state annexure and a fast and
+slow split. S018 is Lok Sabha Question 453 of 21 July 2026, which gives 52,718 stations and 16,561
+with a car fast charger, attributed to the BHEL portal. S019 is Lok Sabha Question 3760 of 11 August
+2026, which gives 67,657 EV chargers as of 7 August 2026, including 1,139 at battery swapping
+stations. S021 is Rajya Sabha Question 2333 of 7 August 2026, which gives 52,718 stations as of 29
+July 2026 with a state annexure: Delhi 2,370, Karnataka 6,805, Maharashtra 6,985. The swapping state
+counts still have no reply (QA-015).
 
 The metadata block can be truncated at the start, and the title format changed on 4 December 2026:
 it no longer names a vehicle Type. The scope and years are read from the end of the block, and the

@@ -4,6 +4,59 @@ All notable changes to the tracker. Format follows Keep a Changelog.
 Every data refresh gets an entry here even when nothing else changes, because the commit history is
 the evidence that the tracker is maintained.
 
+## [0.8.2]: 2026-12-05
+
+The charging section now rests on the Parliament replies rather than on a news report about them.
+Two QA issues close, one narrows, and the state rows are rebuilt against two dated annexures.
+
+### Added
+- **S017, Lok Sabha Unstarred Question 2567 of 16 December 2025.** 29,151 stations, of which 8,805
+  fast and 20,346 slow, with a state annexure. Delhi 1,957, Karnataka 6,096, Maharashtra 4,166.
+- **S018, Lok Sabha Unstarred Question 453 of 21 July 2026.** 52,718 stations and 16,561 with a car
+  fast charger, attributed in the reply to the BHEL portal.
+- **S019, Lok Sabha Unstarred Question 3760 of 11 August 2026.** 67,657 EV chargers as of 7 August
+  2026, including 1,139 at battery swapping stations.
+- **S020, PIB release of 1 August 2025.** 29,277 stations on Ministry of Power inputs, with a state
+  annexure. It documents why the earlier state rows did not match the December reply.
+- **S021, Rajya Sabha Unstarred Question 2333 of 7 August 2026.** 52,718 stations as of 29 July
+  2026, per BHEL, with a state annexure: Delhi 2,370, Karnataka 6,805, Maharashtra 6,985.
+- The four reply PDFs in `data/raw/parliament/`, each with a manifest row.
+
+### Fixed
+- **The state rows were from two different releases.** Delhi 1,967 and Maharashtra 4,155 came from
+  the August 2025 PIB annexure, while the national row came from the December 2025 reply. The
+  December snapshot now uses the 16 December 2025 annexure: Delhi 1,957, Karnataka 6,096,
+  Maharashtra 4,166.
+- **Karnataka 6,805 was misdated and mis-sourced.** The row said 31 March 2026 and cited a news
+  page that does not carry it. The figure is from the Rajya Sabha reply of 7 August 2026, as on 29
+  July 2026, and is now verified against S021.
+- **67,657 is dated and named.** It is as of 7 August 2026, and the reply calls the unit EV
+  chargers, including 1,139 swapping station chargers. The row previously showed a month-end date.
+
+### Changed
+- `charging_seed.csv` holds 14 observations across 4 units, 11 verified. Every national and state
+  station row cites the reply that carries it.
+- Each of the three states now has two dated station counts, one from the December 2025 annexure
+  and one from the July 2026 annexure.
+- The charging finding in the note says what the replies establish: the December count covers five
+  years of installations, the July reply dates its BHEL figure to 29 July 2026, and neither defines
+  a station. The growth rate stays uncomputed.
+- The charging chart uses the real as-of dates and says the later reply cites the BHEL portal.
+- `scripts/04_build_note.py` no longer quotes the PM E-DRIVE sanctioned charger figure, which came
+  from the news report and was not needed once the replies were in hand.
+
+### Closed
+- **QA-004.** All station replies were retrieved. They are not a like-for-like series because they
+  rest on different collection systems, and the national count also fell between August and
+  December 2025. No growth rate is computed.
+- **QA-005.** Three dated Karnataka station counts are now traced to primary documents: 5,403 in
+  February 2025, 6,096 in December 2025 and 6,805 on 29 July 2026. The 6,805 row is verified.
+
+### Narrowed
+- **QA-015.** The state charger rows are now traced and verified. The three state battery-swapping
+  counts (878, 347, 24) still have no reply, and the national swapping figure of 1,139 has no state
+  split.
+
 ## [0.8.1]: 2026-12-05
 
 The Maharashtra policy rows now rest on the Government Resolution rather than on a summary of

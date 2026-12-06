@@ -116,7 +116,7 @@ def compute_charging() -> dict:
             "to": {"count": int(b["count"]), "as_of": str(b["as_of"])},
             "delta": int(b["count"] - a["count"]),
             "days": None,
-            "why_unresolved": "Same unit, seven months apart. No published note explains the definition change.",
+            "why_unresolved": "Same unit, seven months apart. The July reply attributes its figure to the BHEL portal and the December reply names no source, so the pair is not a like-for-like series.",
         })
     return {"rows": rows, "conflict": conflict}
 
@@ -290,10 +290,10 @@ def chart_charging(charging: dict) -> Path:
     ind = df[df["state"] == "India"].copy()
 
     ORDER = [
-        ("public_charging_stations", "2025-12-31"),
-        ("public_charging_stations", "2026-07-21"),
+        ("public_charging_stations", "2025-12-16"),
+        ("public_charging_stations", "2026-07-29"),
         ("public_charging_stations_with_car_fast_charger", "2026-07-21"),
-        ("charging_points", "2026-08-31"),
+        ("ev_chargers", "2026-08-07"),
     ]
     rows = []
     for count_type, as_of in ORDER:
@@ -304,17 +304,17 @@ def chart_charging(charging: dict) -> Path:
     SHORT = {
         "public_charging_stations": "stations",
         "public_charging_stations_with_car_fast_charger": "stations,\ncar fast charger",
-        "charging_points": "charging\npoints",
+        "ev_chargers": "EV\nchargers",
     }
     COLOUR = {
         "public_charging_stations": ACCENT,
         "public_charging_stations_with_car_fast_charger": "#c98a00",
-        "charging_points": MUTED,
+        "ev_chargers": MUTED,
     }
 
     fig, ax = plt.subplots(figsize=(9.5, 4.8), dpi=200)
     style(ax, "India's public charging count does not reconcile",
-          "The first two bars are the same unit. The last bar is not.")
+          "Green bars are station counts. Yellow is a station subset. Grey counts chargers.")
 
     labels, values, colours = [], [], []
     for r in rows:
@@ -339,10 +339,10 @@ def chart_charging(charging: dict) -> Path:
     ax.annotate("", xy=(1, y_arrow), xytext=(0, y_arrow),
                 arrowprops=dict(arrowstyle="<->", color=WARN, linewidth=1.2))
     ax.text(0.5, y_arrow + max(values) * 0.03,
-            f"+{delta:,} stations in {gap} months,\nno definition change published",
+            f"+{delta:,} stations in {gap} months,\nlater reply cites the BHEL portal",
             ha="center", va="bottom", fontsize=8.5, color=WARN)
     fig.text(0.01, 0.01,
-             "Source: Lok Sabha written reply 21 Jul 2026; industry note citing MHI, Sep 2026. See QA-004.",
+             "Source: Lok Sabha replies of 16 Dec 2025, 21 Jul 2026 and 11 Aug 2026; Rajya Sabha reply of 7 Aug 2026. See QA-004.",
              fontsize=7, color=MUTED)
     fig.tight_layout()
     out = CHARTS / "chart3_charging_count.png"
