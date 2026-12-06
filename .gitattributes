@@ -1,0 +1,10 @@
+# Normalise text to LF in the repository so a Windows checkout and a Linux CI
+# run produce the same bytes for generated CSV, JSON and Markdown.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.pdf binary
+*.pptx binary
+*.xlsx binary
+*.xls binary

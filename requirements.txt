@@ -1,2 +1,5 @@
-pandas>=2.0
-matplotlib>=3.7
+# Pinned so a rerun on another machine produces the same metrics.json and note.
+# The CI sync check fails if these versions drift.
+pandas==2.2.3
+numpy==2.4.6
+matplotlib==3.10.1

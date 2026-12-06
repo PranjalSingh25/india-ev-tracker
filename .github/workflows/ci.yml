@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: python -m ruff check .
+
+      - name: Rebuild every figure
+        run: python run_all.py
+
+      - name: Test
+        run: python -m pytest -q
+
+      - name: Generated files are in sync
+        run: >
+          git diff --exit-code --
+          note/EV_Note_v1.md
+          data/metrics.json
+          data/tco_results.csv
+          data/tco_results.json
+          data/clean

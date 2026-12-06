@@ -17,12 +17,13 @@ from datetime import date
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import matplotlib.ticker
 import pandas as pd
 
 from fuel_map import EV_LABELS
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.ticker
 
 ROOT = Path(__file__).resolve().parent.parent
 CLEAN = ROOT / "data" / "clean" / "registrations.csv"
@@ -102,7 +103,7 @@ def compute_charging() -> dict:
     conflict = {
         "units_present": units,
         "note": (
-            "Station counts and charging-point counts are different units and are never summed "
+            "Station counts and charger counts are different units and are never summed "
             "or plotted on one axis. See QA-004."
         ),
         "unreconciled_pairs": [],
@@ -209,7 +210,7 @@ def chart_timeline(df: pd.DataFrame) -> Path:
         ys = g["count"].tolist()
         colour = palette[i % len(palette)]
         ax.plot(xs, ys, linewidth=2, color=colour, label=display_state(state), zorder=2)
-        for x, y, v in zip(xs, ys, g["verified"]):
+        for x, y, v in zip(xs, ys, g["verified"], strict=False):
             if v:
                 ax.plot(x, y, "o", markersize=6, color=colour, zorder=3)
             else:
@@ -365,7 +366,7 @@ def chart_uptake(uptake: dict) -> Path:
     labels = [LABEL.get(s, s) for s in df["segment"]]
     values = [int(v) for v in df["applications"]]
     colours = [ACCENT if s == "2W" else WARN if v == 0 else "#1f4e79"
-               for s, v in zip(df["segment"], values)]
+               for s, v in zip(df["segment"], values, strict=False)]
 
     fig, ax = plt.subplots(figsize=(9.5, 4.2), dpi=200)
     style(ax, "Delhi's three-wheeler incentive has had no applicants",
@@ -379,7 +380,7 @@ def chart_uptake(uptake: dict) -> Path:
     ax.set_xlim(0, max(values) * 1.22 if max(values) else 1)
     ax.xaxis.set_major_formatter(matplotlib.ticker.StrMethodFormatter("{x:,.0f}"))
 
-    for i, (bar, v) in enumerate(zip(bars, values)):
+    for i, (_bar, v) in enumerate(zip(bars, values, strict=False)):
         ax.text(v + max(values) * 0.012, i, f"{v:,}", va="center", fontsize=11,
                 color=WARN if v == 0 else INK, fontweight="bold")
     if 0 in values:

@@ -145,10 +145,10 @@ QA-006 are closed on that basis.
 | Charging point | A single charge outlet. One station may hold several points. |
 | EV charger | The unit the 11 August 2026 reply uses for 67,657. It includes 1,139 chargers at battery swapping stations, so it is wider than a public station count. |
 | Fast charger | A DC outlet. "Fast charger suitable for cars" is a narrower count than "fast charger". |
-| Swapping station | A battery-swap point. Not a charger. Never summed with chargers. |
+| Swapping station | A battery-swap point. Counted separately and never added to station or charger totals. |
 
 Every charging row carries `count_type`, `count`, `as_of` and `source_id`. Rows with
-different `count_type` are never summed. See QA-004 and QA-005.
+different `count_type` are never summed. See QA-004, QA-005 and QA-019.
 
 ---
 

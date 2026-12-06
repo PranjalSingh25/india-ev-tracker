@@ -2,6 +2,12 @@
 __pycache__/
 *.py[cod]
 
+# Test and lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
 # Environment
 .venv/
 venv/

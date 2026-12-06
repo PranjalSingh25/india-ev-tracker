@@ -1,19 +1,88 @@
 # Detailed change record
 
-This file is the engineering record for the changes that took the tracker from v0.7.2 to v0.8.2.
+This file is the engineering record for the changes that took the tracker from v0.7.2 to v0.8.3.
 `CHANGELOG.md` holds the short, dated entries. This file holds the detail that would otherwise sit
 in commit messages and chat: what was pulled, what the parser does, which figures moved, and what
 was checked before the changes were pushed.
 
-It covers three releases.
+It covers four releases.
 
 | Release | Date | Main change |
 |---|---|---|
 | v0.8.0 | 2026-12-04 | Three single-state all-fuel VAHAN pulls, a real per-state EV share, and the parser work that made them load |
 | v0.8.1 | 2026-12-05 | The Maharashtra Government Resolution retrieved and read, closing the last unread instrument in the policy matrix |
 | v0.8.2 | 2026-12-05 | The Parliament replies behind the charging counts retrieved and read, with the state rows corrected and two QA issues closed |
+| v0.8.3 | 2026-12-06 | The state battery-swapping counts traced, QA-015 closed and QA-019 opened, and a test suite with CI added |
 
 The deck did not change. It stays at v0.6.2 by the author's decision.
+
+---
+
+## v0.8.3: the swapping reply, and tests that hold the line
+
+### The last untraced rows
+
+QA-015 had been narrowed at v0.8.2 to the three state battery-swapping counts. A search of the
+Ministry of Power replies found them in the annexure to Lok Sabha Unstarred Question 808, answered
+24 July 2025. The annexure gives 2,611 stations nationally as on 1 July 2025, with Delhi 878,
+Karnataka 347 and Maharashtra 24. The table lists 15 states and leaves the rest blank.
+
+A second reply, Unstarred Question 669 of 6 February 2025, carries the same 2,611 total and the same
+state values, dated as on 27 January 2025. The two replies are five months apart and the counts did
+not move at all. That is possible for a small and slow-moving network, and it is also what a stale
+table looks like when it is carried between answers. Neither reply explains it, so the tracker keeps
+both and opens QA-019 rather than choosing one explanation.
+
+The 1 July reply is the observation. The February reply is evidence, not a second data point, and no
+growth rate is computed between them.
+
+### Why swapping stays separate
+
+A battery-swapping station is not a charging station and not a charger. The v0.8.2 note already said
+this in the unit table. The seed now carries four state swapping rows and one national row, all with
+`count_type = battery_swapping_stations`, and the chart does not plot them. The national 1,139
+swapping station chargers in the 11 August reply remain a charger figure and are not added to the
+2,611.
+
+### Testing, CI and hygiene
+
+The repository had a 22-check audit script outside the repository. It was useful but invisible to a
+reader and easy to let drift. It is replaced by a pytest suite that lives with the code:
+
+| Module | Focus |
+|---|---|
+| `test_sources.py` | Register schema, unique IDs, ISO dates, type vocabulary, manifest resolution |
+| `test_seed_data.py` | Charging, policy and uptake schemas, unit vocabulary, dated snapshots, QA log shape |
+| `test_metrics.py` | Series length, EV share arithmetic, chart files, unreconciled pairs within one unit |
+| `test_note.py` | No placeholders or dashes, sources resolve, open and closed issues are separated, versions agree |
+| `test_hygiene.py` | Links, UTF-8, line endings, manifest coverage, dependency pins, workflow wiring |
+| `test_functions.py` | Fuel map completeness, class disjointness, Indian digit grouping, charging lookups |
+
+The suite reads committed files and makes no network calls. A failure points at the repository, not
+at a slow rebuild.
+
+`check.py` runs the same three gates as CI: ruff, `run_all.py`, and pytest. `--sync` adds a
+`git diff --exit-code` check over the generated note, metrics, TCO and clean data. Charts are left
+out because PNG bytes can differ across platforms while the data behind them is unchanged.
+
+`requirements.txt` now pins pandas, numpy and matplotlib to the versions used for the committed
+outputs. Without that, the CI sync check would fail whenever a runner resolved a newer release.
+Python itself is pinned to 3.11 and 3.12 in the workflow matrix.
+
+The text rules are now enforced rather than remembered: `.gitattributes` normalises text to LF,
+`.editorconfig` fixes UTF-8 and final newlines, and the hygiene tests reject a BOM, mixed line
+endings, trailing whitespace in code, a broken relative link and a raw file without a manifest row.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| `python run_all.py` | All four stages pass |
+| `python check.py` | Lint, pipeline and tests pass |
+| `python -m ruff check .` | Clean under E, F, W, I, B, UP and SIM |
+| Generated-file sync | Note, metrics, TCO and clean data regenerate without a diff |
+| Charging rows | 15 observations across 4 units, all 15 verified |
+| QA log | 19 issues, 16 closed, 3 open (QA-014, QA-018, QA-019) |
 
 ---
 
@@ -278,7 +347,8 @@ month in the series is October 2026 at 85,192.
 | QA-018 | Open: two labels may overlap | Narrowed: the Delhi vehicle-class diagnostic rules out a split by class. Additivity is still unproven, so the sum stands |
 
 The QA log moved from 18 issues, 10 closed and 8 open at v0.7.2 to 18 issues, 12 closed and 6
-open at v0.8.0, then to 18 issues, 13 closed and 5 open at v0.8.1.
+open at v0.8.0, then to 18 issues, 13 closed and 5 open at v0.8.1. It stood at 18 issues, 15 closed
+and 3 open after v0.8.2, and at 19 issues, 16 closed and 3 open at v0.8.3.
 
 ---
 
@@ -307,22 +377,26 @@ The following were checked before each push.
 | Fossil fuels present in every all-fuel pull | Yes, so each state-month has a denominator |
 | EV-only pull rows match all-fuel rows for shared months | Yes, for example Delhi PURE EV and ELECTRIC(BOV) match exactly, confirming the filter was the only change |
 | S008 match | Delhi PURE EV July 2026 is 10,724 against 10,719 |
-| Manifest coverage | Every raw VAHAN file and the Maharashtra PDF has a row |
+| Manifest coverage | Every raw VAHAN file, the Maharashtra PDF and the six Parliament PDFs have a row |
 | Superseded file | Moved, not deleted, and excluded from the cleaner's input |
 
-### Gates and audit
+### Gates and tests
 
 | Check | Result |
 |---|---|
 | `python run_all.py` | All four stages pass |
 | Note source gate | Every cited S ID resolves in `sources.csv` |
 | Note verification gate | No unverified row appears without a marker |
-| Repo audit | 22 checks, 0 failures after the v0.8.1 changes |
+| `python check.py` | Lint, pipeline and tests pass |
+| `pytest` | Source, seed, metrics, note, hygiene and function tests pass |
+| Generated-file sync | Note, metrics, TCO and clean data regenerate without a diff |
+| CI workflow | Lint, rebuild, test and sync on Python 3.11 and 3.12 |
 | Em and en dashes | 0 files |
 | Relative links | 0 broken |
 
-The audit was updated alongside the data. Its v0.7.2 expectations (1,190 rows, 18 issues with 10
-closed, the old combined totals) would have failed on the new data for the right reason.
+The suite replaced the earlier 22-check audit script, which lived outside the repository. Its v0.7.2
+expectations (1,190 rows, 18 issues with 10 closed, the old combined totals) would have failed on the
+new data for the right reason, which is why the checks now live beside the data they describe.
 
 ---
 
@@ -402,13 +476,13 @@ The deck binary is unchanged.
 
 ## What remains
 
-Three QA issues stay open after v0.8.2.
+Three QA issues stay open after v0.8.3.
 
 | Issue | Subject | Blocked on |
 |---|---|---|
 | QA-014 | Delhi incentive uptake reported as zero | The Transport Department dashboard |
-| QA-015 | The three state battery-swapping counts have no primary reply | The state-wise swapping reply |
 | QA-018 | Additivity of the two battery-electric labels | A VAHAN definition or a vehicle-level extract |
+| QA-019 | The same battery-swapping table in two replies, five months apart | A later Ministry of Power reply |
 
-The next action in the README is the state-wise swapping reply. A field check of public chargers in
-Delhi and a fresh pull after the revision window settles are the other two.
+The next action in the README is the Delhi incentive dashboard. A later swapping reply and a field
+check of public chargers in Delhi are the other two.

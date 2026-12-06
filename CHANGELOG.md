@@ -4,6 +4,54 @@ All notable changes to the tracker. Format follows Keep a Changelog.
 Every data refresh gets an entry here even when nothing else changes, because the commit history is
 the evidence that the tracker is maintained.
 
+## [0.8.3]: 2026-12-06
+
+The three state battery-swapping rows are traced to a Ministry of Power reply, closing the last
+untraced charging rows. The same reply table appears five months earlier with identical counts, so
+QA-019 records the duplication rather than treating it as a second observation. The repository also
+gains a test suite, a linter configuration and a CI workflow.
+
+### Added
+- **S022, Lok Sabha Unstarred Question 808 of 24 July 2025.** 2,611 battery swapping stations as on
+  1 July 2025, per Bureau of Energy Efficiency data, with a state annexure: Delhi 878, Karnataka 347,
+  Maharashtra 24.
+- **S023, Lok Sabha Unstarred Question 669 of 6 February 2025.** The same 2,611 total and the same
+  state table, dated as on 27 January 2025. Kept as evidence for QA-019, not as an observation.
+- The two reply PDFs in `data/raw/parliament/`, each with a manifest row.
+- A national battery-swapping row of 2,611 and three state rows dated 2025-07-01, all verified
+  against S022.
+- `tests/` with six modules covering sources, seeds, metrics, the note, hygiene and pure functions.
+- `pyproject.toml` with the ruff and pytest configuration, and `requirements-dev.txt` with pinned
+  development versions.
+- `check.py`, which runs lint, the pipeline and the tests, with an optional generated-file sync check.
+- `.github/workflows/ci.yml`, running the same gates on Python 3.11 and 3.12.
+- `.gitattributes` and `.editorconfig` for UTF-8 and LF text, and `docs/TESTING.md`.
+
+### Changed
+- `charging_seed.csv` holds 15 observations across 4 units, all 15 verified.
+- The charging finding in the note now names the battery-swapping total and the three state counts,
+  and keeps swapping out of the station totals.
+- The note template no longer says the PM E-DRIVE status is the one hand-quoted exception. No such
+  exception remains.
+- Runtime dependencies are pinned to the versions used to generate the committed metrics and note.
+- The README carries a CI badge and a testing section, and the update log records this release.
+
+### Fixed
+- Removed an unused `csv` import and two unused loop variables, and made every `zip` explicit about
+  whether lengths may differ.
+- An f-string with no placeholders in the cleaner's failure message.
+
+### Closed
+- **QA-015.** The state battery-swapping counts are in the annexure to the Ministry of Power reply
+  of 24 July 2025. They cite S022, carry the 1 July 2025 date and are verified.
+
+### Opened
+- **QA-019.** The same 2,611 stations and the same state values appear in S023 as on 27 January 2025
+  and in S022 as on 1 July 2025. A network that did not change at all in five months suggests the
+  BEE table was carried between replies. The tracker records both and computes no growth rate.
+
+---
+
 ## [0.8.2]: 2026-12-05
 
 The charging section now rests on the Parliament replies rather than on a news report about them.

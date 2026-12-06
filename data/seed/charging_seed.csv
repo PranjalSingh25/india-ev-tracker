@@ -6,9 +6,10 @@ Karnataka,public_charging_stations,6096,2025-12-16,S017,TRUE,"751 fast and 5,345
 Delhi,public_charging_stations,2370,2026-07-29,S021,TRUE,"Annexure to Rajya Sabha Unstarred Question 2333, as on 29.07.2026, per BHEL."
 Karnataka,public_charging_stations,6805,2026-07-29,S021,TRUE,"Same annexure. The December 2025 annexure gives 6,096; the two replies name different sources."
 Maharashtra,public_charging_stations,6985,2026-07-29,S021,TRUE,"Same annexure."
-Delhi,battery_swapping_stations,878,2025-07-31,S005,FALSE,Ministry of Power reply. Swapping is not charging; never summed with charger counts. Originating reply not retrieved (QA-015).
-Karnataka,battery_swapping_stations,347,2025-07-31,S005,FALSE,Same reply series as Delhi. Originating reply not retrieved (QA-015).
-Maharashtra,battery_swapping_stations,24,2025-07-31,S005,FALSE,Same reply series. Value looks implausible against Delhi; verify before use. Originating reply not retrieved (QA-015).
+Delhi,battery_swapping_stations,878,2025-07-01,S022,TRUE,"Annexure to Lok Sabha Unstarred Question 808, as on 1 July 2025, per BEE. The same table appears in S023 dated as on 27 January 2025, so the count may be stale (QA-019)."
+Karnataka,battery_swapping_stations,347,2025-07-01,S022,TRUE,"Same annexure as Delhi. See QA-019 on the identical table in S023."
+Maharashtra,battery_swapping_stations,24,2025-07-01,S022,TRUE,"Same annexure. The value is low against Delhi but the reply states it, so it is recorded as published."
+India,battery_swapping_stations,2611,2025-07-01,S022,TRUE,"National total as on 1 July 2025, per BEE. The annexure lists 15 states and leaves the rest blank."
 India,public_charging_stations,29151,2025-12-16,S017,TRUE,"8,805 fast and 20,346 slow. Lok Sabha Unstarred Question 2567, answered 16 December 2025."
 India,public_charging_stations,52718,2026-07-29,S021,TRUE,"Rajya Sabha Unstarred Question 2333, as on 29.07.2026, per BHEL. Lok Sabha Question 453 of 21 July 2026 gives the same total without a count date."
 India,public_charging_stations_with_car_fast_charger,16561,2026-07-21,S018,TRUE,"Stations equipped with a fast charger for cars, from Lok Sabha Unstarred Question 453. Narrower count, not comparable with the 52,718 total, and dated by the reply."

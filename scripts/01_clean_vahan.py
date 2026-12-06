@@ -12,7 +12,6 @@ Run:  python scripts/01_clean_vahan.py
 
 from __future__ import annotations
 
-import csv
 import hashlib
 import io
 import re
@@ -21,6 +20,14 @@ from datetime import date
 from pathlib import Path
 
 import pandas as pd
+
+from fuel_map import (
+    COMPARATOR_LABELS,
+    DECLARED_LABELS,
+    NOT_A_FUEL_LABELS,
+    OVERLAP_PRONE_EV_LABELS as OVERLAP_PRONE_LABELS,
+    classify as classify_fuel,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
@@ -32,13 +39,6 @@ CLEAN = ROOT / "data" / "clean"
 # See data/raw/fuel_filter_labels.csv for the register and QA-016 for what the earlier
 # assumed map got wrong. Do not extend the map from memory: a guessed label changes the
 # EV numerator, and the filter is not stable between pulls.
-from fuel_map import (  # noqa: E402  (import after sys.path is set by the interpreter)
-    COMPARATOR_LABELS,
-    DECLARED_LABELS,
-    NOT_A_FUEL_LABELS,
-    OVERLAP_PRONE_EV_LABELS as OVERLAP_PRONE_LABELS,
-    classify as classify_fuel,
-)
 
 LABEL_REGISTER = RAW / "fuel_filter_labels.csv"
 
@@ -534,7 +534,7 @@ def main() -> int:
     if n_registered:
         print(f"[01_clean_vahan] fuel register: {n_registered} labels enumerated from the live filter")
     if missing_labels:
-        print(f"[01_clean_vahan] FAIL: the live filter names labels the map does not cover:")
+        print("[01_clean_vahan] FAIL: the live filter names labels the map does not cover:")
         for label in missing_labels:
             print(f"    {label}")
         print("  Add each one to scripts/fuel_map.py with a QA row before mapping it.")

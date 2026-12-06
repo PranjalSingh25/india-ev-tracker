@@ -1601,28 +1601,37 @@
         "state": "Delhi",
         "count_type": "battery_swapping_stations",
         "count": 878,
-        "as_of": "2025-07-31",
-        "source_id": "S005",
-        "verified": false,
-        "note": "Ministry of Power reply. Swapping is not charging; never summed with charger counts. Originating reply not retrieved (QA-015)."
+        "as_of": "2025-07-01",
+        "source_id": "S022",
+        "verified": true,
+        "note": "Annexure to Lok Sabha Unstarred Question 808, as on 1 July 2025, per BEE. The same table appears in S023 dated as on 27 January 2025, so the count may be stale (QA-019)."
       },
       {
         "state": "Karnataka",
         "count_type": "battery_swapping_stations",
         "count": 347,
-        "as_of": "2025-07-31",
-        "source_id": "S005",
-        "verified": false,
-        "note": "Same reply series as Delhi. Originating reply not retrieved (QA-015)."
+        "as_of": "2025-07-01",
+        "source_id": "S022",
+        "verified": true,
+        "note": "Same annexure as Delhi. See QA-019 on the identical table in S023."
       },
       {
         "state": "Maharashtra",
         "count_type": "battery_swapping_stations",
         "count": 24,
-        "as_of": "2025-07-31",
-        "source_id": "S005",
-        "verified": false,
-        "note": "Same reply series. Value looks implausible against Delhi; verify before use. Originating reply not retrieved (QA-015)."
+        "as_of": "2025-07-01",
+        "source_id": "S022",
+        "verified": true,
+        "note": "Same annexure. The value is low against Delhi but the reply states it, so it is recorded as published."
+      },
+      {
+        "state": "India",
+        "count_type": "battery_swapping_stations",
+        "count": 2611,
+        "as_of": "2025-07-01",
+        "source_id": "S022",
+        "verified": true,
+        "note": "National total as on 1 July 2025, per BEE. The annexure lists 15 states and leaves the rest blank."
       },
       {
         "state": "India",
@@ -1668,7 +1677,7 @@
         "public_charging_stations",
         "public_charging_stations_with_car_fast_charger"
       ],
-      "note": "Station counts and charging-point counts are different units and are never summed or plotted on one axis. See QA-004.",
+      "note": "Station counts and charger counts are different units and are never summed or plotted on one axis. See QA-004.",
       "unreconciled_pairs": [
         {
           "from": {

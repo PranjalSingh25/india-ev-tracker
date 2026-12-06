@@ -162,13 +162,18 @@ def charging_value(chg: pd.DataFrame, count_type: str, as_of: str) -> tuple[int,
     return int(row["count"]), str(row["source_id"])
 
 
-def state_charging_value(chg: pd.DataFrame, state: str, as_of: str) -> int:
-    """Read one state station figure at a given date. Fails rather than guessing."""
+def state_charging_value(
+    chg: pd.DataFrame,
+    state: str,
+    as_of: str,
+    count_type: str = "public_charging_stations",
+) -> int:
+    """Read one state charging figure at a given date. Fails rather than guessing."""
     hit = chg[(chg["state"] == state)
-              & (chg["count_type"] == "public_charging_stations")
+              & (chg["count_type"] == count_type)
               & (chg["as_of"].astype(str) == as_of)]
     if not len(hit):
-        raise BuildError(f"no station row for {state} at {as_of}")
+        raise BuildError(f"no {count_type} row for {state} at {as_of}")
     return int(hit.iloc[0]["count"])
 
 
@@ -313,6 +318,11 @@ def build_charging_values(chg: pd.DataFrame) -> dict:
     dl_jul = state_charging_value(chg, "Delhi", jul_date)
     ka_jul = state_charging_value(chg, "Karnataka", jul_date)
     mh_jul = state_charging_value(chg, "Maharashtra", jul_date)
+    bss_date = "2025-07-01"
+    bss, bss_src = charging_value(chg, "battery_swapping_stations", bss_date)
+    dl_bss = state_charging_value(chg, "Delhi", bss_date, "battery_swapping_stations")
+    ka_bss = state_charging_value(chg, "Karnataka", bss_date, "battery_swapping_stations")
+    mh_bss = state_charging_value(chg, "Maharashtra", bss_date, "battery_swapping_stations")
     delta = fmt_inr(jul - dec)
 
     f3_body = (
@@ -335,17 +345,27 @@ def build_charging_values(chg: pd.DataFrame) -> dict:
         f"{fmt_inr(ka_jul)} and Delhi {fmt_inr(dl_jul)}.\n\n"
         f"A third figure of {fmt_inr(pts)} in {month_label(aug_date)} counts EV chargers, "
         "including 1,139 at battery swapping stations. That is a different unit and cannot be "
-        "compared with any station count."
+        "compared with any station count. The Ministry of Power also reports "
+        f"{fmt_inr(bss)} battery swapping stations as on 1 July 2025, with Delhi {fmt_inr(dl_bss)}, "
+        f"Karnataka {fmt_inr(ka_bss)} and Maharashtra {fmt_inr(mh_bss)}. Swapping is a separate "
+        "unit and stays out of the station totals."
+    )
+    unverified = n_rows - n_verified
+    verify_line = (
+        f" [UNVERIFIED] {unverified} of the {n_rows} charging rows are reported figures, "
+        "not counts traced to a primary reply."
+        if unverified
+        else " Every charging row is traced to a primary reply."
     )
     f3_evidence = (
         "| Figure | Unit | As of | Source |\n|---|---|---|---|\n"
         f"| {fmt_inr(dec)} | public charging stations | {dec_date} | {dec_src} |\n"
         f"| {fmt_inr(jul)} | public charging stations | {jul_date} | {jul_src} |\n"
         f"| {fmt_inr(fast)} | stations with a car fast charger | {fast_date} | {fast_src} |\n"
-        f"| {fmt_inr(pts)} | EV chargers, including swapping station chargers | {aug_date} | {pts_src} |\n\n"
-        "*Station counts and charger counts are never summed or plotted on one axis.* "
-        f"[UNVERIFIED] {n_rows - n_verified} of the {n_rows} charging rows are reported figures, "
-        "not counts traced to a primary reply."
+        f"| {fmt_inr(pts)} | EV chargers, including swapping station chargers | {aug_date} | {pts_src} |\n"
+        f"| {fmt_inr(bss)} | battery swapping stations | {bss_date} | {bss_src} |\n\n"
+        "*Station counts and charger counts are never summed or plotted on one axis.*"
+        f"{verify_line}"
     )
     return {
         "F3_HEAD": "The charging numbers do not reconcile",
@@ -707,8 +727,6 @@ def main() -> int:
     src = pd.read_csv(SOURCES)
 
     reg = metrics["registrations"]
-    n_months = len(reg["months_covered"])
-    n_states = len(reg["states_covered"])
     n_qa = len(qa)
     n_open = int(qa["status"].astype(str).str.upper().str.startswith("OPEN").sum())
 
@@ -716,7 +734,7 @@ def main() -> int:
         "TITLE_CLAIM": "Delhi is closing the three-wheeler market and nobody has claimed the subsidy",
         "SUBTITLE": (
             "A tracker of EV policy, registrations and charging in Delhi, Maharashtra and "
-            "Karnataka. Version 0.8.2."
+            "Karnataka. Version 0.8.3."
         ),
         "SCOPE_LINE": (
             f"{len(pol)} policy measures in three states, read from the gazette notification, "

@@ -103,7 +103,7 @@ def evaluate(p: dict, *, daily_km: float, incentive: float, horizon: int,
 
     cum_ev = cum_cng = 0.0
     payback = None
-    for year, (e, c) in enumerate(zip(ev_flows, cng_flows)):
+    for year, (e, c) in enumerate(zip(ev_flows, cng_flows, strict=False)):
         cum_ev += e / ((1 + rate) ** year)
         cum_cng += c / ((1 + rate) ** year)
         if payback is None and year > 0 and cum_ev <= cum_cng:

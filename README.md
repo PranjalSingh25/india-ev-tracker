@@ -1,6 +1,8 @@
 # india-ev-tracker
 
-**Status (v0.8.2): policy matrix complete for three states with the Maharashtra GR read, three single-state all-fuel VAHAN pulls loaded, EV share computed per state and month, and the charging counts traced to the Parliament replies.**
+[![CI](https://github.com/PranjalSingh25/india-ev-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/PranjalSingh25/india-ev-tracker/actions/workflows/ci.yml)
+
+**Status (v0.8.3): policy matrix complete for three states with the Maharashtra GR read, three single-state all-fuel VAHAN pulls loaded, EV share computed per state and month, the charging counts traced to the Parliament replies, and a test suite with CI running on every push.**
 
 **Start here:** [the note](note/EV_Note_v1.md) · [the 9-slide deck](deck/EV_Deck_Consulting_v1.pptx) (built at v0.6.2; `deck/README.md` lists what has moved since) · [the QA log](qa_log.csv) · [sources](sources.csv)
 
@@ -29,7 +31,7 @@ The three states use three different instruments:
 
 They publish in different formats, on different dates, under different definitions. This tracker
 asks whether policy intensity, measured consistently, tracks registrations, and records where the
-published data cannot answer the question. At v0.8.2 it can describe the policy instruments, expose
+published data cannot answer the question. At v0.8.3 it can describe the policy instruments, expose
 the charging conflict, and plot 35 months of real VAHAN registrations for each state with its own
 EV share. A movement after a policy date is still not evidence that the instrument caused it.
 
@@ -77,7 +79,8 @@ registrations). The two are not mixed in one sentence without naming the basis.
 A station and a charging point are different units, and one station can hold several points. Every
 charging figure carries its unit and as-of date, and station counts from different dates are not
 compared without checking whether the definition moved. See QA-004, closed once the replies were
-read and shown to rest on different collection systems.
+read and shown to rest on different collection systems. Battery swapping stations are a third unit
+and are never added to either. See QA-019 on the identical swapping table in two replies.
 
 ---
 
@@ -163,20 +166,20 @@ CNG 3W. Incentive applications by segment for Delhi.
 
 ## 6. What remains
 
-The repository is complete at v0.8.2 for what it claims. These are the upgrades that would let it
+The repository is complete at v0.8.3 for what it claims. These are the upgrades that would let it
 claim more, in the order they unlock the most.
 
 | # | Work | Blocked on | Unlocks |
 |---|---|---|---|
-| 1 | The state-wise reply behind the battery-swapping counts | Retrieval | Closing QA-015 and replacing the three flagged swapping rows with a dated count |
-| 2 | Delhi Transport Department incentive dashboard | Location | Closing QA-014 and replacing reported uptake with an official count |
+| 1 | Delhi Transport Department incentive dashboard | Location | Closing QA-014 and replacing reported uptake with an official count |
+| 2 | A later Ministry of Power reply on battery swapping | Retrieval | Testing whether the BEE table moved after 1 July 2025, which would close QA-019 |
 | 3 | A field check of 20 public chargers in Delhi | Travel | The charging section moves from reported counts to observation |
 | 4 | A fresh pull after the revision window settles | Time | Final rather than provisional counts for the most recent months |
 
-The Maharashtra GR came off this list at v0.8.1, and the Parliament replies behind the charging
-counts came off at v0.8.2. Per-state pulls and the all-fuel denominator came off at v0.8.0. The two
-battery-electric labels still cannot be separated with confidence, so the summed series is what the
-note reports.
+The Maharashtra GR came off this list at v0.8.1, the Parliament replies behind the charging counts
+at v0.8.2, and the state battery-swapping reply at v0.8.3. Per-state pulls and the all-fuel
+denominator came off at v0.8.0. The two battery-electric labels still cannot be separated with
+confidence, so the summed series is what the note reports.
 
 The deck is not on that list because the decision has been taken: it stays at v0.6.2. It is final
 by the author's decision, so its version strings, its combined-series framing and its three QA
@@ -189,6 +192,7 @@ move, and the note remains the source of truth wherever the two differ.
 
 | Version | Date | Change |
 |---|---|---|
+| v0.8.3 | 2026-12-06 | State battery-swapping counts traced to the Ministry of Power reply of 24 July 2025; QA-015 closed and QA-019 opened for the identical table in two replies; pytest suite, ruff config and GitHub Actions CI added |
 | v0.8.2 | 2026-12-05 | Parliament replies retrieved; charging rows verified, state rows rebuilt against two dated annexures; QA-004 and QA-005 closed, QA-015 narrowed to the swapping counts |
 | v0.8.1 | 2026-12-05 | Maharashtra Government Resolution of 23 May 2025 retrieved and read; all seven Maharashtra rows now cite S016 with clause references; QA-010 closed as not stated because the GR carries no total outlay |
 | v0.8.0 | 2026-12-04 | Three single-state all-fuel VAHAN pulls loaded; EV share computed per state and month; combined transport-only pull superseded; cleaner accepts either grid orientation; QA-008 and QA-017 closed, QA-018 narrowed |
@@ -202,18 +206,41 @@ move, and the note remains the source of truth wherever the two differ.
 | v1.0 | planned | Per-state registrations for the three states, charging and bus series, field check |
 
 Full history in [`CHANGELOG.md`](CHANGELOG.md). The detailed engineering record for v0.8.0 to
-v0.8.2, including figures and validation, is in [`docs/CHANGES.md`](docs/CHANGES.md).
+v0.8.3, including figures and validation, is in [`docs/CHANGES.md`](docs/CHANGES.md).
 
 ---
 
-## 8. Reproducing
+## 8. Testing and CI
+
+`python check.py` runs the linter, rebuilds every figure and runs the test suite.
+`python check.py --sync` also fails when the rebuild changes a committed generated file.
+
+The tests read the committed sources, seeds and note. They check schemas, unit separation,
+source resolution, the QA log, version agreement across documents, link and encoding hygiene,
+and a small set of pinned published figures. [`docs/TESTING.md`](docs/TESTING.md) lists each
+file and the rule it enforces.
+
+GitHub Actions runs the same gates on Python 3.11 and 3.12 for every push to `main` and every
+pull request. The workflow fails if a test, a lint rule or the generated-file sync check fails.
+Dependencies are pinned so a rerun produces the same `metrics.json` and note.
+
+---
+
+## 9. Reproducing
 
 ```bash
 pip install -r requirements.txt
 python run_all.py
 ```
 
-or the four steps separately:
+For the checks:
+
+```bash
+pip install -r requirements-dev.txt
+python check.py
+```
+
+or the four pipeline steps separately:
 
 ```bash
 python scripts/01_clean_vahan.py     # data/raw -> data/clean
@@ -232,7 +259,7 @@ does not top one up; if both are present the live file wins and the note says so
 
 ---
 
-## 9. Author
+## 10. Author
 
 Pranjal Singh, B.Tech Chemical Engineering, Delhi Technological University (2027). Independent
 research project. Not affiliated with any state government, charge point operator or research
