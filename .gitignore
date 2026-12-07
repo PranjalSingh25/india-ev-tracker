@@ -40,7 +40,7 @@ data/Req data/
 # only its PDF render is ignored.
 deck/*.pdf
 deck/*.pptx
-!deck/EV_Deck_Consulting_v1.pptx
+!deck/EV_Deck_Consulting_v2.pptx
 note/*.pdf
 
 # Editor

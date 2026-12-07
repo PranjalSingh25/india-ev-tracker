@@ -164,6 +164,6 @@ def test_dependencies_are_pinned():
 
 
 def test_deck_is_unchanged(root):
-    with zipfile.ZipFile(root / "deck" / "EV_Deck_Consulting_v1.pptx") as archive:
+    with zipfile.ZipFile(root / "deck" / "EV_Deck_Consulting_v2.pptx") as archive:
         slides = [n for n in archive.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)]
     assert len(slides) == 9

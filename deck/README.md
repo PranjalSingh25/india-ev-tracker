@@ -1,6 +1,6 @@
 # Deck
 
-`EV_Deck_Consulting_v1.pptx` is the presentation form of `note/EV_Note_v1.md`. Nine slides,
+`EV_Deck_Consulting_v2.pptx` is the presentation form of `note/EV_Note_v1.md`. Nine slides,
 PowerPoint, with three native charts and speaker notes.
 
 ## Rules
