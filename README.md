@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/PranjalSingh25/india-ev-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/PranjalSingh25/india-ev-tracker/actions/workflows/ci.yml)
 
-**Status (v0.8.7):** 35 months of VAHAN registrations for Delhi, Karnataka and Maharashtra, a
+**Status (v0.8.8):** 35 months of VAHAN registrations for Delhi, Karnataka and Maharashtra, a
 clause-level policy matrix, 16 traced charging observations, and a five-year total cost of
 ownership model. Every figure in the note is generated from the data in this repository.
 

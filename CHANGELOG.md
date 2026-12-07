@@ -4,6 +4,26 @@ All notable changes to the tracker. Format follows Keep a Changelog.
 Every data refresh gets an entry here even when nothing else changes, because the commit history is
 the evidence that the tracker is maintained.
 
+## [0.8.8]: 2026-12-07
+
+The three build gates now have negative tests, and a battery that outlasts the horizon is charged
+for the share of its life the horizon uses.
+
+### Added
+- `tests/test_build_note_gates.py` feeds each gate a bad input: an unfilled `{{TOKEN}}`, a cited
+  source id that is not in `sources.csv`, and unverified rows with no `[UNVERIFIED]` marker. Each
+  must raise `BuildError`, and the passing cases must return the cited ids.
+- `battery_charge()` in `03_tco.py`, which returns the battery cost charged in a given year.
+- A test that the out-of-horizon sensitivity sits near the year-5 case instead of dropping to the
+  no-replacement bound.
+
+### Changed
+- `04_build_note.py` moves template rendering and the three gate checks out of `main()`, so both can
+  be tested without rebuilding the note. The note is unchanged apart from its version line.
+- A pack whose replacement falls after the horizon is charged for the share of its life the horizon
+  consumes, which is the full cost less a salvage credit for the life still left. The year-6
+  sensitivity break-even moves from 15.2 to 43.8 km a day. The published scenarios are unchanged.
+
 ## [0.8.7]: 2026-12-07
 
 The TCO model now reads its scenario incentives from `tco_inputs.csv`, so the policy figures behind

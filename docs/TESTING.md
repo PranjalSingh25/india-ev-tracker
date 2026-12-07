@@ -39,7 +39,8 @@ python -m pytest -q
 | `tests/test_hygiene.py` | Relative links resolve, UTF-8 without BOM, consistent line endings, manifest covers every raw file, no local absolute paths, CI and dependency files are present |
 | `tests/test_functions.py` | The fuel map covers all 34 observed labels, classes are disjoint, Indian digit grouping is correct, charging lookups fail rather than guess |
 | `tests/test_clean_vahan.py` | Portal grids parse in both orientations and agree, trailer rows stay out of the denominator, a same-day disagreement raises instead of choosing |
-| `tests/test_tco.py` | Discounting, scenario incentives read from the seed, the battery year, the out-of-horizon case and the break-even search |
+| `tests/test_tco.py` | Discounting, scenario incentives read from the seed, the battery year, the prorated out-of-horizon case and the break-even search |
+| `tests/test_build_note_gates.py` | Each note gate refuses a bad input: an unfilled placeholder, a dangling source id and unmarked unverified rows |
 
 The tests read committed files. They do not call the network, parse a PDF or run the
 pipeline, so a red test points at the repository rather than at a slow rebuild.

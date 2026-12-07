@@ -156,17 +156,17 @@
     },
     {
       "scenario": "sensitivity_battery_replacement_year=6",
-      "label": "no battery replacement inside the horizon",
+      "label": "battery life beyond the horizon, prorated",
       "incentive_ev": 50000,
       "daily_km": 100.0,
-      "ev_tco_per_km": 3.013,
+      "ev_tco_per_km": 3.504,
       "cng_tco_per_km": 4.471,
-      "ev_npv": 451927.0,
+      "ev_npv": 525657.0,
       "cng_npv": 670594.0,
-      "delta_npv": -218667.0,
+      "delta_npv": -144937.0,
       "payback_years": 1,
       "total_km": 150000.0,
-      "break_even_daily_km": 15.2
+      "break_even_daily_km": 43.8
     }
   ],
   "assumption_count": 14,
@@ -186,5 +186,5 @@
     "maintenance_per_km: EV has fewer moving parts; CNG carries engine, gearbox and CNG kit service. Both unverified.",
     "residual_value_pct: Fraction of ex-showroom retained at end of horizon. CNG 3W holds value better in the used market."
   ],
-  "method": "Discounted five-year cash flow in real terms. TCO per km = NPV(total cost) / undiscounted total km. Break-even km found by bisection on the NPV gap between the electric and CNG vehicle."
+  "method": "Discounted five-year cash flow in real terms. TCO per km = NPV(total cost) / undiscounted total km. Break-even km found by bisection on the NPV gap between the electric and CNG vehicle. When the battery outlasts the horizon, its cost is charged for the share of pack life the horizon consumes."
 }

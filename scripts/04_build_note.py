@@ -54,6 +54,37 @@ def source_ids_in(text: str) -> set[str]:
     return set(re.findall(r"\bS\d{3}\b", text))
 
 
+def render(template: str, values: dict[str, str]) -> str:
+    """Strip template comments, then fill the {{TOKEN}} placeholders from values."""
+    text = re.sub(r"<!--.*?-->\s*", "", template, flags=re.S)
+    for key, val in values.items():
+        text = text.replace("{{" + key + "}}", str(val))
+    return text
+
+
+def check_gates(text: str, *, known_sources: set[str], unverified_inputs: bool) -> set[str]:
+    """Refuse to ship text that breaks one of the three build gates.
+
+    The gates are the published guarantee: no placeholder reaches the note, every cited
+    source exists, and unverified rows carry a marker. Returns the cited source ids once
+    all three pass.
+    """
+    leftover = PLACEHOLDER.findall(text)
+    if leftover:
+        raise BuildError(f"unfilled placeholders: {sorted(set(leftover))}")
+
+    cited = source_ids_in(text)
+    dangling = cited - known_sources
+    if dangling:
+        raise BuildError(f"note cites source ids not in sources.csv: {sorted(dangling)}")
+
+    if unverified_inputs and "[UNVERIFIED]" not in text:
+        raise BuildError(
+            "unverified rows are present but the note carries no [UNVERIFIED] marker"
+        )
+    return cited
+
+
 def fmt_num(v: float) -> str:
     """Plain thousands grouping for counts, matching how the note already writes them."""
     return f"{int(round(v)):,}"
@@ -742,7 +773,7 @@ def main() -> int:
         "TITLE_CLAIM": "Delhi is closing the three-wheeler market and nobody has claimed the subsidy",
         "SUBTITLE": (
             "A tracker of EV policy, registrations and charging in Delhi, Maharashtra and "
-            "Karnataka. Version 0.8.7."
+            "Karnataka. Version 0.8.8."
         ),
         "SCOPE_LINE": (
             f"{len(pol)} policy measures in three states, read from the gazette notification, "
@@ -776,30 +807,18 @@ def main() -> int:
     values.update(build_charging_values(chg))
     values.update(build_tco_values(tco))
 
-    text = TEMPLATE.read_text(encoding="utf-8")
-    text = re.sub(r"<!--.*?-->\s*", "", text, flags=re.S)
-    for key, val in values.items():
-        text = text.replace("{{" + key + "}}", str(val))
-
-    leftover = PLACEHOLDER.findall(text)
-    if leftover:
-        raise BuildError(f"unfilled placeholders: {sorted(set(leftover))}")
-
-    known = set(src["source_id"].astype(str))
-    cited = source_ids_in(text)
-    dangling = cited - known
-    if dangling:
-        raise BuildError(f"note cites source ids not in sources.csv: {sorted(dangling)}")
+    text = render(TEMPLATE.read_text(encoding="utf-8"), values)
 
     unverified_inputs = (
         reg["unverified_rows"]
         or int((~up["verified"].astype(str).str.upper().eq("TRUE")).sum())
         or int((~chg["verified"].astype(str).str.upper().eq("TRUE")).sum())
     )
-    if unverified_inputs and "[UNVERIFIED]" not in text:
-        raise BuildError(
-            "unverified rows are present but the note carries no [UNVERIFIED] marker"
-        )
+    cited = check_gates(
+        text,
+        known_sources=set(src["source_id"].astype(str)),
+        unverified_inputs=bool(unverified_inputs),
+    )
 
     OUT.write_text(text, encoding="utf-8", newline="\n")
     print(f"[04_build_note] wrote {OUT.relative_to(ROOT)}")

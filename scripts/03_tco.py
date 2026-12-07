@@ -82,6 +82,24 @@ def npv(rate: float, cashflows: list[float]) -> float:
     return sum(cf / ((1 + rate) ** t) for t, cf in enumerate(cashflows))
 
 
+def battery_charge(p: dict, *, year: int, horizon: int, battery_year: int) -> float:
+    """Battery cost charged in one year of the horizon.
+
+    A replacement that falls inside the horizon is charged in full in its year. When the
+    pack outlasts the horizon, the horizon is charged for the share of pack life it
+    consumes: the full replacement cost less a salvage credit for the life still left at
+    the end. Without that share, a longer battery life would read as a cheaper vehicle.
+    """
+    if year > horizon:
+        return 0.0
+    cost = p["battery_replacement_cost"]["ev"]
+    if year == battery_year:
+        return cost
+    if battery_year > horizon and year == horizon:
+        return cost * horizon / battery_year
+    return 0.0
+
+
 def vehicle_cashflows(p: dict, *, ev: bool, daily_km: float, incentive: float,
                       horizon: int, battery_year: int, elec_rate: float) -> list[float]:
     days = p["days_per_year"]["ev" if ev else "cng"]
@@ -103,8 +121,8 @@ def vehicle_cashflows(p: dict, *, ev: bool, daily_km: float, incentive: float,
     flows = [capex]
     for year in range(1, horizon + 1):
         cf = energy + maintenance + insurance
-        if ev and year == battery_year:
-            cf += p["battery_replacement_cost"]["ev"]
+        if ev:
+            cf += battery_charge(p, year=year, horizon=horizon, battery_year=battery_year)
         flows.append(cf)
 
     residual_pct = p["residual_value_pct"]["ev" if ev else "cng"]
@@ -203,9 +221,9 @@ def main() -> int:
             r = evaluate(p, **kwargs)
             label = f"{name} = {v}"
             if name == "battery_replacement_year" and int(v) > horizon:
-                # A replacement dated after the horizon never happens inside it. The row is
-                # a bound on battery cost, not a year, and is labelled as such.
-                label = "no battery replacement inside the horizon"
+                # No replacement falls inside the horizon, so the row charges the share of
+                # pack life the horizon uses rather than the full pack or nothing.
+                label = "battery life beyond the horizon, prorated"
             rows.append({
                 "scenario": f"sensitivity_{name}={v}", "label": label,
                 "incentive_ev": base_incentive, "daily_km": kwargs["daily_km"],
@@ -228,7 +246,8 @@ def main() -> int:
         "method": (
             "Discounted five-year cash flow in real terms. TCO per km = NPV(total cost) / "
             "undiscounted total km. Break-even km found by bisection on the NPV gap between "
-            "the electric and CNG vehicle."
+            "the electric and CNG vehicle. When the battery outlasts the horizon, its cost "
+            "is charged for the share of pack life the horizon consumes."
         ),
     }, indent=2), encoding="utf-8", newline="\n")
 
