@@ -38,10 +38,15 @@ the build if one is missing. Editing the map requires a dated `CHANGELOG.md` ent
 because a wrong entry silently moves the EV count. QA-016 records the first time this control fired
 and what it caught.
 
+VAHAN lists the two battery-electric labels separately, and the tracker treats them as one category.
+The labels swap across the series, so a split would put a collapse beside a boom when the fleet may
+have moved from one label to the other. The note reports the combined battery-electric series and
+names both labels. QA-018 records that additivity is unproven.
+
 | VAHAN fuel label (as printed) | Class | Note |
 |---|---|---|
-| `ELECTRIC(BOV)` | EV | Battery-operated vehicle. Counted with `PURE EV` in the summed BEV series. |
-| `PURE EV` | EV | Treated as BEV. Counted with `ELECTRIC(BOV)`; the overlap is unresolved (QA-018). |
+| `ELECTRIC(BOV)` | EV | Battery-operated vehicle. VAHAN lists it separately; counted in the combined BEV series with `PURE EV`. |
+| `PURE EV` | EV | VAHAN lists it separately; counted in the combined BEV series with `ELECTRIC(BOV)`. Additivity is unproven (QA-018). |
 | `PLUG-IN HYBRID EV` | Not EV | PHEV. Excluded; carried as `fuel_class = OTHER`. |
 | `STRONG HYBRID EV` | Not EV | The label contains "EV". It is not one. Excluded. |
 | `FUEL CELL HYDROGEN` | Not EV | Excluded; carried as `fuel_class = OTHER`. |

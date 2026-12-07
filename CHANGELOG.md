@@ -4,6 +4,20 @@ All notable changes to the tracker. Format follows Keep a Changelog.
 Every data refresh gets an entry here even when nothing else changes, because the commit history is
 the evidence that the tracker is maintained.
 
+## [0.8.4]: 2026-12-07
+
+The two battery-electric fuel labels are reported as one category. VAHAN lists `ELECTRIC(BOV)` and
+`PURE EV` separately, and a split would show a collapse in one and a boom in the other when the fleet
+may have moved between labels. The note states the decision, and QA-018 stays open because additivity
+is still unproven.
+
+### Changed
+- The note's registration section names both labels, states that the tracker treats them as one
+  battery-electric category, and keeps the caveat that additivity is unproven.
+- `definitions.md` records the same decision against both labels.
+- QA-018's resolution text records the reporting decision without closing the additivity question.
+- The README status line, known limits and update log reflect the decision.
+
 ## [0.8.3]: 2026-12-06
 
 The three state battery-swapping rows are traced to a Ministry of Power reply, closing the last

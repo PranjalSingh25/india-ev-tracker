@@ -1,11 +1,11 @@
 # Detailed change record
 
-This file is the engineering record for the changes that took the tracker from v0.7.2 to v0.8.3.
+This file is the engineering record for the changes that took the tracker from v0.7.2 to v0.8.4.
 `CHANGELOG.md` holds the short, dated entries. This file holds the detail that would otherwise sit
 in commit messages and chat: what was pulled, what the parser does, which figures moved, and what
 was checked before the changes were pushed.
 
-It covers four releases.
+It covers five releases.
 
 | Release | Date | Main change |
 |---|---|---|
@@ -13,8 +13,26 @@ It covers four releases.
 | v0.8.1 | 2026-12-05 | The Maharashtra Government Resolution retrieved and read, closing the last unread instrument in the policy matrix |
 | v0.8.2 | 2026-12-05 | The Parliament replies behind the charging counts retrieved and read, with the state rows corrected and two QA issues closed |
 | v0.8.3 | 2026-12-06 | The state battery-swapping counts traced, QA-015 closed and QA-019 opened, and a test suite with CI added |
+| v0.8.4 | 2026-12-07 | The two battery-electric labels reported as one category, with the decision stated in the note and definitions |
 
 The deck did not change. It stays at v0.6.2 by the author's decision.
+
+---
+
+## v0.8.4: one battery-electric category
+
+VAHAN's fuel list carries `ELECTRIC(BOV)` and `PURE EV` as separate labels. Both appear in the same
+months and the same vehicle classes, and their counts move in opposite directions across the series.
+Splitting the electric total by label would therefore produce a collapse and a boom that may describe
+a change in labelling, with the fleet unchanged.
+
+The tracker keeps both labels in one battery-electric series and says so. The note names the two
+labels, reports the combined figure, and states that a split would mislead. `definitions.md` carries
+the same decision. QA-018 remains open because nothing published establishes whether the labels are
+additive. The combined series is the defensible number, and the flag stays visible in
+`data/clean/cleaning_log.csv`.
+
+No figure moved. The release changes how an existing figure is explained.
 
 ---
 

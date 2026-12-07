@@ -1,12 +1,12 @@
 # Delhi is closing the three-wheeler market and nobody has claimed the subsidy
 
-**A tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.8.3.**
+**A tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.8.4.**
 
 23 policy measures in three states, read from the gazette notification, Government Resolution, Government Order or policy document. Delhi's rows carry clause references; the Maharashtra rows cite S016 and the Karnataka rows cite the Government Order of 11 February 2025. 15 charging observations. 6 incentive-uptake rows. Battery electric vehicles only.
 
 Definitions were fixed before any data was pulled. 19 data, mapping and policy issues are logged in `qa_log.csv`, and 3 of them are still open and named at the end of this note. Figures below are generated from the repository by script unless the sentence names a source.
 
-**Registrations:** 3,570 rows, 2024-01 to 2026-11. 35 months of registration data from three states. Every row traces to the raw export. 3 states over 35 months supports a within-state before-and-after comparison but not a controlled one. The two battery-electric labels swap over the series: ELECTRIC(BOV) ran 3,51,375 in 2024 and 59,599 in 2026 to November, while PURE EV ran 1,50,030 and 7,12,927. Either label alone would show a collapse or a boom that belongs to the label, so both are counted and the overlap is QA-018.
+**Registrations:** 3,570 rows, 2024-01 to 2026-11. 35 months of registration data from three states. Every row traces to the raw export. 3 states over 35 months supports a within-state before-and-after comparison but not a controlled one. VAHAN lists two battery-electric fuel labels, ELECTRIC(BOV) and PURE EV, and the tracker counts both in one battery-electric category. The labels swap over the series: ELECTRIC(BOV) ran 3,51,375 in 2024 and 59,599 in 2026 to November, while PURE EV ran 1,50,030 and 7,12,927. A split by label would show a collapse in one and a boom in the other, and that pattern comes from how VAHAN labels records. Whether the two labels are additive is still unproven, so QA-018 carries that risk.
 
 ## What the registrations show
 
@@ -119,7 +119,7 @@ The costs that sit outside the sticker price are the finance on the rest of the 
 ## What I could not verify
 
 - **QA-014**: Zero e-auto purchase subsidy applications five months after a Rs 50,000 incentive opened, against 12,584 e-2W claims. OPEN - locate the Transport Department incentive dashboard.
-- **QA-018**: VAHAN reports two battery-electric labels, ELECTRIC(BOV) and PURE EV, and both carry a count in 33 of the 35 months in the live pull. OPEN - establish whether the two labels overlap.
+- **QA-018**: VAHAN reports two battery-electric labels, ELECTRIC(BOV) and PURE EV, and both carry a count in 33 of the 35 months in the live pull. OPEN - the labels are reported as one category; additivity is still unproven.
 - **QA-019**: The same battery swapping state table appears in two Ministry of Power replies five months apart: 2,611 stations as on 27 January 2025 (S023) and the same 2,611 as on 1 July 2025 (S022), with the same state values. OPEN - establish whether the BEE table is stale.
 - **Incentive uptake**: all 6 application counts are reported figures. The Transport Department dashboard behind them has not been located.
 

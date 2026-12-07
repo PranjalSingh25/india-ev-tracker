@@ -440,11 +440,14 @@ def build_reg_status(reg: dict) -> str:
             last_complete = str(months[-1]).endswith("-12") if months else True
             tail = "" if last_complete else f" to {MONTHS_LONG[int(str(months[-1])[5:7]) - 1]}"
             label_note = (
-                f" The two battery-electric labels swap over the series: ELECTRIC(BOV) ran "
-                f"{fmt_inr(bov.get(first, 0))} in {first} and {fmt_inr(bov.get(last, 0))} in "
-                f"{last}{tail}, while PURE EV ran {fmt_inr(pure.get(first, 0))} and "
-                f"{fmt_inr(pure.get(last, 0))}. Either label alone would show a collapse or a "
-                "boom that belongs to the label, so both are counted and the overlap is QA-018."
+                f" VAHAN lists two battery-electric fuel labels, ELECTRIC(BOV) and PURE EV, "
+                "and the tracker counts both in one battery-electric category. The labels swap "
+                f"over the series: ELECTRIC(BOV) ran {fmt_inr(bov.get(first, 0))} in {first} and "
+                f"{fmt_inr(bov.get(last, 0))} in {last}{tail}, while PURE EV ran "
+                f"{fmt_inr(pure.get(first, 0))} and {fmt_inr(pure.get(last, 0))}. A split by "
+                "label would show a collapse in one and a boom in the other, and that pattern "
+                "comes from how VAHAN labels records. Whether the two labels are additive is "
+                "still unproven, so QA-018 carries that risk."
             )
 
     if n_un == 0:
@@ -734,7 +737,7 @@ def main() -> int:
         "TITLE_CLAIM": "Delhi is closing the three-wheeler market and nobody has claimed the subsidy",
         "SUBTITLE": (
             "A tracker of EV policy, registrations and charging in Delhi, Maharashtra and "
-            "Karnataka. Version 0.8.3."
+            "Karnataka. Version 0.8.4."
         ),
         "SCOPE_LINE": (
             f"{len(pol)} policy measures in three states, read from the gazette notification, "

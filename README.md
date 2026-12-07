@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/PranjalSingh25/india-ev-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/PranjalSingh25/india-ev-tracker/actions/workflows/ci.yml)
 
-**Status (v0.8.3): policy matrix complete for three states with the Maharashtra GR read, three single-state all-fuel VAHAN pulls loaded, EV share computed per state and month, the charging counts traced to the Parliament replies, and a test suite with CI running on every push.**
+**Status (v0.8.4): policy matrix complete for three states with the Maharashtra GR read, three single-state all-fuel VAHAN pulls loaded, EV share computed per state and month, the charging counts traced to the Parliament replies, the two battery-electric labels reported as one category, and a test suite with CI running on every push.**
 
 **Start here:** [the note](note/EV_Note_v1.md) · [the 9-slide deck](deck/EV_Deck_Consulting_v1.pptx) (built at v0.6.2; `deck/README.md` lists what has moved since) · [the QA log](qa_log.csv) · [sources](sources.csv)
 
@@ -31,7 +31,7 @@ The three states use three different instruments:
 
 They publish in different formats, on different dates, under different definitions. This tracker
 asks whether policy intensity, measured consistently, tracks registrations, and records where the
-published data cannot answer the question. At v0.8.3 it can describe the policy instruments, expose
+published data cannot answer the question. At v0.8.4 it can describe the policy instruments, expose
 the charging conflict, and plot 35 months of real VAHAN registrations for each state with its own
 EV share. A movement after a policy date is still not evidence that the instrument caused it.
 
@@ -149,10 +149,10 @@ CNG 3W. Incentive applications by segment for Delhi.
 
 - The registration series is per state, but the pulls were made in one sitting and VAHAN revises
   backwards. A share is computed only where a state-month has an all-fuel denominator. See QA-017.
-- The two battery-electric fuel labels swap places across the series, so the summed total is the
-  only defensible series and the split is reported rather than explained. The Delhi diagnostic shows
-  both labels across the same vehicle classes, which rules out a split by class but not an overlap.
-  See QA-018.
+- VAHAN lists the two battery-electric labels separately, and the tracker reports them as one
+  battery-electric category. A split would show a collapse in one label and a boom in the other, and
+  the Delhi diagnostic shows both labels across the same vehicle classes. Whether the labels are
+  additive is unproven, so the combined series carries that risk. See QA-018.
 - The pulls were taken on 4 December 2026, which leaves the most recent month short of its final
   count. VAHAN revises backwards and the size of that revision is not published.
 - VAHAN coverage is not universal. Where the portal reports an RTO coverage line it is recorded
@@ -166,7 +166,7 @@ CNG 3W. Incentive applications by segment for Delhi.
 
 ## 6. What remains
 
-The repository is complete at v0.8.3 for what it claims. These are the upgrades that would let it
+The repository is complete at v0.8.4 for what it claims. These are the upgrades that would let it
 claim more, in the order they unlock the most.
 
 | # | Work | Blocked on | Unlocks |
@@ -178,8 +178,8 @@ claim more, in the order they unlock the most.
 
 The Maharashtra GR came off this list at v0.8.1, the Parliament replies behind the charging counts
 at v0.8.2, and the state battery-swapping reply at v0.8.3. Per-state pulls and the all-fuel
-denominator came off at v0.8.0. The two battery-electric labels still cannot be separated with
-confidence, so the summed series is what the note reports.
+denominator came off at v0.8.0. The two battery-electric labels are now reported as one category,
+with QA-018 recording that additivity is unproven.
 
 The deck is not on that list because the decision has been taken: it stays at v0.6.2. It is final
 by the author's decision, so its version strings, its combined-series framing and its three QA
@@ -192,6 +192,7 @@ move, and the note remains the source of truth wherever the two differ.
 
 | Version | Date | Change |
 |---|---|---|
+| v0.8.4 | 2026-12-07 | The two battery-electric labels reported as one category with the decision stated in the note and definitions; QA-018 kept open for the unproven additivity |
 | v0.8.3 | 2026-12-06 | State battery-swapping counts traced to the Ministry of Power reply of 24 July 2025; QA-015 closed and QA-019 opened for the identical table in two replies; pytest suite, ruff config and GitHub Actions CI added |
 | v0.8.2 | 2026-12-05 | Parliament replies retrieved; charging rows verified, state rows rebuilt against two dated annexures; QA-004 and QA-005 closed, QA-015 narrowed to the swapping counts |
 | v0.8.1 | 2026-12-05 | Maharashtra Government Resolution of 23 May 2025 retrieved and read; all seven Maharashtra rows now cite S016 with clause references; QA-010 closed as not stated because the GR carries no total outlay |
@@ -206,7 +207,7 @@ move, and the note remains the source of truth wherever the two differ.
 | v1.0 | planned | Per-state registrations for the three states, charging and bus series, field check |
 
 Full history in [`CHANGELOG.md`](CHANGELOG.md). The detailed engineering record for v0.8.0 to
-v0.8.3, including figures and validation, is in [`docs/CHANGES.md`](docs/CHANGES.md).
+v0.8.4, including figures and validation, is in [`docs/CHANGES.md`](docs/CHANGES.md).
 
 ---
 
