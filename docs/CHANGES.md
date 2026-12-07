@@ -69,6 +69,10 @@ out because PNG bytes can differ across platforms while the data behind them is 
 outputs. Without that, the CI sync check would fail whenever a runner resolved a newer release.
 Python itself is pinned to 3.11 and 3.12 in the workflow matrix.
 
+The pipeline writers now request LF explicitly, so a Windows run and a Linux run produce the same
+bytes. Before this, Windows writes carried CRLF while the repository stored LF, which made every
+local sync check noisy.
+
 The text rules are now enforced rather than remembered: `.gitattributes` normalises text to LF,
 `.editorconfig` fixes UTF-8 and final newlines, and the hygiene tests reject a BOM, mixed line
 endings, trailing whitespace in code, a broken relative link and a raw file without a manifest row.

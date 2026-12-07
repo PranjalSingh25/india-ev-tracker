@@ -187,7 +187,7 @@ def main() -> int:
             })
 
     df = pd.DataFrame(rows)
-    df.to_csv(OUT_CSV, index=False)
+    df.to_csv(OUT_CSV, index=False, lineterminator="\n")
 
     assumptions = sorted(
         f"{k}: {v['note']}" for k, v in p.items() if v["basis"] == "assumption"
@@ -201,7 +201,7 @@ def main() -> int:
             "undiscounted total km. Break-even km found by bisection on the NPV gap between "
             "the electric and CNG vehicle."
         ),
-    }, indent=2), encoding="utf-8")
+    }, indent=2), encoding="utf-8", newline="\n")
 
     print(df[["scenario", "ev_tco_per_km", "cng_tco_per_km", "delta_npv",
               "payback_years", "break_even_daily_km"]].to_string(index=False))

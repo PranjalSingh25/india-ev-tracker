@@ -323,7 +323,7 @@ def write_label_register(df: pd.DataFrame, path: Path) -> pd.DataFrame:
     seen["treatment"] = seen["fuel_label"].str.upper().map(DECLARED_LABELS).fillna("UNCLASSIFIED")
     seen["in_declared_map"] = seen["treatment"].ne("UNCLASSIFIED")
     seen = seen.sort_values(["in_declared_map", "total_count"], ascending=[True, False])
-    seen.to_csv(path, index=False)
+    seen.to_csv(path, index=False, lineterminator="\n")
     return seen
 
 
@@ -584,8 +584,8 @@ def main() -> int:
     logs.extend(overlap_check(clean, found))
 
     out = CLEAN / "registrations.csv"
-    clean.to_csv(out, index=False)
-    pd.DataFrame(logs).to_csv(CLEAN / "cleaning_log.csv", index=False)
+    clean.to_csv(out, index=False, lineterminator="\n")
+    pd.DataFrame(logs).to_csv(CLEAN / "cleaning_log.csv", index=False, lineterminator="\n")
 
     labels = write_label_register(clean, CLEAN / "fuel_labels_observed.csv")
     unmapped = labels[~labels["in_declared_map"]]

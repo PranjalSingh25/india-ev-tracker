@@ -793,7 +793,7 @@ def main() -> int:
             "unverified rows are present but the note carries no [UNVERIFIED] marker"
         )
 
-    OUT.write_text(text, encoding="utf-8")
+    OUT.write_text(text, encoding="utf-8", newline="\n")
     print(f"[04_build_note] wrote {OUT.relative_to(ROOT)}")
     print(f"[04_build_note] {len(cited)} sources cited, all present in sources.csv")
     print("[04_build_note] gates passed: placeholders filled, sources resolved, unverified marked")

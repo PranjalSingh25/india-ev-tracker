@@ -40,6 +40,8 @@ gains a test suite, a linter configuration and a CI workflow.
 - Removed an unused `csv` import and two unused loop variables, and made every `zip` explicit about
   whether lengths may differ.
 - An f-string with no placeholders in the cleaner's failure message.
+- Generated CSV, JSON and Markdown now use LF on every platform, so a Windows run and a Linux run
+  produce the same bytes.
 
 ### Closed
 - **QA-015.** The state battery-swapping counts are in the annexure to the Ministry of Power reply

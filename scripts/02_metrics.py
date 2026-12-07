@@ -431,7 +431,9 @@ def main() -> int:
         str(chart_uptake(metrics["uptake"]).relative_to(ROOT)).replace("\\", "/"),
     ]
     (DATA / "metrics.json").write_text(
-        json.dumps(json_safe(metrics), indent=2, allow_nan=False), encoding="utf-8"
+        json.dumps(json_safe(metrics), indent=2, allow_nan=False),
+        encoding="utf-8",
+        newline="\n",
     )
 
     reg = metrics["registrations"]
