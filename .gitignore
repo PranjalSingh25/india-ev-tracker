@@ -43,6 +43,9 @@ deck/*.pptx
 !deck/EV_Deck_Consulting_v1.pptx
 note/*.pdf
 
+# Working inbox for files supplied by the author. Not part of the repository.
+data/Req data/
+
 # Editor
 .vscode/
 .idea/

@@ -4,6 +4,29 @@ All notable changes to the tracker. Format follows Keep a Changelog.
 Every data refresh gets an entry here even when nothing else changes, because the commit history is
 the evidence that the tracker is maintained.
 
+## [0.8.5]: 2026-12-07
+
+A BEE annual report supplies an earlier national station count, 26,367 as on 31 March 2025, which
+sits alongside the Parliament replies without reconciling with them. The Delhi policy gazette is
+stored locally and settles the e-auto incentive clause as 4.3.1. The eDistrict portal and two annual
+reports were checked for the open data gaps and carry neither figure, so QA-014 and QA-019 move to
+the upgrade list.
+
+### Added
+- **S024, Bureau of Energy Efficiency Annual Report 2024-25.** 26,367 public EV charging stations as
+  on 31 March 2025, printed page 54.
+- A national charging row for that count, dated 2025-03-31.
+- The Delhi policy gazette in `data/raw/delhi_ev_policy_20260630.pdf`, with a manifest row.
+
+### Changed
+- The Delhi e-auto purchase incentive cites clause 4.3.1, the clause that carries the year-wise
+  table. The earlier 4.3 was the section heading.
+- The note's charging finding names the BEE count and keeps it out of any growth calculation.
+- QA-004 records the third station count. QA-014 and QA-019 record what was checked and are listed
+  as upgrades.
+- The README section is now "Upgrades" and says no RTI is planned.
+- `data/Req data/` is ignored as a working inbox.
+
 ## [0.8.4]: 2026-12-07
 
 The two battery-electric fuel labels are reported as one category. VAHAN lists `ELECTRIC(BOV)` and

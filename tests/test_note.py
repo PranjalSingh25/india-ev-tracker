@@ -57,7 +57,7 @@ def test_charging_counts_match_the_seed(note, charging):
     verified = sum(1 for row in charging if row["verified"].upper() == "TRUE")
     assert f"holds {len(charging)} charging observations" in note
     assert f"{verified} of them are verified" in note
-    assert "Every charging row is traced to a primary reply" in note
+    assert "Every charging row is traced to a primary document" in note
 
 
 def test_reported_uptake_is_marked(note):

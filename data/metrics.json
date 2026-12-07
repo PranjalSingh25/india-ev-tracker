@@ -1668,6 +1668,15 @@
         "source_id": "S019",
         "verified": true,
         "note": "Lok Sabha Unstarred Question 3760. The reply calls these EV chargers and says the total includes 1,139 battery swapping station chargers."
+      },
+      {
+        "state": "India",
+        "count_type": "public_charging_stations",
+        "count": 26367,
+        "as_of": "2025-03-31",
+        "source_id": "S024",
+        "verified": true,
+        "note": "BEE Annual Report 2024-25, printed page 54: 26,367 public EV charging stations installed as on 31 March 2025. An earlier station count from a third source."
       }
     ],
     "conflict": {
@@ -1681,14 +1690,14 @@
       "unreconciled_pairs": [
         {
           "from": {
-            "count": 29151,
-            "as_of": "2025-12-16"
+            "count": 26367,
+            "as_of": "2025-03-31"
           },
           "to": {
             "count": 52718,
             "as_of": "2026-07-29"
           },
-          "delta": 23567,
+          "delta": 26351,
           "days": null,
           "why_unresolved": "Same unit, seven months apart. The July reply attributes its figure to the BHEL portal and the December reply names no source, so the pair is not a like-for-like series."
         }

@@ -289,9 +289,9 @@ def build_uptake_values(up: pd.DataFrame, pol: pd.DataFrame) -> dict:
         f"| Goods carriers (N1) | Up to Rs {fmt_inr(cap_n1)} | {goods} | {goods_scr} | "
         f"{fmt_short(mandate_n1)} |\n\n"
         f"*Source: S015 for the application counts, as of {fmt_long(as_of)}; S013 for the incentive amounts "
-        "and mandate dates. [UNVERIFIED] These are reported figures. The Transport Department "
-        "dashboard behind them has not been located, so no count here has been traced to a "
-        "primary record. See QA-014.*"
+        "and mandate dates. [UNVERIFIED] These are reported figures. The eDistrict Delhi portal "
+        "publishes portal-wide totals but no segment-level incentive counts, so no count here has "
+        "been traced to a primary record. See QA-014.*"
     )
 
     return {
@@ -311,10 +311,12 @@ def build_charging_values(chg: pd.DataFrame) -> dict:
     jul_date = "2026-07-29"
     fast_date = "2026-07-21"
     aug_date = "2026-08-07"
+    mar_date = "2025-03-31"
     dec, dec_src = charging_value(chg, "public_charging_stations", dec_date)
     jul, jul_src = charging_value(chg, "public_charging_stations", jul_date)
     fast, fast_src = charging_value(chg, "public_charging_stations_with_car_fast_charger", fast_date)
     pts, pts_src = charging_value(chg, "ev_chargers", aug_date)
+    mar, mar_src = charging_value(chg, "public_charging_stations", mar_date)
     dl_jul = state_charging_value(chg, "Delhi", jul_date)
     ka_jul = state_charging_value(chg, "Karnataka", jul_date)
     mh_jul = state_charging_value(chg, "Maharashtra", jul_date)
@@ -338,9 +340,11 @@ def build_charging_values(chg: pd.DataFrame) -> dict:
         f"it to BHEL. The gap between them is {delta}.\n\n"
         "Both figures are now traced to the reply that carries them, and they still do not form a "
         "series. One counts installations over a five year window, the other points at a live "
-        "portal, and neither defines what a station is. The count also moved in the other direction "
-        "earlier: a PIB release of 1 August 2025 (S020) put the total at 29,277 on Ministry of "
-        "Power inputs. This tracker does not compute a growth rate across these figures (QA-004). "
+        "portal, and neither defines what a station is. The count also moved in the other direction: "
+        "a PIB release of 1 August 2025 (S020) put the total at 29,277 on Ministry of Power inputs, "
+        "below the December figure. A Bureau of Energy Efficiency annual report gives 26,367 as on "
+        "31 March 2025 (S024), an earlier count from a third source. This tracker does not compute a "
+        "growth rate across these figures (QA-004). "
         f"The July reply also gives the state split: Maharashtra {fmt_inr(mh_jul)}, Karnataka "
         f"{fmt_inr(ka_jul)} and Delhi {fmt_inr(dl_jul)}.\n\n"
         f"A third figure of {fmt_inr(pts)} in {month_label(aug_date)} counts EV chargers, "
@@ -355,10 +359,11 @@ def build_charging_values(chg: pd.DataFrame) -> dict:
         f" [UNVERIFIED] {unverified} of the {n_rows} charging rows are reported figures, "
         "not counts traced to a primary reply."
         if unverified
-        else " Every charging row is traced to a primary reply."
+        else " Every charging row is traced to a primary document."
     )
     f3_evidence = (
         "| Figure | Unit | As of | Source |\n|---|---|---|---|\n"
+        f"| {fmt_inr(mar)} | public charging stations | {mar_date} | {mar_src} |\n"
         f"| {fmt_inr(dec)} | public charging stations | {dec_date} | {dec_src} |\n"
         f"| {fmt_inr(jul)} | public charging stations | {jul_date} | {jul_src} |\n"
         f"| {fmt_inr(fast)} | stations with a car fast charger | {fast_date} | {fast_src} |\n"
@@ -539,7 +544,8 @@ def build_unverified_list(qa: pd.DataFrame, reg: dict, chg: pd.DataFrame, up: pd
     if n_unver_up:
         items.append(
             f"- **Incentive uptake**: all {n_unver_up} application counts are reported figures. "
-            "The Transport Department dashboard behind them has not been located."
+            "The eDistrict Delhi portal publishes portal-wide totals but no segment-level incentive "
+            "counts."
         )
     n_unver_chg = int((~chg["verified"].astype(str).str.upper().eq("TRUE")).sum())
     if n_unver_chg:
@@ -737,7 +743,7 @@ def main() -> int:
         "TITLE_CLAIM": "Delhi is closing the three-wheeler market and nobody has claimed the subsidy",
         "SUBTITLE": (
             "A tracker of EV policy, registrations and charging in Delhi, Maharashtra and "
-            "Karnataka. Version 0.8.4."
+            "Karnataka. Version 0.8.5."
         ),
         "SCOPE_LINE": (
             f"{len(pol)} policy measures in three states, read from the gazette notification, "

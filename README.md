@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/PranjalSingh25/india-ev-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/PranjalSingh25/india-ev-tracker/actions/workflows/ci.yml)
 
-**Status (v0.8.4): policy matrix complete for three states with the Maharashtra GR read, three single-state all-fuel VAHAN pulls loaded, EV share computed per state and month, the charging counts traced to the Parliament replies, the two battery-electric labels reported as one category, and a test suite with CI running on every push.**
+**Status (v0.8.5): policy matrix complete for three states with the Maharashtra GR read, three single-state all-fuel VAHAN pulls loaded, EV share computed per state and month, the charging counts traced to primary documents, the two battery-electric labels reported as one category, and a test suite with CI running on every push.**
 
 **Start here:** [the note](note/EV_Note_v1.md) · [the 9-slide deck](deck/EV_Deck_Consulting_v1.pptx) (built at v0.6.2; `deck/README.md` lists what has moved since) · [the QA log](qa_log.csv) · [sources](sources.csv)
 
@@ -31,7 +31,7 @@ The three states use three different instruments:
 
 They publish in different formats, on different dates, under different definitions. This tracker
 asks whether policy intensity, measured consistently, tracks registrations, and records where the
-published data cannot answer the question. At v0.8.4 it can describe the policy instruments, expose
+published data cannot answer the question. At v0.8.5 it can describe the policy instruments, expose
 the charging conflict, and plot 35 months of real VAHAN registrations for each state with its own
 EV share. A movement after a policy date is still not evidence that the instrument caused it.
 
@@ -161,25 +161,29 @@ CNG 3W. Incentive applications by segment for Delhi.
   Haryana.
 - The Delhi incentive-uptake counts in `data/seed/uptake_seed.csv` come from a news report, not from
   the Transport Department dashboard. They are marked unverified and reported as reported figures.
+  The eDistrict Delhi portal publishes portal-wide service and application totals, not EV incentive
+  counts by segment, so it cannot replace the news report. See QA-014.
 
 ---
 
-## 6. What remains
+## 6. Upgrades
 
-The repository is complete at v0.8.4 for what it claims. These are the upgrades that would let it
-claim more, in the order they unlock the most.
+The repository is complete at v0.8.5 for what it claims. The items below are upgrades, not open
+tasks, and no RTI is planned. Each would need a document to surface publicly or a field visit.
 
-| # | Work | Blocked on | Unlocks |
+| # | Upgrade | Needs | Would unlock |
 |---|---|---|---|
-| 1 | Delhi Transport Department incentive dashboard | Location | Closing QA-014 and replacing reported uptake with an official count |
-| 2 | A later Ministry of Power reply on battery swapping | Retrieval | Testing whether the BEE table moved after 1 July 2025, which would close QA-019 |
-| 3 | A field check of 20 public chargers in Delhi | Travel | The charging section moves from reported counts to observation |
-| 4 | A fresh pull after the revision window settles | Time | Final rather than provisional counts for the most recent months |
+| 1 | A segment-level Delhi incentive count | A published dashboard or departmental table | Closing QA-014 and replacing reported uptake with an official count |
+| 2 | A later Ministry of Power or BEE reply on battery swapping | A reply that carries a later state table | Testing whether the BEE table moved after 1 July 2025, which would close QA-019 |
+| 3 | A published VAHAN fuel-label definition | A VAHAN or MoRTH clarification | Closing QA-018 and allowing a split by battery-electric label |
+| 4 | A field check of 20 public chargers in Delhi | A visit | The charging section moves from reported counts to observation |
+| 5 | A fresh VAHAN pull after the revision window settles | Time | Final rather than provisional counts for the most recent months |
 
 The Maharashtra GR came off this list at v0.8.1, the Parliament replies behind the charging counts
 at v0.8.2, and the state battery-swapping reply at v0.8.3. Per-state pulls and the all-fuel
 denominator came off at v0.8.0. The two battery-electric labels are now reported as one category,
-with QA-018 recording that additivity is unproven.
+with QA-018 recording that additivity is unproven. The eDistrict portal and two annual reports were
+checked at v0.8.5; none of them carries the figures QA-014 or QA-019 needs.
 
 The deck is not on that list because the decision has been taken: it stays at v0.6.2. It is final
 by the author's decision, so its version strings, its combined-series framing and its three QA
@@ -192,6 +196,7 @@ move, and the note remains the source of truth wherever the two differ.
 
 | Version | Date | Change |
 |---|---|---|
+| v0.8.5 | 2026-12-07 | BEE annual report adds a 26,367 station count as on 31 March 2025; Delhi gazette stored locally and the e-auto incentive clause corrected to 4.3.1; eDistrict and two annual reports checked, with QA-014 and QA-019 moved to the upgrade list |
 | v0.8.4 | 2026-12-07 | The two battery-electric labels reported as one category with the decision stated in the note and definitions; QA-018 kept open for the unproven additivity |
 | v0.8.3 | 2026-12-06 | State battery-swapping counts traced to the Ministry of Power reply of 24 July 2025; QA-015 closed and QA-019 opened for the identical table in two replies; pytest suite, ruff config and GitHub Actions CI added |
 | v0.8.2 | 2026-12-05 | Parliament replies retrieved; charging rows verified, state rows rebuilt against two dated annexures; QA-004 and QA-005 closed, QA-015 narrowed to the swapping counts |
@@ -207,7 +212,7 @@ move, and the note remains the source of truth wherever the two differ.
 | v1.0 | planned | Per-state registrations for the three states, charging and bus series, field check |
 
 Full history in [`CHANGELOG.md`](CHANGELOG.md). The detailed engineering record for v0.8.0 to
-v0.8.4, including figures and validation, is in [`docs/CHANGES.md`](docs/CHANGES.md).
+v0.8.5, including figures and validation, is in [`docs/CHANGES.md`](docs/CHANGES.md).
 
 ---
 

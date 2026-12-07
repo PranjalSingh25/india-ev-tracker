@@ -14,3 +14,4 @@ India,public_charging_stations,29151,2025-12-16,S017,TRUE,"8,805 fast and 20,346
 India,public_charging_stations,52718,2026-07-29,S021,TRUE,"Rajya Sabha Unstarred Question 2333, as on 29.07.2026, per BHEL. Lok Sabha Question 453 of 21 July 2026 gives the same total without a count date."
 India,public_charging_stations_with_car_fast_charger,16561,2026-07-21,S018,TRUE,"Stations equipped with a fast charger for cars, from Lok Sabha Unstarred Question 453. Narrower count, not comparable with the 52,718 total, and dated by the reply."
 India,ev_chargers,67657,2026-08-07,S019,TRUE,"Lok Sabha Unstarred Question 3760. The reply calls these EV chargers and says the total includes 1,139 battery swapping station chargers."
+India,public_charging_stations,26367,2025-03-31,S024,TRUE,"BEE Annual Report 2024-25, printed page 54: 26,367 public EV charging stations installed as on 31 March 2025. An earlier station count from a third source."

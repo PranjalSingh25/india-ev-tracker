@@ -1,8 +1,8 @@
 # Delhi is closing the three-wheeler market and nobody has claimed the subsidy
 
-**A tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.8.4.**
+**A tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.8.5.**
 
-23 policy measures in three states, read from the gazette notification, Government Resolution, Government Order or policy document. Delhi's rows carry clause references; the Maharashtra rows cite S016 and the Karnataka rows cite the Government Order of 11 February 2025. 15 charging observations. 6 incentive-uptake rows. Battery electric vehicles only.
+23 policy measures in three states, read from the gazette notification, Government Resolution, Government Order or policy document. Delhi's rows carry clause references; the Maharashtra rows cite S016 and the Karnataka rows cite the Government Order of 11 February 2025. 16 charging observations. 6 incentive-uptake rows. Battery electric vehicles only.
 
 Definitions were fixed before any data was pulled. 19 data, mapping and policy issues are logged in `qa_log.csv`, and 3 of them are still open and named at the end of this note. Figures below are generated from the repository by script unless the sentence names a source.
 
@@ -54,29 +54,30 @@ As of that date the deadline was five weeks away and the incentive had drawn no 
 | Three-wheelers (L5M) | Rs 50,000 | **0** | **0** | 1 Jan 2027 |
 | Goods carriers (N1) | Up to Rs 1,00,000 | 37 | 1 | 1 Jan 2027 |
 
-*Source: S015 for the application counts, as of 26 November 2026; S013 for the incentive amounts and mandate dates. [UNVERIFIED] These are reported figures. The Transport Department dashboard behind them has not been located, so no count here has been traced to a primary record. See QA-014.*
+*Source: S015 for the application counts, as of 26 November 2026; S013 for the incentive amounts and mandate dates. [UNVERIFIED] These are reported figures. The eDistrict Delhi portal publishes portal-wide totals but no segment-level incentive counts, so no count here has been traced to a primary record. See QA-014.*
 
 ---
 
 ## Finding 3: The charging numbers do not reconcile
 
-This tracker holds 15 charging observations across 4 counting units. 15 of them are verified. The gap sits in the published record.
+This tracker holds 16 charging observations across 4 counting units. 16 of them are verified. The gap sits in the published record.
 
 India's public charging network is reported as 29,151 stations in December 2025 and 52,718 stations in July 2026. The first figure comes from Lok Sabha Unstarred Question 2567, which lists installations by state over five years and splits them into 8,805 fast and 20,346 slow. The second comes from Rajya Sabha Unstarred Question 2333, which dates it to 29 July 2026 and attributes it to BHEL. The gap between them is 23,567.
 
-Both figures are now traced to the reply that carries them, and they still do not form a series. One counts installations over a five year window, the other points at a live portal, and neither defines what a station is. The count also moved in the other direction earlier: a PIB release of 1 August 2025 (S020) put the total at 29,277 on Ministry of Power inputs. This tracker does not compute a growth rate across these figures (QA-004). The July reply also gives the state split: Maharashtra 6,985, Karnataka 6,805 and Delhi 2,370.
+Both figures are now traced to the reply that carries them, and they still do not form a series. One counts installations over a five year window, the other points at a live portal, and neither defines what a station is. The count also moved in the other direction: a PIB release of 1 August 2025 (S020) put the total at 29,277 on Ministry of Power inputs, below the December figure. A Bureau of Energy Efficiency annual report gives 26,367 as on 31 March 2025 (S024), an earlier count from a third source. This tracker does not compute a growth rate across these figures (QA-004). The July reply also gives the state split: Maharashtra 6,985, Karnataka 6,805 and Delhi 2,370.
 
 A third figure of 67,657 in August 2026 counts EV chargers, including 1,139 at battery swapping stations. That is a different unit and cannot be compared with any station count. The Ministry of Power also reports 2,611 battery swapping stations as on 1 July 2025, with Delhi 878, Karnataka 347 and Maharashtra 24. Swapping is a separate unit and stays out of the station totals.
 
 | Figure | Unit | As of | Source |
 |---|---|---|---|
+| 26,367 | public charging stations | 2025-03-31 | S024 |
 | 29,151 | public charging stations | 2025-12-16 | S017 |
 | 52,718 | public charging stations | 2026-07-29 | S021 |
 | 16,561 | stations with a car fast charger | 2026-07-21 | S018 |
 | 67,657 | EV chargers, including swapping station chargers | 2026-08-07 | S019 |
 | 2,611 | battery swapping stations | 2025-07-01 | S022 |
 
-*Station counts and charger counts are never summed or plotted on one axis.* Every charging row is traced to a primary reply.
+*Station counts and charger counts are never summed or plotted on one axis.* Every charging row is traced to a primary document.
 
 ---
 
@@ -118,10 +119,10 @@ The costs that sit outside the sticker price are the finance on the rest of the 
 
 ## What I could not verify
 
-- **QA-014**: Zero e-auto purchase subsidy applications five months after a Rs 50,000 incentive opened, against 12,584 e-2W claims. OPEN - locate the Transport Department incentive dashboard.
-- **QA-018**: VAHAN reports two battery-electric labels, ELECTRIC(BOV) and PURE EV, and both carry a count in 33 of the 35 months in the live pull. OPEN - the labels are reported as one category; additivity is still unproven.
-- **QA-019**: The same battery swapping state table appears in two Ministry of Power replies five months apart: 2,611 stations as on 27 January 2025 (S023) and the same 2,611 as on 1 July 2025 (S022), with the same state values. OPEN - establish whether the BEE table is stale.
-- **Incentive uptake**: all 6 application counts are reported figures. The Transport Department dashboard behind them has not been located.
+- **QA-014**: Zero e-auto purchase subsidy applications five months after a Rs 50,000 incentive opened, against 12,584 e-2W claims. OPEN - the eDistrict portal publishes portal-wide counts only; listed as an upgrade.
+- **QA-018**: VAHAN reports two battery-electric labels, ELECTRIC(BOV) and PURE EV, and both carry a count in 33 of the 35 months in the live pull. OPEN - reported as one category; additivity unproven; listed as an upgrade.
+- **QA-019**: The same battery swapping state table appears in two Ministry of Power replies five months apart: 2,611 stations as on 27 January 2025 (S023) and the same 2,611 as on 1 July 2025 (S022), with the same state values. OPEN - neither annual report carries a state-wise table; listed as an upgrade.
+- **Incentive uptake**: all 6 application counts are reported figures. The eDistrict Delhi portal publishes portal-wide totals but no segment-level incentive counts.
 
 ---
 

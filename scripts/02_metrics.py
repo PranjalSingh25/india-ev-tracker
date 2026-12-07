@@ -291,6 +291,7 @@ def chart_charging(charging: dict) -> Path:
     ind = df[df["state"] == "India"].copy()
 
     ORDER = [
+        ("public_charging_stations", "2025-03-31"),
         ("public_charging_stations", "2025-12-16"),
         ("public_charging_stations", "2026-07-29"),
         ("public_charging_stations_with_car_fast_charger", "2026-07-21"),
@@ -331,19 +332,19 @@ def chart_charging(charging: dict) -> Path:
     ax.grid(False)
     ax.spines["left"].set_visible(False)
 
-    # The unreconciled pair is the first two bars, both station counts, same unit.
-    d0 = date.fromisoformat(str(rows[0]["as_of"])[:10])
-    d1 = date.fromisoformat(str(rows[1]["as_of"])[:10])
+    # The unreconciled pair is the December and July station bars, same unit.
+    d0 = date.fromisoformat(str(rows[1]["as_of"])[:10])
+    d1 = date.fromisoformat(str(rows[2]["as_of"])[:10])
     gap = (d1.year - d0.year) * 12 + (d1.month - d0.month)
-    delta = values[1] - values[0]
+    delta = values[2] - values[1]
     y_arrow = max(values) * 1.16
-    ax.annotate("", xy=(1, y_arrow), xytext=(0, y_arrow),
+    ax.annotate("", xy=(2, y_arrow), xytext=(1, y_arrow),
                 arrowprops=dict(arrowstyle="<->", color=WARN, linewidth=1.2))
-    ax.text(0.5, y_arrow + max(values) * 0.03,
+    ax.text(1.5, y_arrow + max(values) * 0.03,
             f"+{delta:,} stations in {gap} months,\nlater reply cites the BHEL portal",
             ha="center", va="bottom", fontsize=8.5, color=WARN)
     fig.text(0.01, 0.01,
-             "Source: Lok Sabha replies of 16 Dec 2025, 21 Jul 2026 and 11 Aug 2026; Rajya Sabha reply of 7 Aug 2026. See QA-004.",
+             "Source: Lok Sabha replies of 16 Dec 2025, 21 Jul 2026 and 11 Aug 2026; Rajya Sabha reply of 7 Aug 2026; BEE Annual Report 2024-25. See QA-004.",
              fontsize=7, color=MUTED)
     fig.tight_layout()
     out = CHARTS / "chart3_charging_count.png"

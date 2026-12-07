@@ -1,11 +1,11 @@
 # Detailed change record
 
-This file is the engineering record for the changes that took the tracker from v0.7.2 to v0.8.4.
+This file is the engineering record for the changes that took the tracker from v0.7.2 to v0.8.5.
 `CHANGELOG.md` holds the short, dated entries. This file holds the detail that would otherwise sit
 in commit messages and chat: what was pulled, what the parser does, which figures moved, and what
 was checked before the changes were pushed.
 
-It covers five releases.
+It covers six releases.
 
 | Release | Date | Main change |
 |---|---|---|
@@ -14,8 +14,48 @@ It covers five releases.
 | v0.8.2 | 2026-12-05 | The Parliament replies behind the charging counts retrieved and read, with the state rows corrected and two QA issues closed |
 | v0.8.3 | 2026-12-06 | The state battery-swapping counts traced, QA-015 closed and QA-019 opened, and a test suite with CI added |
 | v0.8.4 | 2026-12-07 | The two battery-electric labels reported as one category, with the decision stated in the note and definitions |
+| v0.8.5 | 2026-12-07 | A BEE annual report adds an earlier station count, the Delhi gazette settles the e-auto clause, and the eDistrict check leaves QA-014 and QA-019 as upgrades |
 
 The deck did not change. It stays at v0.6.2 by the author's decision.
+
+---
+
+## v0.8.5: an earlier station count, and two checks that did not close
+
+### The BEE annual report
+
+The Bureau of Energy Efficiency Annual Report 2024-25, in its e-mobility section, states that 26,367
+public EV charging stations were installed as on 31 March 2025. The report is a scanned PDF, so the
+figure was read from page 54 as an image, because the page carries no text layer.
+
+It is a third national station count, earlier than both Parliament replies. The December 2025 reply
+gives 29,151 and the July 2026 reply gives 52,718. A PIB release of August 2025 gives 29,277. The
+figures come from different sources and none of them defines a station the same way, so the note
+adds the earlier count and keeps the no-growth-rate rule.
+
+### The Delhi gazette
+
+The notified Delhi policy was already cited as S013 but had not been stored. It is now in
+`data/raw/`, and reading it settled a clause-reference disagreement: the e-auto purchase incentive
+sits in clause 4.3.1, while 4.3 is the section heading. `policy_seed.csv` and the TCO input note now
+agree on 4.3.1.
+
+### The eDistrict portal
+
+The portal at edistrict.delhi.gov.in publishes portal-wide statistics: departments onboarded,
+services onboarded, registered users, applications received, certificates downloaded and users
+online. On 7 December 2026 the page reported 13,797,404 applications across 455 services. It does
+not break applications down by service, segment or stage on the public page, so it cannot replace
+the news report behind the incentive-uptake table. QA-014 stays open.
+
+### The two annual reports
+
+The BEE Annual Report 2024-25 and the Ministry of Power Annual Report 2025-26 were checked for a
+state-wise battery swapping table. Neither carries one. The BEE report mentions the swapping
+guidelines of 10 January 2025 without a count. QA-019 therefore keeps the 1 July 2025 observation
+and stays open.
+
+No RTI is planned. QA-014, QA-018 and QA-019 are listed as upgrades in the README.
 
 ---
 

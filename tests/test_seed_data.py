@@ -53,6 +53,7 @@ def test_charging_has_no_unverified_rows(charging):
 def test_published_charging_figures(charging):
     lookup = {(r["state"], r["count_type"], r["as_of"]): int(r["count"]) for r in charging}
     assert lookup[("India", "public_charging_stations", "2025-12-16")] == 29151
+    assert lookup[("India", "public_charging_stations", "2025-03-31")] == 26367
     assert lookup[("India", "public_charging_stations", "2026-07-29")] == 52718
     assert lookup[("India", "public_charging_stations_with_car_fast_charger", "2026-07-21")] == 16561
     assert lookup[("India", "ev_chargers", "2026-08-07")] == 67657
