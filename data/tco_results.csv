@@ -10,4 +10,4 @@ sensitivity_electricity_rate=7.5,electricity_rate = 7.5,50000,100.0,3.603,4.471,
 sensitivity_electricity_rate=9.0,electricity_rate = 9.0,50000,100.0,3.722,4.471,558370.0,670594.0,-112224.0,1,150000.0,53.2
 sensitivity_battery_replacement_year=4,battery_replacement_year = 4,50000,100.0,3.65,4.471,547481.0,670594.0,-123113.0,1,150000.0,52.3
 sensitivity_battery_replacement_year=5,battery_replacement_year = 5,50000,100.0,3.603,4.471,540403.0,670594.0,-130191.0,1,150000.0,49.5
-sensitivity_battery_replacement_year=6,battery_replacement_year = 6,50000,100.0,3.013,4.471,451927.0,670594.0,-218667.0,1,150000.0,15.2
+sensitivity_battery_replacement_year=6,no battery replacement inside the horizon,50000,100.0,3.013,4.471,451927.0,670594.0,-218667.0,1,150000.0,15.2

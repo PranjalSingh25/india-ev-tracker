@@ -7,7 +7,6 @@ import re
 import zipfile
 
 TEXT_SUFFIXES = {".md", ".csv", ".json", ".py", ".txt", ".yml", ".yaml", ".toml"}
-SKIP_PARTS = {".git", "data/Req data", "__pycache__", ".pytest_cache", ".ruff_cache"}
 
 
 def _text_files(root: pathlib.Path):

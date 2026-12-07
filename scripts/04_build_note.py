@@ -742,7 +742,7 @@ def main() -> int:
         "TITLE_CLAIM": "Delhi is closing the three-wheeler market and nobody has claimed the subsidy",
         "SUBTITLE": (
             "A tracker of EV policy, registrations and charging in Delhi, Maharashtra and "
-            "Karnataka. Version 0.8.6."
+            "Karnataka. Version 0.8.7."
         ),
         "SCOPE_LINE": (
             f"{len(pol)} policy measures in three states, read from the gazette notification, "

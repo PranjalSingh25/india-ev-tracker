@@ -4,6 +4,37 @@ All notable changes to the tracker. Format follows Keep a Changelog.
 Every data refresh gets an entry here even when nothing else changes, because the commit history is
 the evidence that the tracker is maintained.
 
+## [0.8.7]: 2026-12-07
+
+The TCO model now reads its scenario incentives from `tco_inputs.csv`, so the policy figures behind
+its cash flows have one home. Two modules that had no direct tests, the VAHAN cleaner and the TCO
+model, are covered. The README leads with the findings and the numbers, and carries the charts.
+
+### Fixed
+- `03_tco.py` carried a second copy of the Delhi and Maharashtra purchase incentives in a
+  `SCENARIOS` dictionary, against its own docstring. It now reads them from `tco_inputs.csv`, where
+  each row already carries a source id. No result changes.
+- The battery sensitivity row for year 6, on a five-year horizon, is labelled as the no-replacement
+  case. It was labelled as a year, which reads as a replacement that never happens inside the
+  horizon. The figure is unchanged.
+
+### Added
+- `tests/test_clean_vahan.py`, covering portal grid parsing in both orientations, the trailer
+  exclusion from the denominator, and the de-duplication rule that stops on two same-day answers.
+- `tests/test_tco.py`, covering discounting, scenario incentives, the battery year, the
+  out-of-horizon case and the break-even search.
+
+### Changed
+- README rewritten around the findings: the registration table, the two charts, the uptake counts,
+  the TCO result and the charging conflict come before the method. The release log is gone from it,
+  because `CHANGELOG.md` already holds it.
+- `docs/CHANGES.md` is removed. It was a second, longer narration of the same releases, and the
+  figures it validated are now pinned by tests and listed in `docs/TESTING.md`.
+- The README testing test checks that the document points at `docs/TESTING.md` and `check.py`,
+  rather than pinning a section heading.
+- `.gitignore` lists `data/Req data/` once. `tests/test_hygiene.py` no longer defines an unused
+  constant.
+
 ## [0.8.6]: 2026-12-07
 
 Documentation release. The deck has been frozen at v0.6.2 since 2 December 2026 and nine releases

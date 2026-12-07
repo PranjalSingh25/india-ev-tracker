@@ -27,9 +27,15 @@ OUT_CSV = ROOT / "data" / "tco_results.csv"
 OUT_JSON = ROOT / "data" / "tco_results.json"
 
 SCENARIOS = {
-    "no_incentive":   {"incentive_ev": 0,     "label": "No state incentive"},
-    "delhi_2026":     {"incentive_ev": 50000, "label": "Delhi policy, year 1"},
-    "maharashtra_2025": {"incentive_ev": 30000, "label": "Maharashtra 2025"},
+    "no_incentive": {"incentive_param": None, "label": "No state incentive"},
+    "delhi_2026": {
+        "incentive_param": "state_purchase_incentive_delhi",
+        "label": "Delhi policy, year 1",
+    },
+    "maharashtra_2025": {
+        "incentive_param": "state_purchase_incentive_maharashtra",
+        "label": "Maharashtra 2025",
+    },
 }
 
 SENSITIVITY = {
@@ -55,6 +61,20 @@ def load_inputs(path: Path = INPUTS) -> dict:
             "note": r["note"],
         }
     return out
+
+
+def scenario_incentive(p: dict, param: str | None) -> float:
+    """Read a scenario's purchase incentive from tco_inputs.csv.
+
+    The incentive is a policy figure with its own source row, so the model reads it from
+    the seed rather than carrying a second copy in this file.
+    """
+    if param is None:
+        return 0
+    if param not in p:
+        raise KeyError(f"tco_inputs.csv has no row for {param!r}")
+    value = float(p[param]["ev"])
+    return int(value) if value.is_integer() else value
 
 
 def npv(rate: float, cashflows: list[float]) -> float:
@@ -155,20 +175,24 @@ def main() -> int:
     base_batt = int(p["battery_replacement_year"]["ev"])
 
     rows = []
+    incentives = {
+        key: scenario_incentive(p, sc["incentive_param"]) for key, sc in SCENARIOS.items()
+    }
     for key, sc in SCENARIOS.items():
-        r = evaluate(p, daily_km=base_km, incentive=sc["incentive_ev"], horizon=horizon,
+        incentive = incentives[key]
+        r = evaluate(p, daily_km=base_km, incentive=incentive, horizon=horizon,
                      battery_year=base_batt, elec_rate=base_elec, rate=rate)
-        be = break_even_km(p, incentive=sc["incentive_ev"], horizon=horizon,
+        be = break_even_km(p, incentive=incentive, horizon=horizon,
                            battery_year=base_batt, elec_rate=base_elec, rate=rate)
         rows.append({
-            "scenario": key, "label": sc["label"], "incentive_ev": sc["incentive_ev"],
+            "scenario": key, "label": sc["label"], "incentive_ev": incentive,
             "daily_km": base_km, **r, "break_even_daily_km": be,
         })
 
-    base = SCENARIOS["delhi_2026"]
+    base_incentive = incentives["delhi_2026"]
     for name, values in SENSITIVITY.items():
         for v in values:
-            kwargs = dict(daily_km=base_km, incentive=base["incentive_ev"], horizon=horizon,
+            kwargs = dict(daily_km=base_km, incentive=base_incentive, horizon=horizon,
                           battery_year=base_batt, elec_rate=base_elec, rate=rate)
             if name == "daily_km":
                 kwargs["daily_km"] = v
@@ -177,12 +201,17 @@ def main() -> int:
             else:
                 kwargs["battery_year"] = int(v)
             r = evaluate(p, **kwargs)
+            label = f"{name} = {v}"
+            if name == "battery_replacement_year" and int(v) > horizon:
+                # A replacement dated after the horizon never happens inside it. The row is
+                # a bound on battery cost, not a year, and is labelled as such.
+                label = "no battery replacement inside the horizon"
             rows.append({
-                "scenario": f"sensitivity_{name}={v}", "label": f"{name} = {v}",
-                "incentive_ev": base["incentive_ev"], "daily_km": kwargs["daily_km"],
+                "scenario": f"sensitivity_{name}={v}", "label": label,
+                "incentive_ev": base_incentive, "daily_km": kwargs["daily_km"],
                 **r,
                 "break_even_daily_km": break_even_km(
-                    p, incentive=base["incentive_ev"], horizon=horizon,
+                    p, incentive=base_incentive, horizon=horizon,
                     battery_year=kwargs["battery_year"], elec_rate=kwargs["elec_rate"], rate=rate),
             })
 

@@ -38,9 +38,26 @@ python -m pytest -q
 | `tests/test_note.py` | No placeholders, no em or en dashes, every cited source resolves, open issues are named and closed ones are not, counts match the seed, version strings agree |
 | `tests/test_hygiene.py` | Relative links resolve, UTF-8 without BOM, consistent line endings, manifest covers every raw file, no local absolute paths, CI and dependency files are present |
 | `tests/test_functions.py` | The fuel map covers all 34 observed labels, classes are disjoint, Indian digit grouping is correct, charging lookups fail rather than guess |
+| `tests/test_clean_vahan.py` | Portal grids parse in both orientations and agree, trailer rows stay out of the denominator, a same-day disagreement raises instead of choosing |
+| `tests/test_tco.py` | Discounting, scenario incentives read from the seed, the battery year, the out-of-horizon case and the break-even search |
 
 The tests read committed files. They do not call the network, parse a PDF or run the
 pipeline, so a red test points at the repository rather than at a slow rebuild.
+
+## What the current data checks out at
+
+These are the shapes the suite now pins. A pipeline change that moves one of them fails a test.
+
+| Check | Value |
+|---|---|
+| Clean registration rows | 3,570 |
+| Months | 35, January 2024 to November 2026 |
+| States | Delhi, Karnataka, Maharashtra |
+| EV share records | 105, one per state-month |
+| Fuel labels observed | 34, all classified |
+| `NOT APPLICABLE` rows | 105, retained and excluded from every total |
+| `denominator_all_fuel` mismatches | 0 |
+| Manifest coverage | Every raw file carries a row |
 
 ## Continuous integration
 

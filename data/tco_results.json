@@ -156,7 +156,7 @@
     },
     {
       "scenario": "sensitivity_battery_replacement_year=6",
-      "label": "battery_replacement_year = 6",
+      "label": "no battery replacement inside the horizon",
       "incentive_ev": 50000,
       "daily_km": 100.0,
       "ev_tco_per_km": 3.013,

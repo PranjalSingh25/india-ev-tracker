@@ -85,11 +85,6 @@ def changelog() -> str:
 
 
 @pytest.fixture(scope="session")
-def docs_changes() -> str:
-    return read_text("docs/CHANGES.md")
-
-
-@pytest.fixture(scope="session")
 def deck_readme() -> str:
     return read_text("deck/README.md")
 

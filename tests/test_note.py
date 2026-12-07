@@ -24,11 +24,10 @@ def test_cited_sources_resolve(note, sources):
     assert cited <= set(sources), cited - set(sources)
 
 
-def test_version_agrees_everywhere(note, readme, changelog, docs_changes, version):
+def test_version_agrees_everywhere(note, readme, changelog, version):
     assert f"Version {version}" in note
     assert f"Status (v{version})" in readme
     assert f"## [{version}]" in changelog
-    assert f"| v{version} |" in docs_changes
 
 
 def test_qa_counts_match_the_log(note, qa):
@@ -77,7 +76,6 @@ def test_deck_version_is_left_alone(deck_readme):
     assert "built at v0.6.2" in deck_readme
 
 
-def test_readme_has_testing_section(readme):
-    assert "## 8. Testing and CI" in readme
+def test_readme_points_at_the_testing_doc(readme):
     assert "docs/TESTING.md" in readme
     assert "python check.py" in readme
