@@ -4,6 +4,22 @@ All notable changes to the tracker. Format follows Keep a Changelog.
 Every data refresh gets an entry here even when nothing else changes, because the commit history is
 the evidence that the tracker is maintained.
 
+## [0.8.6]: 2026-12-07
+
+Documentation release. The deck has been frozen at v0.6.2 since 2 December 2026 and nine releases
+have landed since, so the repository now carries a single factual record of what moved and what it
+means for each slide. No data, figure or chart changed.
+
+### Added
+- `deck/CHANGES-SINCE-DECK.md`: the nine releases since the build, the registration, policy,
+  charging and uptake changes they carried, the movement in the QA log from 16 issues to 19, and a
+  status row for every slide.
+
+### Changed
+- `deck/README.md` records the repository at v0.8.6 and links the new record. The rules and the
+  recorded exceptions are unchanged.
+- README links the new record from the "Start here" line and from the deck paragraph in section 6.
+
 ## [0.8.5]: 2026-12-07
 
 A BEE annual report supplies an earlier national station count, 26,367 as on 31 March 2025, which

@@ -33,8 +33,12 @@ which are registered as S013 and S014.
 
 ## Outstanding on the deck
 
+The release-by-release record, with a status row for each slide, is in
+[`CHANGES-SINCE-DECK.md`](CHANGES-SINCE-DECK.md). This section covers the rules and the exceptions
+that need a decision.
+
 **Version lag, and it is deliberate.** The deck was built at v0.6.2 and says so on slides 3, 7 and
-9. Slide 3 also states 16 issues logged, 9 closed and 7 open. The repository is at v0.8.3 with 19
+9. Slide 3 also states 16 issues logged, 9 closed and 7 open. The repository is at v0.8.6 with 19
 issues, 16 closed and 3 open. Since the deck was built, QA-008 and QA-017 were closed by the
 per-state all-fuel pulls, QA-010 was closed by the Maharashtra GR, QA-013 was closed against
 clause 3.1 and 4.7.1 of the gazette, QA-004 and QA-005 were closed by the Parliament replies, QA-015

@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/PranjalSingh25/india-ev-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/PranjalSingh25/india-ev-tracker/actions/workflows/ci.yml)
 
-**Status (v0.8.5): policy matrix complete for three states with the Maharashtra GR read, three single-state all-fuel VAHAN pulls loaded, EV share computed per state and month, the charging counts traced to primary documents, the two battery-electric labels reported as one category, and a test suite with CI running on every push.**
+**Status (v0.8.6): policy matrix complete for three states with the Maharashtra GR read, three single-state all-fuel VAHAN pulls loaded, EV share computed per state and month, the charging counts traced to primary documents, the two battery-electric labels reported as one category, and a test suite with CI running on every push.**
 
-**Start here:** [the note](note/EV_Note_v1.md) · [the 9-slide deck](deck/EV_Deck_Consulting_v1.pptx) (built at v0.6.2; `deck/README.md` lists what has moved since) · [the QA log](qa_log.csv) · [sources](sources.csv)
+**Start here:** [the note](note/EV_Note_v1.md) · [the 9-slide deck](deck/EV_Deck_Consulting_v1.pptx) (built at v0.6.2; [what has changed since](deck/CHANGES-SINCE-DECK.md)) · [the QA log](qa_log.csv) · [sources](sources.csv)
 
 Delhi notified an EV policy in June 2026 that allows only electric three-wheelers to be registered
 from 1 January 2027. It attached a Rs 50,000 incentive to the switch and reported zero three-wheeler
@@ -31,7 +31,7 @@ The three states use three different instruments:
 
 They publish in different formats, on different dates, under different definitions. This tracker
 asks whether policy intensity, measured consistently, tracks registrations, and records where the
-published data cannot answer the question. At v0.8.5 it can describe the policy instruments, expose
+published data cannot answer the question. At v0.8.6 it can describe the policy instruments, expose
 the charging conflict, and plot 35 months of real VAHAN registrations for each state with its own
 EV share. A movement after a policy date is still not evidence that the instrument caused it.
 
@@ -168,7 +168,7 @@ CNG 3W. Incentive applications by segment for Delhi.
 
 ## 6. Upgrades
 
-The repository is complete at v0.8.5 for what it claims. The items below are upgrades, not open
+The repository is complete at v0.8.6 for what it claims. The items below are upgrades, not open
 tasks, and no RTI is planned. Each would need a document to surface publicly or a field visit.
 
 | # | Upgrade | Needs | Would unlock |
@@ -187,8 +187,9 @@ checked at v0.8.5; none of them carries the figures QA-014 or QA-019 needs.
 
 The deck is not on that list because the decision has been taken: it stays at v0.6.2. It is final
 by the author's decision, so its version strings, its combined-series framing and its three QA
-counts lag the repository. `deck/README.md` records exactly which numbers a future rebuild would
-move, and the note remains the source of truth wherever the two differ.
+counts lag the repository. The record of what moved since the build, release by release and slide by
+slide, is in [`deck/CHANGES-SINCE-DECK.md`](deck/CHANGES-SINCE-DECK.md). `deck/README.md` holds the
+rules for a rebuild. The note remains the source of truth wherever the two differ.
 
 ---
 
@@ -196,6 +197,7 @@ move, and the note remains the source of truth wherever the two differ.
 
 | Version | Date | Change |
 |---|---|---|
+| v0.8.6 | 2026-12-07 | Documentation release. Adds `deck/CHANGES-SINCE-DECK.md`, a factual record of the nine releases since the deck was built at v0.6.2, with a status row for each slide. Corrects the stale version line in `deck/README.md`. No data or figure changes. |
 | v0.8.5 | 2026-12-07 | BEE annual report adds a 26,367 station count as on 31 March 2025; Delhi gazette stored locally and the e-auto incentive clause corrected to 4.3.1; eDistrict and two annual reports checked, with QA-014 and QA-019 moved to the upgrade list |
 | v0.8.4 | 2026-12-07 | The two battery-electric labels reported as one category with the decision stated in the note and definitions; QA-018 kept open for the unproven additivity |
 | v0.8.3 | 2026-12-06 | State battery-swapping counts traced to the Ministry of Power reply of 24 July 2025; QA-015 closed and QA-019 opened for the identical table in two replies; pytest suite, ruff config and GitHub Actions CI added |
@@ -212,7 +214,7 @@ move, and the note remains the source of truth wherever the two differ.
 | v1.0 | planned | Per-state registrations for the three states, charging and bus series, field check |
 
 Full history in [`CHANGELOG.md`](CHANGELOG.md). The detailed engineering record for v0.8.0 to
-v0.8.5, including figures and validation, is in [`docs/CHANGES.md`](docs/CHANGES.md).
+v0.8.6, including figures and validation, is in [`docs/CHANGES.md`](docs/CHANGES.md).
 
 ---
 

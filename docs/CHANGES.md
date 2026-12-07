@@ -1,11 +1,11 @@
 # Detailed change record
 
-This file is the engineering record for the changes that took the tracker from v0.7.2 to v0.8.5.
+This file is the engineering record for the changes that took the tracker from v0.7.2 to v0.8.6.
 `CHANGELOG.md` holds the short, dated entries. This file holds the detail that would otherwise sit
 in commit messages and chat: what was pulled, what the parser does, which figures moved, and what
 was checked before the changes were pushed.
 
-It covers six releases.
+It covers seven releases.
 
 | Release | Date | Main change |
 |---|---|---|
@@ -15,8 +15,25 @@ It covers six releases.
 | v0.8.3 | 2026-12-06 | The state battery-swapping counts traced, QA-015 closed and QA-019 opened, and a test suite with CI added |
 | v0.8.4 | 2026-12-07 | The two battery-electric labels reported as one category, with the decision stated in the note and definitions |
 | v0.8.5 | 2026-12-07 | A BEE annual report adds an earlier station count, the Delhi gazette settles the e-auto clause, and the eDistrict check leaves QA-014 and QA-019 as upgrades |
+| v0.8.6 | 2026-12-07 | A documentation release that records what the nine releases since the deck build changed, slide by slide |
 
 The deck did not change. It stays at v0.6.2 by the author's decision.
+
+---
+
+## v0.8.6: the deck, and what moved after it
+
+The deck was built at v0.6.2 on 2 December 2026 and has not been touched since. Nine releases landed
+after it, which left the repository with its history in two places, the changelog and this file.
+Neither is organised by slide, so a reader who opened the deck had no way to tell which of its
+numbers still held.
+
+`deck/CHANGES-SINCE-DECK.md` closes that gap. It has a row per release, a summary of the
+registration, policy, charging and uptake changes, the movement in the QA log from 16 issues to 19,
+and a status row for each of the nine slides. The slide rows separate the ones that hold from the
+ones a rebuild would change.
+
+No data changed. The deck file is byte-identical, and `test_deck_is_unchanged` still enforces that.
 
 ---
 
