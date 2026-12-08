@@ -131,9 +131,3 @@ that step is manual and documented in `data/raw/README.md`.
   portal-wide totals, not counts by segment.
 - Registration is not sale and not vehicle on road. A vehicle registered in Delhi may operate in
   Haryana.
-
-## Author
-
-Built by Pranjal Singh, a chemical engineering undergraduate at Delhi Technological University,
-graduating in 2027. The deck is at v2, tracking v0.8.8;
-[`deck/CHANGES-SINCE-DECK.md`](deck/CHANGES-SINCE-DECK.md) records what has moved since.
