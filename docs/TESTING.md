@@ -93,5 +93,6 @@ Add or edit the seed row, add the manifest row if a file is new, and update the 
 builder if the published sentence changes. Then run `python check.py`. A pinned figure
 that moves will fail a test on purpose, so the change and the test move together.
 
-The deck is out of scope. It stays at v0.6.2 and the tests only confirm that it still has
-nine slides.
+The deck is out of scope for the pipeline. A hygiene test confirms that
+`deck/EV_Deck_Consulting_v2.pptx` still has nine slides. The slide text and chart values are checked
+by hand against the note whenever the deck is rebuilt.

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/PranjalSingh25/india-ev-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/PranjalSingh25/india-ev-tracker/actions/workflows/ci.yml)
 
-**Status (v0.8.8):** 35 months of VAHAN registrations for Delhi, Karnataka and Maharashtra, a
+**Status (v0.9.0):** 35 months of VAHAN registrations for Delhi, Karnataka and Maharashtra, a
 clause-level policy matrix, 16 traced charging observations, and a five-year total cost of
 ownership model. Every figure in the note is generated from the data in this repository.
 
@@ -26,15 +26,18 @@ three-wheeler applicants five months later.
 
 ![Electric vehicle registrations by state](charts/chart1_registrations.png)
 
-Delhi had the highest EV share in 2025 and the slowest growth. Karnataka and Maharashtra grew about
-50 percent on the same months of 2025, and Karnataka now has the highest share. A movement after a
-policy date is not evidence that the policy caused it.
+Delhi had the highest EV share in 2025 and the weakest year-to-date growth, but the shortfall sits
+in January to June 2026, before its new policy took effect on 1 July. Split at that date, Delhi's
+EV registrations were 9.1% lower in January to June and 21.4% higher in July to October, against
+51.9% and 53.2% in Karnataka and 35.7% and 60.9% in Maharashtra. The tracker holds no policy row
+for Delhi's earlier period, and a movement after a policy date is not evidence that the policy
+caused it.
 
 ### The subsidy nobody claimed
 
 By 26 November 2026, 12,584 two-wheeler buyers had claimed a Delhi purchase incentive. Three-wheeler
-buyers had claimed none, with the electric-only deadline five weeks away. Goods vehicle operators
-had claimed 37.
+buyers had claimed none, with the electric-only deadline then five weeks away. Goods vehicle
+operators had claimed 37.
 
 ![Incentive applications by segment](charts/chart4_incentive_uptake.png)
 
@@ -131,3 +134,8 @@ that step is manual and documented in `data/raw/README.md`.
   portal-wide totals, not counts by segment.
 - Registration is not sale and not vehicle on road. A vehicle registered in Delhi may operate in
   Haryana.
+
+## Author
+
+Pranjal Singh, B.Tech Chemical Engineering, Delhi Technological University. The repository is at
+[github.com/PranjalSingh25/india-ev-tracker](https://github.com/PranjalSingh25/india-ev-tracker).

@@ -4,6 +4,32 @@ All notable changes to the tracker. Format follows Keep a Changelog.
 Every data refresh gets an entry here even when nothing else changes, because the commit history is
 the evidence that the tracker is maintained.
 
+## [0.9.0]: 2026-12-08
+
+The registrations comparison is now split at Delhi's policy date, because the year-to-date figure
+mixed six months before the policy with four after it.
+
+### Added
+- `compute_policy_windows()` in `02_metrics.py`: EV registrations and share for the same calendar
+  months of 2025 and 2026, January to June and July to October, for every state. The newest month
+  is left out because VAHAN revises it.
+- A "Before and after Delhi's policy date" section in the note, generated from those windows.
+- An "At a glance" table at the top of the note with the registration growth, the Delhi split, the
+  incentive uptake, the charging counts and the TCO break-even, all computed from the same inputs
+  as the sections below.
+- Tests for the window arithmetic, for the new note section and for the summary block.
+
+### Changed
+- `chart1_registrations.png` now marks the three effective dates, read from S013, S016 and S003.
+  QA-010 closed at v0.8.1, which was the condition for switching the markers on.
+- The README now reports Delhi's January to June and July to October changes, so the year-to-date
+  figure no longer carries the whole story on its own.
+- `deck/EV_Deck_Consulting_v2.pptx` is rebuilt at v0.9.0. Slide 4 draws purchase and scrappage
+  claims as two labelled series, slide 5 reports the two policy windows, slide 6 drops the 81
+  percent increase across two station definitions, and the unregistered publication names are gone.
+  `deck/README.md` and `deck/CHANGES-SINCE-DECK.md` are rewritten for this build.
+- The README ends with an author line again.
+
 ## [0.8.8]: 2026-12-07
 
 The three build gates now have negative tests, and a battery that outlasts the horizon is charged

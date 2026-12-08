@@ -88,3 +88,27 @@ def test_uptake_section_matches_the_seed(metrics, uptake):
     assert section["verified_rows"] == 0
     assert section["unverified_rows"] == 6
     assert section["as_of"] == "2026-11-26"
+
+
+def test_policy_windows_split_at_delhi_date(metrics):
+    pw = metrics["registrations"]["policy_windows"]
+    assert pw["split_month"] == 7 and pw["year"] == 2026 and pw["prev_year"] == 2025
+    delhi_pre = pw["windows"]["pre"]["Delhi"]
+    delhi_post = pw["windows"]["post"]["Delhi"]
+    assert (delhi_pre["first_month"], delhi_pre["last_month"]) == (1, 6)
+    assert (delhi_post["first_month"], delhi_post["last_month"]) == (7, 10)
+    assert delhi_pre["change_pct"] < 0 < delhi_post["change_pct"]
+
+
+def test_policy_windows_cover_the_year_to_date_total(metrics):
+    # The two windows plus November must add up to the January to November total in the note.
+    reg = metrics["registrations"]
+    pw = reg["policy_windows"]["windows"]
+    nov = {r["state"]: r["count"] for r in reg["monthly_series"] if r["month"] == "2026-11"}
+    ytd = {}
+    for r in reg["monthly_series"]:
+        if r["month"].startswith("2026-"):
+            ytd[r["state"]] = ytd.get(r["state"], 0) + r["count"]
+    for state, total in ytd.items():
+        parts = pw["pre"][state]["ev_cur"] + pw["post"][state]["ev_cur"] + nov[state]
+        assert round(parts) == round(total), state

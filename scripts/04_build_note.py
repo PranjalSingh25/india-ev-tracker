@@ -611,6 +611,141 @@ def build_recommendation(pol: pd.DataFrame) -> str:
     )
 
 
+def build_at_a_glance(reg: dict, tco: dict, up: pd.DataFrame, chg: pd.DataFrame) -> str:
+    """The five findings in one block, computed from the same inputs as the sections below."""
+    series = reg["monthly_series"]
+    latest = max(reg["months_covered"])
+    cur_year, prev_year, last_month = latest[:4], str(int(latest[:4]) - 1), latest[5:7]
+
+    def ytd(state: str, year: str) -> int:
+        return sum(r["count"] for r in series
+                   if r["state"] == state and r["month"].startswith(year + "-")
+                   and r["month"][5:7] <= last_month)
+
+    growth = {}
+    for state in reg["states_covered"]:
+        prev = ytd(state, prev_year)
+        growth[state] = (ytd(state, cur_year) - prev) / prev * 100 if prev else 0.0
+    parts = [f"{state} {growth[state]:+.1f} percent" for state in reg["states_covered"]]
+    reg_line = ", ".join(parts[:-1]) + f" and {parts[-1]}"
+
+    wins = reg["policy_windows"]["windows"]
+    pre, post = wins["pre"]["Delhi"], wins["post"]["Delhi"]
+    split_line = (
+        f"{pre['change_pct']:+.1f} percent in {MONTHS_LONG[pre['first_month'] - 1]} to "
+        f"{MONTHS_LONG[pre['last_month'] - 1]}, {post['change_pct']:+.1f} percent in "
+        f"{MONTHS_LONG[post['first_month'] - 1]} to {MONTHS_LONG[post['last_month'] - 1]}; "
+        f"EV share {pre['share_prev'] * 100:.1f} to {pre['share_cur'] * 100:.1f} percent, then "
+        f"{post['share_prev'] * 100:.1f} to {post['share_cur'] * 100:.1f} percent."
+    )
+
+    purchase = up[up["incentive_type"].astype(str).str.lower() == "purchase"]
+    scrap = up[up["incentive_type"].astype(str).str.lower() == "scrapping"]
+
+    def claims(frame: pd.DataFrame, segment: str) -> int:
+        rows = frame[frame["segment"].astype(str) == segment]
+        return int(rows["applications"].sum())
+
+    two_w = claims(purchase, "2W")
+    three_w = claims(purchase, "3W_passenger")
+    scrap_two = claims(scrap, "2W")
+    scrap_three = claims(scrap, "3W_passenger")
+    uptake_line = (
+        f"{fmt_inr(three_w)} reported purchase and {fmt_inr(scrap_three)} scrappage claims for "
+        f"three-wheelers by 26 November 2026, against {fmt_inr(two_w)} and {fmt_inr(scrap_two)} "
+        "for two-wheelers. Reported figures, not verified (QA-014)."
+    )
+
+    india = chg[chg["state"].astype(str) == "India"]
+    stations = india[india["count_type"] == "public_charging_stations"].sort_values("as_of")
+    chargers = int(india[india["count_type"] == "ev_chargers"]["count"].sum())
+    swapping = int(india[india["count_type"] == "battery_swapping_stations"]["count"].sum())
+    counts = [fmt_inr(r["count"]) for _, r in stations.iterrows()]
+    station_text = ", ".join(counts[:-1]) + f" and {counts[-1]}"
+    charging_line = (
+        f"{station_text} stations at {num_words(len(stations))} dated releases. A separate panel "
+        f"holds {fmt_inr(chargers)} chargers and {fmt_inr(swapping)} battery-swapping stations. "
+        "No growth rate is computed across them."
+    )
+
+    results = {r["scenario"]: r for r in tco["results"]}
+    base = results.get("delhi_2026") or next(iter(results.values()))
+    no_inc = results.get("no_incentive", base)
+    saving = base["cng_npv"] - base["ev_npv"]
+
+    def break_even(row: dict) -> str:
+        value = row["break_even_daily_km"]
+        return f"{value:.1f} km a day" if value is not None else "beyond 400 km a day"
+
+    tco_line = (
+        f"Rs {base['ev_tco_per_km']:.2f} against Rs {base['cng_tco_per_km']:.2f} per km, "
+        f"Rs {fmt_inr(saving)} cheaper over five years, break-even at {break_even(base)} with the "
+        f"Delhi incentive and {break_even(no_inc)} without it."
+    )
+
+    rows = [
+        ("EV registrations, year to date", reg_line + f" on the same months of {prev_year}."),
+        ("Delhi, split at its 1 July 2026 policy date", split_line),
+        ("The Rs 50,000 three-wheeler incentive", uptake_line),
+        ("Public charging", charging_line),
+        ("Electric against CNG three-wheeler", tco_line),
+    ]
+    table = "| | |\n|---|---|\n" + "\n".join(f"| {label} | {text} |" for label, text in rows)
+    return "## At a glance\n\n" + table
+
+
+def build_reg_windows(reg: dict) -> str:
+    """Split the same-month comparison at the Delhi policy date, or say nothing without a series."""
+    pw = reg.get("policy_windows") or {}
+    wins = pw.get("windows") or {}
+    if not wins.get("pre") or not wins.get("post") or "Delhi" not in wins["pre"]:
+        return ""
+    y, py, split = int(pw["year"]), int(pw["prev_year"]), int(pw["split_month"])
+
+    def span(w: dict) -> str:
+        return f"{MONTHS_LONG[w['first_month'] - 1]} to {MONTHS_LONG[w['last_month'] - 1]}"
+
+    order = ["Delhi"] + sorted(s for s in wins["pre"] if s != "Delhi")
+    rows = []
+    for state in order:
+        for name in ("pre", "post"):
+            w = wins[name].get(state)
+            if w:
+                rows.append(
+                    f"| {state} | {span(w)} | {fmt_inr(w['ev_prev'])} | {fmt_inr(w['ev_cur'])} | "
+                    f"{w['change_pct']:+.1f}% | {w['share_prev'] * 100:.1f}% | "
+                    f"{w['share_cur'] * 100:.1f}% |")
+    d_pre, d_post = wins["pre"]["Delhi"], wins["post"].get("Delhi")
+    if not d_post:
+        return ""
+
+    def more(v: float) -> str:
+        return f"{abs(v):.1f} percent {'more' if v >= 0 else 'fewer'}"
+
+    peers = {s: wins["post"][s]["change_pct"] for s in wins["post"] if s != "Delhi"}
+    peer_text = " and ".join(f"{s} registered {more(v)}" for s, v in sorted(peers.items()))
+    smallest = bool(peers) and d_post["change_pct"] < min(peers.values())
+    return (
+        "### Before and after Delhi's policy date\n\n"
+        f"Delhi's policy took effect on 1 July {y} (S013). The comparison above mixes {split - 1} "
+        f"months before that date with the months after it, so the same calendar months are split "
+        f"here. Each row compares {py} with {y}. {MONTHS_LONG[d_post['last_month']]} is left out "
+        "because VAHAN revises the newest month. The same split is applied to every state so the "
+        "windows are like for like; the Karnataka and Maharashtra instruments took effect in 2025, "
+        "before both windows.\n\n"
+        f"| State | Months | EV registrations {py} | EV registrations {y} | Change | "
+        f"EV share {py} | EV share {y} |\n|---|---|---|---|---|---|---|\n"
+        + "\n".join(rows) + "\n\n"
+        f"Delhi registered {more(d_pre['change_pct'])} electric vehicles in {span(d_pre)} {y} than "
+        f"a year earlier and {more(d_post['change_pct'])} in {span(d_post)}. In {span(d_post)} "
+        f"{peer_text} than a year earlier, so Delhi's growth after the policy date is "
+        f"{'the smallest' if smallest else 'not the smallest'} of the three. The Delhi decline "
+        f"sits in the months before the policy date. This tracker holds no policy row for the "
+        f"earlier period, so it cannot say which incentive applied in {span(d_pre)}, and a "
+        "movement after a date is not evidence that the instrument caused it."
+    )
+
+
 def build_reg_series(reg: dict) -> str:
     """Describe the loaded series on a like-for-like basis, or say nothing if there is no series."""
     months = reg["months_covered"]
@@ -773,7 +908,7 @@ def main() -> int:
         "TITLE_CLAIM": "Delhi is closing the three-wheeler market and nobody has claimed the subsidy",
         "SUBTITLE": (
             "A tracker of EV policy, registrations and charging in Delhi, Maharashtra and "
-            "Karnataka. Version 0.8.8."
+            "Karnataka. Version 0.9.0."
         ),
         "SCOPE_LINE": (
             f"{len(pol)} policy measures in three states, read from the gazette notification, "
@@ -796,6 +931,8 @@ def main() -> int:
         "CHART_4": "![Incentive applications by segment](../charts/chart4_incentive_uptake.png)",
         "REG_STATUS": build_reg_status(reg),
         "REG_SERIES": build_reg_series(reg),
+        "REG_WINDOWS": build_reg_windows(reg),
+        "AT_A_GLANCE": build_at_a_glance(reg, tco, up, chg),
         "RECOMMENDATION": build_recommendation(pol),
         "UNVERIFIED_LIST": build_unverified_list(qa, reg, chg, up),
         "LIMITS": build_limits(reg, pol),

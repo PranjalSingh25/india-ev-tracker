@@ -39,16 +39,62 @@ MUTED = "#8a8a8a"
 ACCENT = "#0b6e4f"
 WARN = "#b3261e"
 
-# Policy markers are switched off. The Maharashtra effective date (2025-04-01) is reported,
-# not read from the GR (QA-010), and a vertical line on a chart invites a causal reading that
-# the data cannot support. The dates are kept here for when QA-010 closes.
-POLICY_EVENTS: list[tuple[str, str, str]] = []
+# Policy markers use effective dates read from the instruments themselves: S013 (Delhi, 1 July
+# 2026), S016 (Maharashtra GR, 01.04.2025, read at QA-010) and S003 (Karnataka Government Order,
+# 11 February 2025). A marker shows when an instrument took effect, not when an effect appeared,
+# and the chart subtitle says so.
+POLICY_EVENTS: list[tuple[str, str, str]] = [
+    ("Delhi", "2026-07-01", "Delhi policy in force"),
+    ("Maharashtra", "2025-04-01", "Maharashtra policy in force"),
+    ("Karnataka", "2025-02-11", "Karnataka order"),
+]
+
+# Delhi's policy took effect on 1 July 2026 (S013). The year-to-date comparison mixes the months
+# before and after that date, so the same calendar months are also split at it.
+POLICY_WINDOW_SPLIT = 7
 
 
 def load_registrations() -> tuple[pd.DataFrame, str]:
     if CLEAN.exists():
         return pd.read_csv(CLEAN), "data/clean/registrations.csv"
     return pd.read_csv(SEED_REG), "data/seed/registrations_seed.csv (SEED - not verified)"
+
+
+def compute_policy_windows(shares: list[dict], months: list[str]) -> dict:
+    """Same-calendar-month comparison split at the Delhi policy date.
+
+    The newest month is left out of the second window because VAHAN revises it.
+    """
+    if not shares or not months:
+        return {}
+    final = str(max(months))
+    year, last_month = int(final[:4]), int(final[5:7])
+    end = last_month - 1
+    if end < POLICY_WINDOW_SPLIT:
+        return {}
+    by = {(r["state"], r["month"]): r for r in shares}
+    states = sorted({r["state"] for r in shares})
+    spans = {"pre": (1, POLICY_WINDOW_SPLIT - 1), "post": (POLICY_WINDOW_SPLIT, end)}
+    windows: dict[str, dict] = {}
+    for name, (lo, hi) in spans.items():
+        for state in states:
+            def total(y: int, lo: int = lo, hi: int = hi, state: str = state):
+                rows = [by.get((state, f"{y}-{m:02d}")) for m in range(lo, hi + 1)]
+                if any(r is None for r in rows):
+                    return None
+                return (sum(r["numerator"] for r in rows), sum(r["denominator"] for r in rows))
+            prev, cur = total(year - 1), total(year)
+            if not prev or not cur or prev[0] <= 0 or prev[1] <= 0 or cur[1] <= 0:
+                continue
+            windows.setdefault(name, {})[state] = {
+                "first_month": lo, "last_month": hi,
+                "ev_prev": int(prev[0]), "ev_cur": int(cur[0]),
+                "change_pct": round((cur[0] - prev[0]) / prev[0] * 100, 1),
+                "share_prev": round(prev[0] / prev[1], 4),
+                "share_cur": round(cur[0] / cur[1], 4),
+            }
+    return {"year": year, "prev_year": year - 1, "split_month": POLICY_WINDOW_SPLIT,
+            "windows": windows}
 
 
 def compute_metrics(df: pd.DataFrame, origin: str) -> dict:
@@ -92,6 +138,8 @@ def compute_metrics(df: pd.DataFrame, origin: str) -> dict:
         "ev_share": shares,
         "monthly_series": by_state_month.round(4).to_dict(orient="records"),
         "ev_by_fuel_year": by_fuel_year,
+        "policy_windows": compute_policy_windows(
+            shares, sorted(df["month"].astype(str).unique().tolist())),
     }
 
 

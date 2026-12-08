@@ -13,9 +13,13 @@
 
 {{METHOD_LINE}}
 
+{{AT_A_GLANCE}}
+
 {{REG_STATUS}}
 
 {{REG_SERIES}}
+
+{{REG_WINDOWS}}
 
 ---
 

@@ -72,10 +72,26 @@ def test_no_stale_claims(note):
     assert "does not compute a growth rate" in note
 
 
-def test_deck_version_is_left_alone(deck_readme):
-    assert "built at v0.6.2" in deck_readme
+def test_deck_readme_describes_the_current_build(deck_readme):
+    assert "Built at v0.9.0" in deck_readme
+    assert "EV_Deck_Consulting_v2.pptx" in deck_readme
+    assert "CHANGES-SINCE-DECK.md" in deck_readme
 
 
 def test_readme_points_at_the_testing_doc(readme):
     assert "docs/TESTING.md" in readme
     assert "python check.py" in readme
+
+
+def test_note_splits_registrations_at_the_delhi_policy_date(note):
+    assert "### Before and after Delhi's policy date" in note
+    assert "no policy row for the earlier period" in note
+
+
+def test_note_opens_with_a_summary(note):
+    summary = note[note.index("## At a glance"):note.index("**Registrations:**")]
+    assert "The Rs 50,000 three-wheeler incentive" in summary
+    assert "Public charging" in summary
+    assert "Electric against CNG three-wheeler" in summary
+    assert "0 reported purchase and 0 scrappage claims" in summary
+    assert "not verified (QA-014)" in summary

@@ -1,10 +1,20 @@
 # Delhi is closing the three-wheeler market and nobody has claimed the subsidy
 
-**A tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.8.8.**
+**A tracker of EV policy, registrations and charging in Delhi, Maharashtra and Karnataka. Version 0.9.0.**
 
 23 policy measures in three states, read from the gazette notification, Government Resolution, Government Order or policy document. Delhi's rows carry clause references; the Maharashtra rows cite S016 and the Karnataka rows cite the Government Order of 11 February 2025. 16 charging observations. 6 incentive-uptake rows. Battery electric vehicles only.
 
 Definitions were fixed before any data was pulled. 19 data, mapping and policy issues are logged in `qa_log.csv`, and 3 of them are still open and named at the end of this note. Figures below are generated from the repository by script unless the sentence names a source.
+
+## At a glance
+
+| | |
+|---|---|
+| EV registrations, year to date | Delhi +6.3 percent, Karnataka +52.5 percent and Maharashtra +50.1 percent on the same months of 2025. |
+| Delhi, split at its 1 July 2026 policy date | -9.1 percent in January to June, +21.4 percent in July to October; EV share 14.7 to 11.7 percent, then 14.1 to 16.1 percent. |
+| The Rs 50,000 three-wheeler incentive | 0 reported purchase and 0 scrappage claims for three-wheelers by 26 November 2026, against 12,584 and 237 for two-wheelers. Reported figures, not verified (QA-014). |
+| Public charging | 26,367, 29,151 and 52,718 stations at three dated releases. A separate panel holds 67,657 chargers and 2,611 battery-swapping stations. No growth rate is computed across them. |
+| Electric against CNG three-wheeler | Rs 3.60 against Rs 4.47 per km, Rs 1,30,191 cheaper over five years, break-even at 49.5 km a day with the Delhi incentive and 68.9 km a day without it. |
 
 **Registrations:** 3,570 rows, 2024-01 to 2026-11. 35 months of registration data from three states. Every row traces to the raw export. 3 states over 35 months supports a within-state before-and-after comparison but not a controlled one. VAHAN lists two battery-electric fuel labels, ELECTRIC(BOV) and PURE EV, and the tracker counts both in one battery-electric category. The labels swap over the series: ELECTRIC(BOV) ran 3,51,375 in 2024 and 59,599 in 2026 to November, while PURE EV ran 1,50,030 and 7,12,927. A split by label would show a collapse in one and a boom in the other, and that pattern comes from how VAHAN labels records. Whether the two labels are additive is still unproven, so QA-018 carries that risk.
 
@@ -19,6 +29,21 @@ Each state now has its own series, so the comparison is like for like. Karnataka
 | Maharashtra | 2,47,332 | 3,71,213 | +50.1% | 8.2% | 11.0% |
 
 VAHAN keeps accepting late registrations, so the most recent months in any pull are the least settled and the newest figure will rise. This pull was taken on 4 December 2026, which leaves November short of its final count. How much it will be revised is not published. A policy date can now be read against its own state's line, but a movement after a date is not evidence that the instrument caused it.
+
+### Before and after Delhi's policy date
+
+Delhi's policy took effect on 1 July 2026 (S013). The comparison above mixes 6 months before that date with the months after it, so the same calendar months are split here. Each row compares 2025 with 2026. November is left out because VAHAN revises the newest month. The same split is applied to every state so the windows are like for like; the Karnataka and Maharashtra instruments took effect in 2025, before both windows.
+
+| State | Months | EV registrations 2025 | EV registrations 2026 | Change | EV share 2025 | EV share 2026 |
+|---|---|---|---|---|---|---|
+| Delhi | January to June | 54,589 | 49,632 | -9.1% | 14.7% | 11.7% |
+| Delhi | July to October | 43,031 | 52,228 | +21.4% | 14.1% | 16.1% |
+| Karnataka | January to June | 96,253 | 1,46,200 | +51.9% | 10.7% | 13.2% |
+| Karnataka | July to October | 75,081 | 1,15,044 | +53.2% | 10.9% | 14.9% |
+| Maharashtra | January to June | 1,31,017 | 1,77,835 | +35.7% | 8.9% | 10.1% |
+| Maharashtra | July to October | 93,576 | 1,50,538 | +60.9% | 8.3% | 12.4% |
+
+Delhi registered 9.1 percent fewer electric vehicles in January to June 2026 than a year earlier and 21.4 percent more in July to October. In July to October Karnataka registered 53.2 percent more and Maharashtra registered 60.9 percent more than a year earlier, so Delhi's growth after the policy date is the smallest of the three. The Delhi decline sits in the months before the policy date. This tracker holds no policy row for the earlier period, so it cannot say which incentive applied in January to June, and a movement after a date is not evidence that the instrument caused it.
 
 ---
 

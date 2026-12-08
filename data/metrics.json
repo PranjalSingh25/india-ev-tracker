@@ -1530,6 +1530,71 @@
         "2025": 460420,
         "2026": 712927
       }
+    },
+    "policy_windows": {
+      "year": 2026,
+      "prev_year": 2025,
+      "split_month": 7,
+      "windows": {
+        "pre": {
+          "Delhi": {
+            "first_month": 1,
+            "last_month": 6,
+            "ev_prev": 54589,
+            "ev_cur": 49632,
+            "change_pct": -9.1,
+            "share_prev": 0.1469,
+            "share_cur": 0.1167
+          },
+          "Karnataka": {
+            "first_month": 1,
+            "last_month": 6,
+            "ev_prev": 96253,
+            "ev_cur": 146200,
+            "change_pct": 51.9,
+            "share_prev": 0.1073,
+            "share_cur": 0.1316
+          },
+          "Maharashtra": {
+            "first_month": 1,
+            "last_month": 6,
+            "ev_prev": 131017,
+            "ev_cur": 177835,
+            "change_pct": 35.7,
+            "share_prev": 0.089,
+            "share_cur": 0.1013
+          }
+        },
+        "post": {
+          "Delhi": {
+            "first_month": 7,
+            "last_month": 10,
+            "ev_prev": 43031,
+            "ev_cur": 52228,
+            "change_pct": 21.4,
+            "share_prev": 0.1414,
+            "share_cur": 0.1613
+          },
+          "Karnataka": {
+            "first_month": 7,
+            "last_month": 10,
+            "ev_prev": 75081,
+            "ev_cur": 115044,
+            "change_pct": 53.2,
+            "share_prev": 0.1086,
+            "share_cur": 0.1487
+          },
+          "Maharashtra": {
+            "first_month": 7,
+            "last_month": 10,
+            "ev_prev": 93576,
+            "ev_cur": 150538,
+            "change_pct": 60.9,
+            "share_prev": 0.0832,
+            "share_cur": 0.1238
+          }
+        }
+      }
     }
   },
   "charging": {
