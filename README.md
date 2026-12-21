@@ -10,7 +10,7 @@ Delhi notified an EV policy in June 2026 that allows only electric three-wheeler
 from 1 January 2027. It attached a Rs 50,000 incentive to the switch and reported zero
 three-wheeler applicants five months later.
 
-[The note](note/EV_Note_v1.md) · [The deck](deck/EV_Deck_Consulting_v2.pptx) ·
+[Product spec](docs/PRD.md) · [The note](note/EV_Note_v1.md) · [The deck](deck/EV_Deck_Consulting_v2.pptx) ·
 [Sources](sources.csv) · [QA log](qa_log.csv) · [Definitions](definitions.md) ·
 [Testing](docs/TESTING.md) · [Changelog](CHANGELOG.md)
 
