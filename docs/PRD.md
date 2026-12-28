@@ -1,4 +1,4 @@
-# PRD — India EV Policy, Registration and TCO Tracker
+# PRD: India EV Policy, Registration and TCO Tracker
 
 | Field | Value |
 |---|---|
@@ -50,7 +50,7 @@ Anyone trying to follow India's electric-vehicle transition runs into the same f
 | U1 | As an analyst, I want registrations and battery-electric share by state and month, so I can separate growth from share | 35 months of VAHAN data; share = battery-electric registrations ÷ all fuelled registrations in the same state and month |
 | U2 | As a policy analyst, I want each policy instrument at clause level with its date, so I can reason about a mandate and an incentive | Clause-level policy matrix for three states; Delhi mandate dated 1 January 2027 with a Rs 50,000 incentive |
 | U3 | As an editor, I want each figure tied to a source and date, and flagged when unverified | `sources.csv` with publisher, document date, access date and URL; `[UNVERIFIED]` marker in the note for reported-only counts |
-| U4 | As an analyst, I want a warning when a policy-date movement is not evidence of causation | Delhi January–June 9.1% lower and July–October 21.4% higher, split at 1 July; stated that no policy row exists for the earlier period |
+| U4 | As an analyst, I want a warning when a policy-date movement is not evidence of causation | Delhi January to June 9.1% lower and July to October 21.4% higher, split at 1 July; stated that no policy row exists for the earlier period |
 | U5 | As an operator, I want a five-year total cost of ownership for an electric three-wheeler against a CNG comparator, with and without the incentive | Rs 3.60/km vs Rs 4.47/km; Rs 1,30,191 five-year saving; break-even 49.5 km/day with incentive, 68.9 without |
 | U6 | As a careful analyst, I want the tracker to refuse to compute a growth rate when the definitions do not match | Four charging figures from four documents, each published with its date and source; no growth rate computed |
 | U7 | As a reviewer, I want the note and the deck generated from the data, so they cannot drift from it | `04_build_note.py` generates the note; `check.py --sync` fails if a generated file is out of date |
@@ -84,14 +84,14 @@ Anyone trying to follow India's electric-vehicle transition runs into the same f
 | Registration is not sale and not vehicle on road | Stated as a limit; a Delhi-registered vehicle may operate in Haryana |
 | Trailer registrations labelled `NOT APPLICABLE` | Kept out of the fuelled-registration denominator |
 
-## 7. Wireframe — note and deck
+## 7. Wireframe: note and deck
 
 ```
 NOTE (generated from metrics.json)            DECK (nine slides)
 +------------------------------------+        +----------------------------------+
 | Headline: Delhi mandate + uptake   |        | 1  Title / question              |
 +------------------------------------+        | 2  Why this matters              |
-| Registrations, Jan–Nov            |        | 3  What we measured              |
+| Registrations, Jan-Nov            |        | 3  What we measured              |
 | state | 2025 | 2026 | chg | share  |        | 4  Registrations: two-series     |
 | Delhi |  ... | ...  | +6.3% | ...  |        | 5  Delhi after the policy date   |
 | Karnataka | ... | ... | +52.5% | ...|        | 6  The subsidy nobody claimed    |
